@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-label="inngest/inngest 结构图" font-family="PingFang SC,Noto Sans SC,Microsoft YaHei,sans-serif">
+<rect width="720" height="300" fill="#0f3b2d"/>
+<rect x="0" y="0" width="720" height="44" fill="#072619"/>
+<text x="18" y="28" fill="#eef1e4" font-size="15" font-weight="600">#15  inngest/inngest</text>
+<text x="702" y="28" fill="#e9a35a" font-size="12" text-anchor="end" font-family="IBM Plex Mono,ui-monospace,monospace">831180c · 2026-12-17</text>
+<rect x="18" y="62" width="156" height="104" fill="#134a39" stroke="#c98439" rx="4"/>
+<text x="28" y="82" fill="#072619" font-size="12" font-weight="700">客户端</text>
+<text x="28" y="102" fill="#eef1e4" font-size="12">SDK 代码</text>
+<path d="M176 114 l14 0 m-5 -5 l5 5 l-5 5" stroke="#eef1e4" fill="none" stroke-width="1.4"/>
+<rect x="194" y="62" width="156" height="104" fill="#134a39" stroke="#c98439" rx="4"/>
+<text x="204" y="82" fill="#072619" font-size="12" font-weight="700">推理</text>
+<text x="204" y="102" fill="#eef1e4" font-size="12">步骤内调用</text>
+<path d="M352 114 l14 0 m-5 -5 l5 5 l-5 5" stroke="#eef1e4" fill="none" stroke-width="1.4"/>
+<rect x="370" y="62" width="156" height="104" fill="#134a39" stroke="#c98439" rx="4"/>
+<text x="380" y="82" fill="#072619" font-size="12" font-weight="700">交接</text>
+<text x="380" y="102" fill="#eef1e4" font-size="12">waitForEvent</text>
+<path d="M528 114 l14 0 m-5 -5 l5 5 l-5 5" stroke="#eef1e4" fill="none" stroke-width="1.4"/>
+<rect x="546" y="62" width="156" height="104" fill="#134a39" stroke="#c98439" rx="4"/>
+<text x="556" y="82" fill="#072619" font-size="12" font-weight="700">存储</text>
+<text x="556" y="102" fill="#eef1e4" font-size="12">事件日志</text>
+<rect x="18" y="182" width="72" height="22" fill="none" stroke="#e9a35a"/>
+<text x="25" y="197" fill="#e9a35a" font-size="12" font-family="IBM Plex Mono,ui-monospace,monospace">step.run</text>
+<rect x="97.6" y="182" width="100" height="22" fill="none" stroke="#e9a35a"/>
+<text x="104.6" y="197" fill="#e9a35a" font-size="12" font-family="IBM Plex Mono,ui-monospace,monospace">waitForEvent</text>
+<rect x="206.0" y="182" width="72" height="22" fill="none" stroke="#e9a35a"/>
+<text x="213.0" y="197" fill="#e9a35a" font-size="12" font-family="IBM Plex Mono,ui-monospace,monospace">throttle</text>
+<rect x="285.6" y="182" width="43" height="22" fill="none" stroke="#e9a35a"/>
+<text x="292.6" y="197" fill="#e9a35a" font-size="12" font-family="IBM Plex Mono,ui-monospace,monospace">SSPL</text>
+<text x="18" y="232" fill="#a3c2b1" font-size="11">适配 16/40</text>
+<rect x="18" y="240" width="120" height="8" fill="#1a5240"/><rect x="18" y="240" width="48" height="8" fill="#e9a35a"/>
+<text x="158" y="232" fill="#a3c2b1" font-size="11">协同 22/30</text>
+<rect x="158" y="240" width="120" height="8" fill="#1a5240"/><rect x="158" y="240" width="88" height="8" fill="#e9a35a"/>
+<text x="298" y="232" fill="#a3c2b1" font-size="11">追踪 18/20</text>
+<rect x="298" y="240" width="120" height="8" fill="#1a5240"/><rect x="298" y="240" width="108" height="8" fill="#e9a35a"/>
+<text x="438" y="232" fill="#a3c2b1" font-size="11">维护 5/10</text>
+<rect x="438" y="240" width="120" height="8" fill="#1a5240"/><rect x="438" y="240" width="60" height="8" fill="#e9a35a"/>
+<text x="590" y="250" fill="#eef1e4" font-size="26" font-weight="700" font-family="IBM Plex Mono,ui-monospace,monospace">61</text>
+<rect x="560" y="262" width="142" height="26" fill="none" stroke="#a3c2b1" stroke-width="2" transform="rotate(-3 631 275)"/>
+<text x="631" y="280" fill="#a3c2b1" font-size="13" font-weight="700" text-anchor="middle" transform="rotate(-3 631 275)">源码或文档可见</text>
+<text x="18" y="282" fill="#a3c2b1" font-size="11">★6134 · SSPL（服务端）</text>
+</svg>

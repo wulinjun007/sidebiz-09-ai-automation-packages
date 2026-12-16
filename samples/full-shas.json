@@ -1,0 +1,22 @@
+{
+ "larksuite/node-sdk": "210f32a5b245235074fca8b56f760349430808f5",
+ "czlonkowski/n8n-mcp": "e3e70ba11af4621674179a659451806da9801739",
+ "n8n-io/n8n": "5f83192f0d789ad2918a7a224a6b997dccd3cf5a",
+ "larksuite/lark-openapi-mcp": "21920354ec6e3966b52e89152620c5085e496b55",
+ "activepieces/activepieces": "5f04072fee3bf650f2001765b18fd6780c5266e0",
+ "langchain-ai/langgraph": "7e673f6171dc7550f0b357f24ac5dcb645ed4c62",
+ "langgenius/dify": "0c286b85525a200998b46ee0b6562528d89b2105",
+ "coze-dev/coze-studio": "fefb05ff27be1da939612fbf9faf5db62583b8ae",
+ "temporalio/temporal": "6ceffa187201bf8deb31bd19c4d3ab9ac6b40425",
+ "windmill-labs/windmill": "1f67746653200634a1c25a4efbe295ad8c5ea7de",
+ "triggerdotdev/trigger.dev": "33ff850594f22d5bb0303c45cc9a5be500c6e039",
+ "kestra-io/kestra": "6051130f57e4657906c7c23015ac7f0ed29fa76f",
+ "inngest/inngest": "831180cf25af6869762c78fef6d7c40c42bcc821",
+ "BerriAI/litellm": "4616ce2905c21285cf894f9fcb4f53310ea84d08",
+ "node-red/node-red": "da85f1cf05a581560f0571ad24332903c7804bfc",
+ "huginn/huginn": "28536debb2bb93d62fadce667b6fa5c4000a47c0",
+ "coze-dev/coze-loop": "36b9796878604bc87e0fadd047dc27e89dfe8c26",
+ "enescingoz/awesome-n8n-templates": "827110332c21cbe000ab13f6d292d5adb1f1f8db",
+ "Zie619/n8n-workflows": "94007c1445d9258a7da116646b79473e7c7c3282",
+ "coze-dev/coze-js": "0023db52dc4302e32ad8072d046756c987d51be3"
+}

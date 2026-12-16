@@ -1,0 +1,196 @@
+{
+  "name": "t1 演示：重试 + 超时兜底 + 人工复核",
+  "nodes": [
+    {
+      "id": "a1",
+      "name": "手动触发",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "a2",
+      "name": "样例输入",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "jsCode": "return [\n {json:{id:1,text:'想咨询日报自动汇总的价格'}},\n {json:{id:2,text:'【模拟超时】请帮我总结这篇长文'}},\n {json:{id:3,text:'上次配置的流程坏了，投诉'}}\n];"
+      }
+    },
+    {
+      "id": "a3",
+      "name": "远程模型（模拟）",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 1000,
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const t = $json.text;\nif (t.includes('模拟超时')) { throw new Error('model timeout (simulated)'); }\nconst cls = t.includes('投诉') ? '售后' : (t.includes('价格') ? '咨询' : '其他');\nreturn { json: { ...$json, classify: cls, via: 'remote' } };"
+      }
+    },
+    {
+      "id": "a4",
+      "name": "兜底（本地规则）",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        160
+      ],
+      "parameters": {
+        "jsCode": "return $input.all().map(i => ({ json: { id: i.json.id, text: i.json.text, classify: '待人工分类', via: 'fallback', error: i.json.error ? String(i.json.error).slice(0,60) : 'n/a' } }));"
+      }
+    },
+    {
+      "id": "a5",
+      "name": "需要人工？",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.classify === '售后' || $json.classify === '待人工分类' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "a6",
+      "name": "人工复核队列",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        -80
+      ],
+      "parameters": {
+        "jsCode": "return $input.all().map(i => ({ json: { ...i.json, route: 'human' } }));"
+      }
+    },
+    {
+      "id": "a7",
+      "name": "写入结果（模拟）",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        80
+      ],
+      "parameters": {
+        "jsCode": "return $input.all().map(i => ({ json: { ...i.json, route: 'auto' } }));"
+      }
+    }
+  ],
+  "connections": {
+    "手动触发": {
+      "main": [
+        [
+          {
+            "node": "样例输入",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "样例输入": {
+      "main": [
+        [
+          {
+            "node": "远程模型（模拟）",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "远程模型（模拟）": {
+      "main": [
+        [
+          {
+            "node": "需要人工？",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "兜底（本地规则）",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "兜底（本地规则）": {
+      "main": [
+        [
+          {
+            "node": "需要人工？",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "需要人工？": {
+      "main": [
+        [
+          {
+            "node": "人工复核队列",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "写入结果（模拟）",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "active": false,
+  "id": "t1demo000000001"
+}

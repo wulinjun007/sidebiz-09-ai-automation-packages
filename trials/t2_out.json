@@ -1,0 +1,60 @@
+{
+ "version": "2.107.0",
+ "bin": "./dist/mcp/stdio-wrapper.js",
+ "tools": [
+  "tools_documentation",
+  "search_nodes",
+  "get_node",
+  "validate_node",
+  "get_template",
+  "search_templates",
+  "validate_workflow"
+ ],
+ "skeleton-full": {
+  "valid": true,
+  "summary": {
+   "totalNodes": 17,
+   "enabledNodes": 17,
+   "triggerNodes": 4,
+   "validConnections": 19,
+   "invalidConnections": 0,
+   "expressionsValidated": 5,
+   "errorCount": 0,
+   "warningCount": 0
+  },
+  "errors": [],
+  "warnings": []
+ },
+ "skeleton-lite": {
+  "valid": true,
+  "summary": {
+   "totalNodes": 6,
+   "enabledNodes": 6,
+   "triggerNodes": 1,
+   "validConnections": 6,
+   "invalidConnections": 0,
+   "expressionsValidated": 2,
+   "errorCount": 0,
+   "warningCount": 0
+  },
+  "errors": [],
+  "warnings": []
+ },
+ "t1-demo": {
+  "valid": true,
+  "summary": {
+   "totalNodes": 7,
+   "enabledNodes": 7,
+   "triggerNodes": 1,
+   "validConnections": 7,
+   "invalidConnections": 0,
+   "expressionsValidated": 1,
+   "errorCount": 0,
+   "warningCount": 0
+  },
+  "errors": [],
+  "warnings": []
+ },
+ "get_node_wait": "{\n  \"nodeType\": \"nodes-base.wait\",\n  \"workflowNodeType\": \"n8n-nodes-base.wait\",\n  \"displayName\": \"Wait\",\n  \"description\": \"Wait before continue with execution\",\n  \"category\": \"organization\",\n  \"version\": 1.2,\n  \"isVersioned\": true,\n  \"versionNotice\": \"⚠️ Use typeVersion: 1.2 when creating this node\"",
+ "ms": 866
+}

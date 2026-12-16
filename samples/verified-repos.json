@@ -1,0 +1,266 @@
+{
+ "retrieved": "2026-12-17 04:33–04:40 上海时间",
+ "included": 20,
+ "excluded": {
+  "FlowiseAI/Flowise": "仓库已归档",
+  "n8n-io/n8n-docs": "文档仓库，Commons Clause 许可，非工具",
+  "PipedreamHQ/pipedream": "Pipedream Source Available License，以托管平台为主",
+  "automatisch/automatisch": "最近提交 2026-01-15，AGPL + 企业版",
+  "larksuite/oapi-sdk-python": "与 larksuite/node-sdk 功能重复，保留一个"
+ },
+ "raw": {
+  "retrieved": "2026-12-16T20:32:43.026Z",
+  "out": [
+   {
+    "repo": "n8n-io/n8n",
+    "sha": "5f83192",
+    "date": "2026-12-16T20:12:51Z",
+    "name": "n8n-io/n8n",
+    "stars": 214355,
+    "lic": null,
+    "archived": "false",
+    "desc": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host "
+   },
+   {
+    "repo": "coze-dev/coze-studio",
+    "sha": "fefb05f",
+    "date": "2026-07-29T03:17:51Z",
+    "name": "coze-dev/coze-studio",
+    "stars": 21851,
+    "lic": null,
+    "archived": "false",
+    "desc": "An AI agent development platform with all-in-one visual tools, simplifying agent creation, debugging, and deployment lik"
+   },
+   {
+    "repo": "coze-dev/coze-loop",
+    "sha": "36b9796",
+    "date": "2026-11-10T08:43:28Z",
+    "name": "coze-dev/coze-loop",
+    "stars": 5823,
+    "lic": null,
+    "archived": "false",
+    "desc": "Next-generation AI Agent Optimization Platform: Cozeloop addresses challenges in AI agent development by providing full-"
+   },
+   {
+    "repo": "larksuite/lark-openapi-mcp",
+    "sha": "2192035",
+    "date": "2025-08-14T05:37:37Z",
+    "name": "larksuite/lark-openapi-mcp",
+    "stars": 890,
+    "lic": null,
+    "archived": "false",
+    "desc": "飞书/Lark官方 OpenAPI MCP"
+   },
+   {
+    "repo": "larksuite/node-sdk",
+    "sha": "210f32a",
+    "date": "2026-12-14T13:00:08Z",
+    "name": "larksuite/node-sdk",
+    "stars": 300,
+    "lic": null,
+    "archived": "false",
+    "desc": "larksuite open sdk for nodejs"
+   },
+   {
+    "repo": "activepieces/activepieces",
+    "sha": "5f04072",
+    "date": "2026-12-16T16:27:50Z",
+    "name": "activepieces/activepieces",
+    "stars": 26141,
+    "lic": null,
+    "archived": "false",
+    "desc": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI W"
+   },
+   {
+    "repo": "langgenius/dify",
+    "sha": "0c286b8",
+    "date": "2026-12-16T12:24:24Z",
+    "name": "langgenius/dify",
+    "stars": 163165,
+    "lic": null,
+    "archived": "false",
+    "desc": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cl"
+   },
+   {
+    "repo": "FlowiseAI/Flowise",
+    "sha": "9291856",
+    "date": "2026-08-13T12:38:19Z",
+    "name": "FlowiseAI/Flowise",
+    "stars": 55620,
+    "lic": null,
+    "archived": "true",
+    "desc": "Build AI Agents, Visually"
+   },
+   {
+    "repo": "windmill-labs/windmill",
+    "sha": "1f67746",
+    "date": "2026-12-16T19:47:34Z",
+    "name": "windmill-labs/windmill",
+    "stars": 19124,
+    "lic": null,
+    "archived": "false",
+    "desc": "Code-first platform for workflows, apps and AI agents, on the fastest self-hostable orchestrator (benchmarked against Ai"
+   },
+   {
+    "repo": "temporalio/temporal",
+    "sha": "6ceffa1",
+    "date": "2026-12-16T05:02:08Z",
+    "name": "temporalio/temporal",
+    "stars": 25111,
+    "lic": null,
+    "archived": "false",
+    "desc": "Temporal service"
+   },
+   {
+    "repo": "triggerdotdev/trigger.dev",
+    "sha": "33ff850",
+    "date": "2026-12-16T16:54:32Z",
+    "name": "triggerdotdev/trigger.dev",
+    "stars": 16963,
+    "lic": null,
+    "archived": "false",
+    "desc": "Trigger.dev – build and deploy durable AI agents and workflows"
+   },
+   {
+    "repo": "inngest/inngest",
+    "sha": "831180c",
+    "date": "2026-12-16T16:06:29Z",
+    "name": "inngest/inngest",
+    "stars": 6134,
+    "lic": null,
+    "archived": "false",
+    "desc": "The leading workflow orchestration platform.  Run stateful step functions and AI workflows on serverless, servers, or th"
+   },
+   {
+    "repo": "huginn/huginn",
+    "sha": "28536de",
+    "date": "2026-12-13T18:15:34Z",
+    "name": "huginn/huginn",
+    "stars": 50785,
+    "lic": null,
+    "archived": "false",
+    "desc": "Create agents that monitor and act on your behalf.  Your agents are standing by!"
+   },
+   {
+    "repo": "czlonkowski/n8n-mcp",
+    "sha": "e3e70ba",
+    "date": "2026-12-11T19:36:41Z",
+    "name": "czlonkowski/n8n-mcp",
+    "stars": 23410,
+    "lic": null,
+    "archived": "false",
+    "desc": "MCP server that lets Claude, ChatGPT, Cursor and other AI assistants operate n8n: debug, edit, validate, test and build "
+   },
+   {
+    "repo": "Zie619/n8n-workflows",
+    "sha": "94007c1",
+    "date": "2026-06-24T14:16:03Z",
+    "name": "Zie619/n8n-workflows",
+    "stars": 57554,
+    "lic": null,
+    "archived": "false",
+    "desc": "all of the workflows of n8n i could find (also from the site itself)"
+   },
+   {
+    "repo": "enescingoz/awesome-n8n-templates",
+    "sha": "8271103",
+    "date": "2026-09-12T13:00:32Z",
+    "name": "enescingoz/awesome-n8n-templates",
+    "stars": 26862,
+    "lic": null,
+    "archived": "false",
+    "desc": "280+ free n8n automation templates — ready-to-use workflows for Gmail, Telegram, Slack, Discord, WhatsApp, Google Drive,"
+   },
+   {
+    "repo": "kestra-io/kestra",
+    "sha": "6051130",
+    "date": "2026-12-16T14:57:35Z",
+    "name": "kestra-io/kestra",
+    "stars": 30535,
+    "lic": null,
+    "archived": "false",
+    "desc": "Orchestrate everything, everywhere. The open-source control plane for workflows across data, infrastructure, business pr"
+   },
+   {
+    "repo": "node-red/node-red",
+    "sha": "da85f1c",
+    "date": "2026-12-16T15:50:06Z",
+    "name": "node-red/node-red",
+    "stars": 23977,
+    "lic": null,
+    "archived": "false",
+    "desc": "Low-code programming for event-driven applications"
+   },
+   {
+    "repo": "langchain-ai/langgraph",
+    "sha": "7e673f6",
+    "date": "2026-12-16T17:48:08Z",
+    "name": "langchain-ai/langgraph",
+    "stars": 46400,
+    "lic": null,
+    "archived": "false",
+    "desc": "Build resilient agents."
+   },
+   {
+    "repo": "automatisch/automatisch",
+    "sha": "41f3c56",
+    "date": "2026-01-15T09:57:39Z",
+    "name": "automatisch/automatisch",
+    "stars": 14044,
+    "lic": null,
+    "archived": "false",
+    "desc": "The open source Zapier alternative. Build workflow automation without spending time and money."
+   },
+   {
+    "repo": "PipedreamHQ/pipedream",
+    "sha": "9626923",
+    "date": "2026-12-16T19:59:36Z",
+    "name": "PipedreamHQ/pipedream",
+    "stars": 11818,
+    "lic": null,
+    "archived": "false",
+    "desc": "Connect APIs, remarkably fast.  Free for developers."
+   },
+   {
+    "repo": "coze-dev/coze-js",
+    "sha": "0023db5",
+    "date": "2026-05-18T07:09:37Z",
+    "name": "coze-dev/coze-js",
+    "stars": 294,
+    "lic": null,
+    "archived": "false",
+    "desc": "The JavaScript SDK for the Coze API"
+   },
+   {
+    "repo": "larksuite/oapi-sdk-python",
+    "sha": "2bff3fb",
+    "date": "2026-11-25T03:08:47Z",
+    "name": "larksuite/oapi-sdk-python",
+    "stars": 580,
+    "lic": null,
+    "archived": "false",
+    "desc": "Larksuite development interface SDK"
+   },
+   {
+    "repo": "n8n-io/n8n-docs",
+    "sha": "704a6b2",
+    "date": "2026-12-16T16:58:08Z",
+    "name": "n8n-io/n8n-docs",
+    "stars": 1889,
+    "lic": null,
+    "archived": "false",
+    "desc": "Documentation for n8n, a fair-code licensed automation tool with a free community edition and powerful enterprise option"
+   },
+   {
+    "repo": "BerriAI/litellm",
+    "sha": "4616ce2",
+    "date": "2026-12-16T19:57:43Z",
+    "name": "BerriAI/litellm",
+    "stars": 65155,
+    "lic": null,
+    "archived": "false",
+    "desc": "The fastest, litest AI Gateway. Rust core with Python SDK. Call 100+ LLM APIs in OpenAI (or native) format with cost tra"
+   }
+  ]
+ }
+}

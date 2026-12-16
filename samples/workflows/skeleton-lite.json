@@ -1,0 +1,195 @@
+{
+  "name": "轻量套餐骨架 · 表单提交",
+  "nodes": [
+    {
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "parameters": {
+        "formTitle": "需求登记",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "称呼",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "内容",
+              "fieldType": "textarea",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "触发：表单提交",
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "统一字段与脱敏",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "jsCode": "return $input.all().map(i => { const j = i.json; const text = String(j.text || j[\"内容\"] || (j.body && (j.body.text || (j.body.event && j.body.event.message && j.body.event.message.content))) || \"\").slice(0, 4000);\n  return { json: { text, source: j.source || \"unknown\", received_at: new Date().toISOString() } }; });"
+      },
+      "notes": "只保留流程需要的字段；不落库手机号、身份证等敏感信息"
+    },
+    {
+      "name": "远程模型：AI 分类",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        520,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueErrorOutput",
+      "notes": "远程模型（OpenAI 兼容接口）。URL、模型名、凭据都由你填写；超时 30s，失败重试 3 次，仍失败走错误输出",
+      "parameters": {
+        "method": "POST",
+        "url": "<YOUR_MODEL_BASE_URL>/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({model:\"<YOUR_MODEL>\",messages:[{role:\"system\",content:\"把输入分到：咨询/售后/合作/其他，只输出类别\"},{role:\"user\",content:$json.text}]}) }}",
+        "options": {
+          "timeout": 30000
+        }
+      }
+    },
+    {
+      "name": "解析：AI 分类",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        0
+      ],
+      "parameters": {
+        "jsCode": "return $input.all().map(i => ({ json: { ...i.json, classify: (i.json.choices && i.json.choices[0] && i.json.choices[0].message.content) || i.json.classify || \"\" } }));"
+      }
+    },
+    {
+      "name": "兜底：AI 分类（本地规则）",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        160
+      ],
+      "parameters": {
+        "jsCode": "return $input.all().map(i => ({ json: { ...i.json, classify: \"待人工分类\", fallback: true } }));"
+      },
+      "notes": "远程模型重试仍失败时走这里，不阻塞流程"
+    },
+    {
+      "name": "输出：写入飞书多维表格",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1040,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "parameters": {
+        "method": "POST",
+        "url": "https://open.feishu.cn/open-apis/bitable/v1/apps/<YOUR_APP_TOKEN>/tables/<YOUR_TABLE_ID>/records",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({fields:{\"内容\":$json.text,\"分类\":$json.classify||\"\",\"摘要\":$json.summary||\"\",\"来源\":$json.source}}) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "notes": "tenant_access_token 由你在 n8n 凭据中配置；本骨架不含任何密钥"
+    }
+  ],
+  "connections": {
+    "触发：表单提交": {
+      "main": [
+        [
+          {
+            "node": "统一字段与脱敏",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "统一字段与脱敏": {
+      "main": [
+        [
+          {
+            "node": "远程模型：AI 分类",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "远程模型：AI 分类": {
+      "main": [
+        [
+          {
+            "node": "解析：AI 分类",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "兜底：AI 分类（本地规则）",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "兜底：AI 分类（本地规则）": {
+      "main": [
+        [
+          {
+            "node": "输出：写入飞书多维表格",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "解析：AI 分类": {
+      "main": [
+        [
+          {
+            "node": "输出：写入飞书多维表格",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "none",
+    "executionTimeout": 300
+  },
+  "pinData": {},
+  "meta": {
+    "generator": "sidebiz-09 套餐配置器",
+    "credentials": "未包含：请在你自己的 n8n 中创建凭据并绑定到标注节点"
+  }
+}

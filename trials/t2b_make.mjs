@@ -1,0 +1,5 @@
+import fs from 'node:fs';
+const src = fs.readFileSync('t2_n8n_mcp.mjs','utf8');
+const neg = {name:'neg',nodes:[{name:'A',type:'n8n-nodes-base.manualTrigger',typeVersion:1,position:[0,0],parameters:{}},{name:'B',type:'n8n-nodes-base.notARealNode',typeVersion:1,position:[200,0],parameters:{}},{name:'C',type:'n8n-nodes-base.httpRequest',typeVersion:4.2,position:[400,0],parameters:{method:'POST',url:'={{ $json.url '}}],connections:{A:{main:[[{node:'B',type:'main',index:0}]]},B:{main:[[{node:'Ghost',type:'main',index:0}]]}}};
+fs.mkdirSync('../samples/workflows',{recursive:true}); fs.writeFileSync('../samples/workflows/neg-control.json',JSON.stringify(neg,null,1));
+fs.writeFileSync('t2b_tmp.mjs', src.replace("['skeleton-full','skeleton-lite','t1-demo']","['neg-control']").replace("'t2_out.json'","'t2b_out.json'"));

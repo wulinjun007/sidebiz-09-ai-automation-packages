@@ -1,0 +1,36 @@
+{
+ "n8n": "2.50.14",
+ "mode": "cli",
+ "status": "success",
+ "finished": true,
+ "ms": 1080,
+ "routes": {
+  "1": {
+   "node": "写入结果（模拟）",
+   "via": "remote",
+   "classify": "咨询"
+  },
+  "2": {
+   "node": "人工复核队列",
+   "via": "fallback",
+   "classify": "待人工分类"
+  },
+  "3": {
+   "node": "人工复核队列",
+   "via": "remote",
+   "classify": "售后"
+  }
+ },
+ "remote_node_ms": 14,
+ "remote_main": 2,
+ "remote_error_out": 1,
+ "nodes_run": [
+  "手动触发",
+  "样例输入",
+  "远程模型（模拟）",
+  "需要人工？",
+  "人工复核队列",
+  "写入结果（模拟）",
+  "兜底（本地规则）"
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "sdk": "1.78.0",
+ "challenge": {
+  "isChallenge": true,
+  "challenge": {
+   "challenge": "abc123"
+  }
+ },
+ "dispatch": {
+  "ret": "ok",
+  "got": {
+   "type": "im.message.receive_v1",
+   "text": "帮我把今天的日报汇总一下",
+   "chat_type": "p2p"
+  }
+ },
+ "tampered": {
+  "handlerCalled": false
+ },
+ "wrongToken": {
+  "ret": "ok",
+  "handlerCalled": true
+ },
+ "ms": 2,
+ "api_call": "未执行：真实 API 需要飞书自建应用的 App ID / App Secret，本次不读取也不使用任何凭据"
+}

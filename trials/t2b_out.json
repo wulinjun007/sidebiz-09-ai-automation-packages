@@ -1,0 +1,37 @@
+{
+ "version": "2.107.0",
+ "bin": "./dist/mcp/stdio-wrapper.js",
+ "tools": [
+  "tools_documentation",
+  "search_nodes",
+  "get_node",
+  "validate_node",
+  "get_template",
+  "search_templates",
+  "validate_workflow"
+ ],
+ "neg-control": {
+  "valid": false,
+  "summary": {
+   "totalNodes": 3,
+   "enabledNodes": 3,
+   "triggerNodes": 1,
+   "validConnections": 1,
+   "invalidConnections": 1,
+   "expressionsValidated": 0,
+   "errorCount": 4,
+   "warningCount": 1
+  },
+  "errors": [
+   "B: Unknown node type: \"n8n-nodes-base.notARealNode\". No similar nodes found. Node types must include the package prefix (e.g., \"n8n-nodes-base.webhook\").",
+   "workflow: Connection to non-existent node: \"Ghost\" from \"B\"",
+   "C: Expression error: url: Unmatched expression brackets {{ }}",
+   "C: Expression format error in node 'C':\nField 'url' Unmatched expression brackets: found '{{' without a closing '}}'\n\nCurrent (incorrect):\n\"url\": \"={{ $json.url \"\n"
+  ],
+  "warnings": [
+   "C: Node is not reachable from any trigger node"
+  ]
+ },
+ "get_node_wait": "{\n  \"nodeType\": \"nodes-base.wait\",\n  \"workflowNodeType\": \"n8n-nodes-base.wait\",\n  \"displayName\": \"Wait\",\n  \"description\": \"Wait before continue with execution\",\n  \"category\": \"organization\",\n  \"version\": 1.2,\n  \"isVersioned\": true,\n  \"versionNotice\": \"⚠️ Use typeVersion: 1.2 when creating this node\"",
+ "ms": 2385
+}
