@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "title": "50 个开源设计规范与组件",
+    "subtitle": "本站重设计参考的 GitHub 项目，按方向分组，Stars 取 2026-12-17 核验值。",
+    "verified": "2026-12-17",
+    "source": "GitHub GraphQL API / REST API"
+  },
+  "categories": [
+    {"id": "systems", "name": "设计规范与组件系统", "en": "Design systems", "desc": "可复用的设计令牌、组件 API、状态与可访问性默认值。"},
+    {"id": "hig", "name": "苹果设计与人机界面", "en": "Apple HIG & judgment", "desc": "Apple 式层级、留白、Bento 叙事，以及去除模板味的设计判断。"},
+    {"id": "motion", "name": "动效与交互", "en": "Motion & interaction", "desc": "只做解释状态、承接操作、建立空间关系的动效。"},
+    {"id": "visual", "name": "数据可视化与图形", "en": "Data, icons & canvas", "desc": "让结构、排名、流程和证据一眼可读。"},
+    {"id": "a11y", "name": "可访问性与字体", "en": "Accessibility & type", "desc": "键盘可用、对比度达标、读屏友好、系统中文字体优先。"}
+  ],
+  "repos": [
+    {"name": "shadcn-ui/ui", "category": "systems", "stars": 130869, "license": "MIT", "desc": "可组合、可拥有源码的组件集合，把可访问性默认值写进组件。", "borrow": "Tabs、Dialog、筛选等交互都先保证键盘与焦点行为，再谈样式。"},
+    {"name": "mui/material-ui", "category": "systems", "stars": 99500, "license": "MIT", "desc": "Material Design 的大型 React 组件库。", "borrow": "成熟组件的状态拆分：默认、悬停、聚焦、禁用、选中。"},
+    {"name": "ant-design/ant-design", "category": "systems", "stars": 100628, "license": "MIT", "desc": "企业级设计语言与 React 组件库。", "borrow": "数据密集场景里的表格对齐、数字等宽和列宽纪律。"},
+    {"name": "chakra-ui/chakra-ui", "category": "systems", "stars": 40806, "license": "MIT", "desc": "面向 SaaS 产品的组件系统。", "borrow": "语义化令牌的命名方式，避免满页硬编码颜色。"},
+    {"name": "saadeghi/daisyui", "category": "systems", "stars": 43212, "license": "MIT", "desc": "Tailwind CSS 组件库，强调主题与低门槛。", "borrow": "用少量可复用类组合出完整主题，不引入重型运行时。"},
+    {"name": "radix-ui/primitives", "category": "systems", "stars": 19828, "license": "MIT", "desc": "无样式、可访问的 UI 原语库。", "borrow": "Tabs、Dialog、Tooltip 的 ARIA 模型与焦点回收。"},
+    {"name": "radix-ui/themes", "category": "systems", "stars": 8937, "license": "MIT", "desc": "基于 Radix 的完整主题化组件库。", "borrow": "用 1–12 级色阶管理背景、边框与强调色，而不是随手调色。"},
+    {"name": "mui/base-ui", "category": "systems", "stars": 11666, "license": "MIT", "desc": "无样式、可访问的基础组件。", "borrow": "样式与行为解耦，交互逻辑不依赖视觉皮肤。"},
+    {"name": "primer/css", "category": "systems", "stars": 13065, "license": "MIT", "desc": "GitHub 的设计系统 CSS 实现。", "borrow": "克制的边框、紧凑而清楚的间距，以及链接和焦点样式。"},
+    {"name": "carbon-design-system/carbon", "category": "systems", "stars": 9704, "license": "Apache-2.0", "desc": "IBM 的企业级设计系统。", "borrow": "数据表与指标卡的可读性规范，数字优先于装饰。"},
+    {"name": "adobe/react-spectrum", "category": "systems", "stars": 16144, "license": "Apache-2.0", "desc": "强调自适应与可访问性的组件与工具集合。", "borrow": "自适应布局与键盘交互默认值，不把移动端当补丁。"},
+    {"name": "microsoft/fluentui", "category": "systems", "stars": 20474, "license": "见仓库", "desc": "微软 Fluent 设计体系的 Web 实现。", "borrow": "层级阴影和中性色的克制用法，减少视觉噪音。"},
+    {"name": "mantinedev/mantine", "category": "systems", "stars": 32123, "license": "MIT", "desc": "功能完整的 React 组件库。", "borrow": "组件变体 API 的一致性，按钮/卡片/输入框共享尺寸节奏。"},
+    {"name": "heroui-inc/heroui", "category": "systems", "stars": 31449, "license": "Apache-2.0", "desc": "现代 React UI 库（原 NextUI）。", "borrow": "柔和表面与清晰焦点的平衡，适合展示型页面。"},
+    {"name": "ionic-team/ionic-framework", "category": "systems", "stars": 52818, "license": "MIT", "desc": "跨平台原生体验 UI 工具包。", "borrow": "触控目标尺寸和移动端底部导航的可用性基线。"},
+    {"name": "unovue/reka-ui", "category": "systems", "stars": 7011, "license": "MIT", "desc": "Vue 版的可访问基础组件库。", "borrow": "跨框架一致的状态机思路：组件行为不绑死某个框架。"},
+
+    {"name": "dickwu/apple-design-skill", "category": "hig", "stars": 8655, "license": "MIT", "desc": "基于 Apple HIG 的跨平台 UI/UX 审查规则。", "borrow": "先问「信息层级是否一眼清楚」，再问「好不好看」。"},
+    {"name": "raintree-technology/hig-doctor", "category": "hig", "stars": 184, "license": "MIT", "desc": "面向代理的 Apple HIG 参考与跨框架审查工具。", "borrow": "用清单检查触控区域、对比度、语义标签与减少动效。"},
+    {"name": "carolhsiaoo/awesome-liquid-glass", "category": "hig", "stars": 74, "license": "CC0-1.0", "desc": "Apple Liquid Glass 设计资源合集。", "borrow": "只把半透明材质用在导航与浮层，正文保持稳定底色。"},
+    {"name": "VoltAgent/awesome-design-md", "category": "hig", "stars": 141861, "license": "MIT", "desc": "把品牌设计系统整理成可执行 DESIGN.md 的合集。", "borrow": "把字体、色彩、间距、动效写成明确规则，而不是靠感觉。"},
+    {"name": "Leonxlnx/taste-skill", "category": "hig", "stars": 130242, "license": "MIT", "desc": "给编码代理的设计品味技能：方向、参考图与浏览器验收。", "borrow": "先定视觉方向，再用真实截图验收，不堆「AI 风」渐变。"},
+    {"name": "alexpate/awesome-design-systems", "category": "hig", "stars": 26578, "license": "Unlicense", "desc": "经典设计系统索引。", "borrow": "选取参考时按「指南 / 组件 / 源码」三类判断适配度。"},
+    {"name": "gztchan/awesome-design", "category": "hig", "stars": 17909, "license": "见仓库", "desc": "全球设计资源合集。", "borrow": "把视觉参考转成可执行版式原则，而不是直接套模板。"},
+
+    {"name": "motiondivision/motion", "category": "motion", "stars": 36839, "license": "MIT", "desc": "现代 Web 动效库。", "borrow": "弹簧与缓动的层级：小元素短、页面转场克制、尊重 reduced-motion。"},
+    {"name": "pmndrs/react-spring", "category": "motion", "stars": 29394, "license": "MIT", "desc": "基于物理的 React 动效库。", "borrow": "状态切换用连续过渡，避免突兀闪烁。"},
+    {"name": "greensock/GSAP", "category": "motion", "stars": 32440, "license": "见仓库", "desc": "高性能 JavaScript 动画平台。", "borrow": "时间线思维：流程演示按步骤编排，可暂停、可重播。"},
+    {"name": "juliangarnier/anime", "category": "motion", "stars": 76017, "license": "MIT", "desc": "轻量 JavaScript 动画引擎。", "borrow": "单条路径描边和位移用原生 SVG/CSS 即可，不引入额外负担。"},
+    {"name": "DavidHDev/react-bits", "category": "motion", "stars": 54434, "license": "见仓库", "desc": "动画与交互组件合集。", "borrow": "只取「演示状态变化」的交互，不取抢内容的炫技效果。"},
+    {"name": "magicuidesign/magicui", "category": "motion", "stars": 24278, "license": "MIT", "desc": "面向设计工程师的动效组件库。", "borrow": "微交互服务信息：悬停、聚焦、复制成功都有明确反馈。"},
+    {"name": "imskyleen/animate-ui", "category": "motion", "stars": 5391, "license": "见仓库", "desc": "基于 Motion 的动画组件发行版。", "borrow": "Tabs 指示器与面板切换保持同一空间关系。"},
+    {"name": "emilkowalski/sonner", "category": "motion", "stars": 13530, "license": "MIT", "desc": "克制好用的 Toast 组件。", "borrow": "复制、下载、错误提示都用短句和单一动作反馈。"},
+    {"name": "emilkowalski/vaul", "category": "motion", "stars": 8871, "license": "MIT", "desc": "移动端抽屉组件。", "borrow": "弹层先考虑关闭与返回路径，支持 Esc 与焦点限制。"},
+    {"name": "floating-ui/floating-ui", "category": "motion", "stars": 32975, "license": "MIT", "desc": "浮层定位工具。", "borrow": "提示与弹层不遮挡内容，滚动和缩放时保持锚定。"},
+    {"name": "downshift-js/downshift", "category": "motion", "stars": 12300, "license": "MIT", "desc": "符合 WAI-ARIA 的自动完成与下拉原语。", "borrow": "搜索与筛选支持键盘上下选择、Esc 清空与读屏播报。"},
+
+    {"name": "lucide-icons/lucide", "category": "visual", "stars": 26577, "license": "见仓库", "desc": "一致、克制的开源 SVG 图标集。", "borrow": "统一 1.5–1.75px 描边与圆角端点，图标只做辅助不抢字。"},
+    {"name": "tabler/tabler-icons", "category": "visual", "stars": 23055, "license": "MIT", "desc": "7000+ 免费 MIT SVG 图标。", "borrow": "流程节点图标采用同一几何风格，避免混搭表情符号。"},
+    {"name": "Remix-Design/RemixIcon", "category": "visual", "stars": 8487, "license": "见仓库", "desc": "中性风格开源图标系统。", "borrow": "轮廓与填充成对使用，命中状态和静态状态区分明确。"},
+    {"name": "simple-icons/simple-icons", "category": "visual", "stars": 26372, "license": "CC0-1.0", "desc": "品牌 SVG 图标集合。", "borrow": "品牌图标只作识别，不改变官方字形与比例。"},
+    {"name": "d3/d3", "category": "visual", "stars": 114148, "license": "ISC", "desc": "数据驱动文档与可视化基础库。", "borrow": "排名、占比与条形编码按真实数值映射，不凭感觉画长度。"},
+    {"name": "observablehq/plot", "category": "visual", "stars": 5464, "license": "ISC", "desc": "简洁的探索式可视化语法。", "borrow": "图表先回答一个问题，再决定是否保留图例和坐标轴。"},
+    {"name": "airbnb/visx", "category": "visual", "stars": 21140, "license": "MIT", "desc": "低层 React 可视化组件。", "borrow": "数据标记与文字分层，视觉元素不能遮挡关键数值。"},
+    {"name": "recharts/recharts", "category": "visual", "stars": 27937, "license": "MIT", "desc": "基于 D3 的 React 图表库。", "borrow": "指标卡与微型图配合，先给结论再给细节。"},
+    {"name": "chartjs/Chart.js", "category": "visual", "stars": 67868, "license": "MIT", "desc": "简单灵活的 HTML5 图表库。", "borrow": "少量高对比色比彩虹色板更容易扫读。"},
+    {"name": "excalidraw/excalidraw", "category": "visual", "stars": 137583, "license": "MIT", "desc": "手绘风虚拟白板。", "borrow": "流程草图先用方框和箭头把关系讲清楚，再精修视觉。"},
+    {"name": "penpot/penpot", "category": "visual", "stars": 63575, "license": "MPL-2.0", "desc": "开源产品设计平台。", "borrow": "先在设计稿里跑通栅格与断点，再落到 CSS。"},
+
+    {"name": "w3c/aria-practices", "category": "a11y", "stars": 1376, "license": "见仓库", "desc": "WAI-ARIA 作者实践指南。", "borrow": "Tabs、Dialog、Accordion 的语义角色与键盘约定逐项对齐。"},
+    {"name": "dequelabs/axe-core", "category": "a11y", "stars": 8036, "license": "MPL-2.0", "desc": "自动化 Web 可访问性测试引擎。", "borrow": "上线前检查对比度、标签关联、按钮名称与地标。"},
+    {"name": "a11yproject/a11yproject.com", "category": "a11y", "stars": 3917, "license": "Apache-2.0", "desc": "社区驱动的数字无障碍指南。", "borrow": "焦点可见、跳转主内容、减少动效、触控尺寸至少 44px。"},
+    {"name": "vercel/geist-font", "category": "a11y", "stars": 3840, "license": "OFL-1.1", "desc": "Geist 字体家族。", "borrow": "标题紧字距、正文松行高；中文回退到 PingFang SC。"},
+    {"name": "rsms/inter", "category": "a11y", "stars": 20205, "license": "OFL-1.1", "desc": "为屏幕设计的开源字体。", "borrow": "数字使用等宽数字（tabular-nums），指标与表格对齐不跳动。"}
+  ]
+}

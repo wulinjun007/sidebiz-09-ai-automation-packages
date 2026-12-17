@@ -1,280 +1,951 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>09 · AI 自动化工作流轻量套餐配置</title>
-<meta name="description" content="n8n / Coze / 飞书 AI 自动化轻量套餐：在线配置器生成 n8n 骨架，20 个 GitHub 项目许可证核查，n8n 与 n8n-mcp 本机实测，7 天验证方案。">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="styles.css"></head><body>
-<section id="top" class="hero"><div class="hero-txt"><p class="kicker">SIDEBIZ · 09 · AI AUTOMATION PACKAGES</p>
-<h1>自动化流程，<br>坏了<span class="cu">谁来兜</span>？</h1>
-<p>小团队找人搭 n8n、Coze 或飞书自动化，最怕两件事：报价说不清，上线后一出错就没人管。这里研究的是：怎样把常见需求做成 <b>3 个固定范围的套餐</b>，每个都自带<b>重试、超时兜底和人工退回</b>，凭据由客户自己填，再用 7 天验证有没有人买。</p>
-<ul class="facts"><li><b>3/3</b><span>样例走对分支<br>n8n 本机执行</span></li><li><b>0</b><span>校验错误<br>3 份工作流</span></li><li><b>20</b><span>个 GitHub 项目<br>许可证逐个核查</span></li></ul>
-<nav class="toc"><a href="#tool">05 配置器</a><a href="#brief">01 需求</a><a href="#salary">02 年薪</a><a href="#github">03 GitHub</a><a href="#principles">04 七问</a><a href="#scale">06 百倍</a><a href="#risks">07 风险</a><a href="#models">08 模型</a><a href="#rounds">09 迭代</a><a href="#verify">10 验证</a></nav></div>
-<figure class="hero-img"><img data-img="hero" alt="哑光绿色电路板，铜色走线连接左侧四个输入焊盘、中间三颗芯片和右侧两个输出接口" width="1280" height="720"><figcaption>示意图（AI 生成）</figcaption></figure></section><section id="tool"><header class="sh"><span class="no">05</span><div><h2>套餐配置器</h2><p class="lead">勾选触发源、处理节点和输出，右侧实时画出流程板，并计算节点数、月调用成本和交付工时，同时检查重试、超时兜底和人工退回是否齐全。生成的 n8n JSON 只含占位符，凭据要你自己在 n8n 里填。全部在浏览器本地计算，不上传。</p></div></header>
-<div class="cfg"><div class="cfg-grid"><div class="pick">
-<fieldset><legend>触发源</legend><div id="gTrig" class="pads"></div></fieldset>
-<fieldset><legend>处理节点</legend><div id="gProc" class="pads"></div></fieldset>
-<fieldset><legend>输出</legend><div id="gOut" class="pads"></div></fieldset>
-<fieldset><legend>故障处理</legend><div class="pads"><label class="pad"><input type="checkbox" id="oFb" checked><span>超时兜底（本地规则）</span></label><label class="pad"><input type="checkbox" id="oRet" checked><span>人工退回只重做这一条</span></label></div></fieldset>
-<fieldset><legend>成本参数</legend>
-<label class="num">月运行次数 <b id="runsV" class="mono"></b><input type="range" id="runs" min="50" max="5000" step="50" value="600"></label>
-<label class="num">每次调用 token <input type="number" id="tok" value="1500" min="100" step="100"></label>
-<label class="num">每千 token 单价（元）<input type="number" id="price" value="0.004" min="0" step="0.001"><span class="small">示例值，按你用的模型官方价填写</span></label>
-</fieldset></div>
-<div class="board-col"><div class="board" id="board"></div>
-<div class="meters" id="meters"></div><ul class="checks" id="checks"></ul>
-<div class="outs"><div class="tabs" id="outTabs"><button data-o="json" class="on">n8n JSON</button><button data-o="list">配置清单</button><button data-o="quote">报价草稿</button></div>
-<pre id="code" class="code" tabindex="0"></pre><div class="btns"><button id="copy" class="btn ghost">复制</button><button id="dl" class="btn">下载当前内容</button></div>
-<p class="small">提示：下载的 JSON 可在 n8n 里「Import from File」。导入后逐个打开标注了凭据的节点，绑定你自己的凭据；Webhook 地址由 n8n 生成。</p></div></div></div></div></section><section id="brief"><header class="sh"><span class="no">01</span><div><h2>深度重写需求</h2><p class="lead">先回答专家四问，再把原始需求改写成可以检验的版本，最后按原需求的 ①–⑤ 给出方案。</p></div></header><h3>① 顶尖专家会做、但你没要求的事</h3>
-<ol><li>先定范围再报价：每个套餐写死「1 类触发 + 1–2 个处理 + 1–2 个输出」，超出就是定制。报价不透明的根源是范围不固定。</li><li>凭据一律由客户自己填：交付物里只有占位符，远程协助时客户自己粘贴密钥，卖家不索要、不保存账号密码。</li><li>每个调用外部服务的节点都带失败处理：重试几次、间隔多久、仍失败走哪条分支、谁收到通知。</li><li>人工兜底写进流程，不靠客服：模型拿不准或超时的条目进入人工队列；人工退回时只重做这一条。</li><li>交付前自动质检：工作流 JSON 先过校验器（本站 t2 用 n8n-mcp 实测），再在本机执行一遍演示数据（t1）。</li><li>售后边界写在详情页第一屏：调试次数、维护期、不代管账号、不做 API 中转。</li></ol>
-<h3>② 应该从哪些原始一手素材入手</h3>
-<div class="tw"><table class="ledger"><thead><tr><th class="n">#</th><th>素材</th><th>为什么是一手</th><th>获取方式</th></tr></thead><tbody><tr><td class="n">01</td><td>n8n 官方文档：Error handling、Retry on fail、Wait 节点、Sustainable Use License 原文</td><td>重试和人工等待在 n8n 里怎样工作，许可证允许什么</td><td>docs.n8n.io 公开</td></tr><tr><td class="n">02</td><td>飞书开放平台文档：事件订阅（加密与签名）、多维表格记录接口、消息卡片回调</td><td>飞书触发和输出的接口与安全要求</td><td>open.feishu.cn 公开</td></tr><tr><td class="n">03</td><td>扣子（Coze）开发文档与 coze-studio 源码</td><td>Coze 套餐的能力边界</td><td>coze.cn 与 GitHub 公开</td></tr><tr><td class="n">04</td><td>《个人信息保护法》第 6 条（最小必要）与第 13 条（处理的合法性基础）</td><td>客户数据只能收集流程需要的部分</td><td>国家法律法规数据库公开</td></tr><tr><td class="n">05</td><td>闲鱼平台关于 AI 类商品的治理规则</td><td>哪些 AI 商品不能上架（境外账号、API 中转等）</td><td>本人在闲鱼规则中心查看，本站不抓取</td></tr><tr><td class="n">06</td><td>自己跑一遍的执行记录（本站 trials/t1、t1b）</td><td>重试、错误分支、人工分支的真实行为</td><td>本机实测</td></tr></tbody></table></div>
-<h3>③ 具体方法与专业工具</h3>
-<ul><li>方法：固定范围套餐、失败模式清单（超时、限流、鉴权失败、数据格式错）、幂等写入、人工在环（human-in-the-loop）、数据最小化。</li><li>工具：n8n（主交付平台）、n8n-mcp（工作流校验）、飞书开放平台与 node-sdk（事件验签）、扣子 / coze-studio（Coze 版套餐）、LangGraph（退回重做机制参照）。</li><li>AI 侧：模型只做分类和摘要；流程是否合格由校验器和演示执行判断，不由模型自评。</li></ul>
-<h3>④ 你我之外的客观依据</h3>
-<ul><li>可复现：n8n 2.50.14 本机执行演示流程，3 条样例分别进入自动、兜底、人工三条路线（trials/t1_out.json）。</li><li>可复现：整节点失败时 n8n 重试 3 次（约 2 秒）后才走错误输出；单条数据报错不会触发节点重试（t1b_out.json 与 t1 对照）。</li><li>可复现：n8n-mcp 校验本站生成的骨架 0 错误；故意写坏的对照组报 4 个错误（t2_out.json、t2b_out.json）。</li><li>已知证据（来自需求原文，截图核验）：闲鱼店「阿布AI智能体」来闲鱼 6 年，全店卖出 1,289，好评率 100%。</li><li>同一家店 n8n 定制挂牌 ¥68；主页单品「已售出 5」，不等于全店卖出。</li><li>已知证据（媒体样本）：林晓接企业 OpenClaw 工作流定制，起价 800 元，首月 4 单 3,200 元；热点可能退去。</li><li>未知：真实客单价、每单调试和售后耗时、需求能否持续。</li></ul>
-<h3>重写后的需求</h3>
-<p>产品：3 个固定范围的「AI 自动化轻量套餐」，以 n8n 为主、Coze 为备选，输出到飞书多维表格和群通知。每个套餐交付一份工作流 JSON、配置清单、3 分钟演示录屏和故障处理说明。</p>
-<ul><li>每个套餐都包含：重试（3 次、间隔 2 秒，建议值）、模型超时的本地兜底、人工审批与退回（C 套餐）。</li><li>交付前必须通过：校验器 0 错误；演示数据执行成功；交付文件里搜不到任何密钥。</li><li>不代管客户账号；凭据由客户在自己的 n8n 或扣子里填写。</li><li>7 天验证：搭 1 条自己副业用的示范流程并录屏，写上架草稿，由本人确认后发布。成功线与止损线见下方 ④（建议值）。</li></ul>
-<h3>方案 ① 细分受众与付费触发点</h3>
-<div class="tw"><table class="ledger"><thead><tr><th class="n">#</th><th>客户</th><th>高频场景（可标准化）</th><th>付费触发点</th></tr></thead><tbody><tr><td class="n">01</td><td>自媒体创作者</td><td>评论/私信关键词登记到表格；每天汇总选题素材；多平台发布前的检查清单提醒</td><td>粉丝咨询漏回、素材散落</td></tr><tr><td class="n">02</td><td>小微商家</td><td>表单咨询自动分类并通知；订单异常提醒；每周销售小结推送到群</td><td>客户跟进慢、靠人记</td></tr><tr><td class="n">03</td><td>设计/运营个人</td><td>需求登记 → AI 摘要 → 多维表格；日报自动汇总；资料链接归档</td><td>每天重复整理 30 分钟以上</td></tr></tbody></table></div>
-<h3>方案 ② MVP 套餐与交付清单</h3>
-<div class="tw"><table class="ledger"><thead><tr><th class="n">#</th><th>套餐</th><th>输入</th><th>处理</th><th>输出</th><th>交付物</th><th>客户需自备</th></tr></thead><tbody><tr><td class="n">01</td><td>A 咨询登记</td><td>表单或 Webhook</td><td>AI 分类（失败走本地规则）</td><td>飞书多维表格</td><td>工作流 JSON、配置清单、录屏</td><td>n8n（自托管或云）、飞书自建应用、模型账号（国内合规模型）</td></tr><tr><td class="n">02</td><td>B 日报汇总</td><td>定时（每天 9:00）+ 飞书消息</td><td>AI 摘要</td><td>飞书群通知</td><td>同上</td><td>同上 + 群机器人</td></tr><tr><td class="n">03</td><td>C 客户跟进</td><td>表单 / 飞书消息 / Webhook</td><td>AI 分类 + 摘要 + 人工审批（可退回）</td><td>多维表格 + 群通知</td><td>同上 + 审批卡片说明</td><td>同上</td></tr></tbody></table></div>
-<h3>方案 ③ 定价阶梯与售后边界（建议值，未验证）</h3>
-<div class="tw"><table class="ledger"><thead><tr><th class="n">#</th><th>档位</th><th>价格</th><th>包含</th><th>边界</th></tr></thead><tbody><tr><td class="n">01</td><td>A 咨询登记</td><td>¥99</td><td>2 次远程调试、7 天答疑</td><td>不代管账号；凭据客户自己填</td></tr><tr><td class="n">02</td><td>B 日报汇总</td><td>¥199</td><td>2 次远程调试、14 天答疑</td><td>同上</td></tr><tr><td class="n">03</td><td>C 客户跟进</td><td>¥399</td><td>3 次远程调试、30 天答疑</td><td>同上；审批人数 ≤3</td></tr><tr><td class="n">04</td><td>维护（可选）</td><td>¥49 / 月</td><td>接口变动后的修复，每月 1 次</td><td>不含新增功能</td></tr><tr><td class="n">05</td><td>定制</td><td>¥800 起</td><td>按需求单独报价</td><td>参照媒体样本起价；先付定金</td></tr></tbody></table></div>
-<p>对照：¥68 是闲鱼单个卖家的挂牌价，不代表成交价；800 元是媒体报道的企业定制起价。套餐放在两者之间，用固定范围和故障处理来支撑价格。超出调试次数，按次 ¥50（建议值）。</p>
-<h3>方案 ④ 7 天最小验证</h3>
-<div class="tw"><table class="ledger"><thead><tr><th class="n">#</th><th>天</th><th>动作</th><th>产出</th></tr></thead><tbody><tr><td class="n">01</td><td>D1</td><td>搭示范流程：副业咨询登记（表单 → AI 分类 → 多维表格）</td><td>可运行流程</td></tr><tr><td class="n">02</td><td>D2</td><td>加重试、超时兜底、人工复核；用本站配置器导出骨架对照</td><td>t1 同款三条路线</td></tr><tr><td class="n">03</td><td>D3</td><td>录 3 分钟演示（结构见 ⑤）</td><td>录屏</td></tr><tr><td class="n">04</td><td>D4</td><td>写上架草稿：3 条标题、详情页、售后边界</td><td>草稿（本人确认）</td></tr><tr><td class="n">05</td><td>D5</td><td>本人确认后发布（我不代发）</td><td>—</td></tr><tr><td class="n">06</td><td>D6–D7</td><td>记录咨询数、成交数、每次咨询耗时</td><td>数据表</td></tr></tbody></table></div>
-<p>成功线（建议值）：7 天咨询 ≥5 且成交 ≥1。止损线（建议值）：7 天咨询 &lt;2，或任何一单的调试超过 3 小时。</p>
-<h3>方案 ⑤ 上架标题、演示结构与避坑</h3>
-<ol><li>标题草稿 1：n8n 自动化轻量套餐｜表单 → AI 分类 → 飞书多维表格，固定价，含 2 次调试</li><li>标题草稿 2：飞书日报自动汇总｜每天 9 点 AI 摘要推送到群，流程文件 + 录屏教程</li><li>标题草稿 3：客户跟进自动流程｜咨询自动分类，人工确认后入表并通知，不碰你的账号密码</li></ol>
-<div class="tw"><table class="ledger"><thead><tr><th class="n">#</th><th>演示时间</th><th>内容</th></tr></thead><tbody><tr><td class="n">01</td><td>0–10 秒</td><td>先看结果：提交一条咨询，多维表格自动多出一行</td></tr><tr><td class="n">02</td><td>10–60 秒</td><td>按节点讲流程：触发 → 统一字段 → AI 分类 → 写入</td></tr><tr><td class="n">03</td><td>60–100 秒</td><td>故障演示：模型超时走兜底；审批人点「退回」只重做这一条</td></tr><tr><td class="n">04</td><td>100–150 秒</td><td>你需要准备什么：账号、权限、凭据填在哪</td></tr><tr><td class="n">05</td><td>150–180 秒</td><td>售后边界：调试次数、维护期、不代管账号</td></tr></tbody></table></div>
-<ul><li>不碰：境外模型账号代注册、API 中转或转售、越狱提示词，这些属于闲鱼 AI 治理禁止项。</li><li>不收集客户敏感数据：流程只保留需要的字段；测试用假数据。</li><li>避免无限调试：次数写进详情页，超出按次收费或退款结束。</li><li>不承诺收益，不卖教程课。</li></ul><figure class="inline-img"><img data-img="desk" alt="书桌上的笔记本电脑显示节点连线图，旁边是打勾的检查清单和电路板杯垫" width="640" height="480"><figcaption>交付时连同检查清单一起给客户（示意图，AI 生成）</figcaption></figure></section><section id="salary"><header class="sh"><span class="no">02</span><div><h2>四档年薪的 AI 用法</h2><p class="lead">区别不在会不会拖节点，而在谁定义失败怎么处理、谁掌握验证回路。每一档都落到「轻量套餐」上。</p></div></header><div class="tw"><table class="ledger"><thead><tr><th class="n">#</th><th>层级</th><th>AI 角色</th><th>人做什么</th><th>方向 09 的具体工作流</th><th>别人抄不走的部分</th></tr></thead><tbody><tr><td class="n">01</td><td>30–80w</td><td>帮忙写节点和表达式</td><td>按客户需求逐个搭流程、手动调试</td><td>问 AI 节点怎么配 → 在 n8n 里拖 → 客户环境里反复试</td><td>熟练度</td></tr><tr><td class="n">02</td><td>100–300w</td><td>套餐生成器</td><td>把场景抽象成可勾选的配置</td><td>配置器勾选 → 生成 JSON 骨架 → n8n-mcp 校验 → 演示数据执行 → 只人工处理客户环境</td><td>固定范围和故障处理模板</td></tr><tr><td class="n">03</td><td>500w–千万</td><td>评估标准制定者</td><td>定义「一个合格的自动化流程」的检查项</td><td>把重试、兜底、人工退回、凭据隔离、数据最小化写成公开检查表；让 AI 扮演「乱填数据的用户」「断网的接口」做压力测试</td><td>检查表本身被引用</td></tr><tr><td class="n">04</td><td>上亿</td><td>决策沙盘</td><td>决定做服务、模板店还是平台</td><td>推演：按单服务 / 模板订阅 / 给企业做内部自动化平台，各自的交付成本和被平台官方模板替代的风险</td><td>路线判断</td></tr></tbody></table></div>
-<h3>现在就能跑的工作流（个人、零额外资源）</h3>
-<ol><li>先写裁判：校验器 0 错误、演示执行成功、文件里无密钥、三条分支齐全（本站 t1、t2 已经能跑）。</li><li>用配置器勾选生成骨架，而不是从空白画布开始。</li><li>在本机 n8n 里用假数据跑一遍，确认自动、兜底、人工三条路线。</li><li>对抗：让模型扮演「填了乱码的客户」和「突然超时的接口」，补齐缺的分支。</li><li>交付：骨架 + 配置清单 + 录屏；凭据由客户自己填。</li></ol>
-<p class="note">对 HMI 转型的直接迁移：座舱里的语音助手和车机服务同样要处理「超时、降级、交给人」。把「三条分支 + 检查表」写成作品集里的服务设计案例。</p></section><section id="github"><header class="sh"><span class="no">03</span><div><h2>GitHub 20 个项目：统一样题与排名</h2><p class="lead">检索时间 2026-12-17 04:33–04:40（上海时间）。每个项目都用 listCommits 取到默认分支最新 commit；n8n、Dify、Activepieces、Windmill、Inngest、LiteLLM、Pipedream、n8n-docs、模板库的许可证读取了原文。</p></div></header>
-<div class="unified"><h3>统一样题</h3><p>输入：一句业务需求（例如「表单来的咨询自动分类，记进飞书多维表格，拿不准的让我确认」）。处理：本地生成器出 n8n 骨架，校验器检查，演示数据执行；远程模型负责分类和摘要，超时走本地规则；人工审批可退回单条。输出：工作流 JSON、配置清单、演示记录。</p>
-<div class="two"><div><h4>交付物</h4><ul><li>n8n 工作流 JSON（只含占位符，不含凭据）</li><li>配置清单：客户需自备的账号、权限、回调地址</li><li>演示执行记录：自动、兜底、人工三条路线</li><li>售后边界说明</li></ul></div>
-<div><h4>通过标准</h4><ol><li>校验器 0 错误，对照组必须报错</li><li>演示数据执行成功，每条样例进入预期分支</li><li>远程模型超时 → 本地规则兜底，流程不中断</li><li>人工退回 → 只重做这一条，其余结果保留</li></ol></div></div>
-<ul class="small"><li>查询方式：按 n8n、Coze、飞书、开源自动化平台、持久化执行、模型网关六类列候选，再用 repo: 精确核验 Stars、许可证和归档状态。</li><li>候选 25 个，实纳 20 个。排除 5 个：<ul><li>FlowiseAI/Flowise：仓库已归档</li><li>n8n-io/n8n-docs：文档仓库，Commons Clause 许可，非工具</li><li>PipedreamHQ/pipedream：Pipedream Source Available License，以托管平台为主</li><li>automatisch/automatisch：最近提交 2026-01-15，AGPL + 企业版</li><li>larksuite/oapi-sdk-python：与 larksuite/node-sdk 功能重复，保留一个</li></ul></li><li>评分：业务适配 40 + 本地与远程协同 30 + 运行追踪与恢复 20 + 维护与许可 10。非 OSI、附加条件或混合许可证在最后一项扣分。</li></ul></div>
-<h3>加权得分</h3><div class="chart"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 550" role="img" aria-label="20 个项目加权得分" font-family="PingFang SC,Noto Sans SC,sans-serif">
-<text x="250" y="24" text-anchor="end" font-size="12" fill="#eef1e4" font-family="IBM Plex Mono,ui-monospace,monospace">01 n8n-io/n8n</text>
-<rect x="260.0" y="12" width="212.8" height="16" fill="#eef1e4"/>
-<rect x="472.8" y="12" width="134.4" height="16" fill="#d4893b"/>
-<rect x="607.2" y="12" width="100.8" height="16" fill="#7fb89a"/>
-<rect x="708.0" y="12" width="33.6" height="16" fill="#ff8a66"/>
-<text x="749.6" y="25" font-size="12" fill="#eef1e4" font-weight="700">86</text>
-<text x="890" y="25" text-anchor="end" font-size="11" fill="#b5e57c">实测通过</text>
-<text x="250" y="50" text-anchor="end" font-size="12" fill="#eef1e4" font-family="IBM Plex Mono,ui-monospace,monospace">02 czlonkowski/n8n-mcp</text>
-<rect x="260.0" y="38" width="190.4" height="16" fill="#eef1e4"/>
-<rect x="450.4" y="38" width="145.6" height="16" fill="#d4893b"/>
-<rect x="596.0" y="38" width="78.4" height="16" fill="#7fb89a"/>
-<rect x="674.4" y="38" width="56.0" height="16" fill="#ff8a66"/>
-<text x="738.4" y="51" font-size="12" fill="#eef1e4" font-weight="700">84</text>
-<text x="890" y="51" text-anchor="end" font-size="11" fill="#b5e57c">实测通过</text>
-<text x="250" y="76" text-anchor="end" font-size="12" fill="#eef1e4" font-family="IBM Plex Mono,ui-monospace,monospace">03 larksuite/node-sdk</text>
-<rect x="260.0" y="64" width="179.2" height="16" fill="#eef1e4"/>
-<rect x="439.2" y="64" width="123.2" height="16" fill="#d4893b"/>
-<rect x="562.4" y="64" width="67.2" height="16" fill="#7fb89a"/>
-<rect x="629.6" y="64" width="56.0" height="16" fill="#ff8a66"/>
-<text x="693.6" y="77" font-size="12" fill="#eef1e4" font-weight="700">76</text>
-<text x="890" y="77" text-anchor="end" font-size="11" fill="#ff8a66">实测受限</text>
-<text x="250" y="102" text-anchor="end" font-size="12" fill="#eef1e4" font-family="IBM Plex Mono,ui-monospace,monospace">04 langchain-ai/langgraph</text>
-<rect x="260.0" y="90" width="112.0" height="16" fill="#eef1e4"/>
-<rect x="372.0" y="90" width="134.4" height="16" fill="#d4893b"/>
-<rect x="506.4" y="90" width="112.0" height="16" fill="#7fb89a"/>
-<rect x="618.4" y="90" width="56.0" height="16" fill="#ff8a66"/>
-<text x="682.4" y="103" font-size="12" fill="#eef1e4" font-weight="700">74</text>
-<text x="890" y="103" text-anchor="end" font-size="11" fill="#a3c2b1">源码或文档可见</text>
-<text x="250" y="128" text-anchor="end" font-size="12" fill="#eef1e4" font-family="IBM Plex Mono,ui-monospace,monospace">05 activepieces/activepieces</text>
-<rect x="260.0" y="116" width="168.0" height="16" fill="#eef1e4"/>
-<rect x="428.0" y="116" width="123.2" height="16" fill="#d4893b"/>
-<rect x="551.2" y="116" width="78.4" height="16" fill="#7fb89a"/>
-<rect x="629.6" y="116" width="33.6" height="16" fill="#ff8a66"/>
-<text x="671.2" y="129" font-size="12" fill="#eef1e4" font-weight="700">72</text>
-<text x="890" y="129" text-anchor="end" font-size="11" fill="#a3c2b1">源码或文档可见</text>
-<text x="250" y="154" text-anchor="end" font-size="12" fill="#eef1e4" font-family="IBM Plex Mono,ui-monospace,monospace">06 larksuite/lark-openapi-mcp</text>
-<rect x="260.0" y="142" width="168.0" height="16" fill="#eef1e4"/>
-<rect x="428.0" y="142" width="134.4" height="16" fill="#d4893b"/>
-<rect x="562.4" y="142" width="56.0" height="16" fill="#7fb89a"/>
-<rect x="618.4" y="142" width="44.8" height="16" fill="#ff8a66"/>
-<text x="671.2" y="155" font-size="12" fill="#eef1e4" font-weight="700">72</text>
-<text x="890" y="155" text-anchor="end" font-size="11" fill="#a3c2b1">源码或文档可见</text>
-<text x="250" y="180" text-anchor="end" font-size="12" fill="#eef1e4" font-family="IBM Plex Mono,ui-monospace,monospace">07 langgenius/dify</text>
-<rect x="260.0" y="168" width="156.8" height="16" fill="#eef1e4"/>
-<rect x="416.8" y="168" width="123.2" height="16" fill="#d4893b"/>
-<rect x="540.0" y="168" width="89.6" height="16" fill="#7fb89a"/>
-<rect x="629.6" y="168" width="28.0" height="16" fill="#ff8a66"/>
-<text x="665.6" y="181" font-size="12" fill="#eef1e4" font-weight="700">71</text>
-<text x="890" y="181" text-anchor="end" font-size="11" fill="#a3c2b1">源码或文档可见</text>
-<text x="250" y="206" text-anchor="end" font-size="12" fill="#eef1e4" font-family="IBM Plex Mono,ui-monospace,monospace">08 coze-dev/coze-studio</text>
-<rect x="260.0" y="194" width="168.0" height="16" fill="#eef1e4"/>
-<rect x="428.0" y="194" width="123.2" height="16" fill="#d4893b"/>
-<rect x="551.2" y="194" width="67.2" height="16" fill="#7fb89a"/>
-<rect x="618.4" y="194" width="39.2" height="16" fill="#ff8a66"/>
-<text x="665.6" y="207" font-size="12" fill="#eef1e4" font-weight="700">71</text>
-<text x="890" y="207" text-anchor="end" font-size="11" fill="#a3c2b1">源码或文档可见</text>
-<text x="250" y="232" text-anchor="end" font-size="12" fill="#eef1e4" font-family="IBM Plex Mono,ui-monospace,monospace">09 temporalio/temporal</text>
-<rect x="260.0" y="220" width="89.6" height="16" fill="#eef1e4"/>
-<rect x="349.6" y="220" width="123.2" height="16" fill="#d4893b"/>
-<rect x="472.8" y="220" width="112.0" height="16" fill="#7fb89a"/>
-<rect x="584.8" y="220" width="56.0" height="16" fill="#ff8a66"/>
-<text x="648.8" y="233" font-size="12" fill="#eef1e4" font-weight="700">68</text>
-<text x="890" y="233" text-anchor="end" font-size="11" fill="#a3c2b1">源码或文档可见</text>
-<text x="250" y="258" text-anchor="end" font-size="12" fill="#eef1e4" font-family="IBM Plex Mono,ui-monospace,monospace">10 triggerdotdev/trigger.dev</text>
-<rect x="260.0" y="246" width="100.8" height="16" fill="#eef1e4"/>
-<rect x="360.8" y="246" width="123.2" height="16" fill="#d4893b"/>
-<rect x="484.0" y="246" width="100.8" height="16" fill="#7fb89a"/>
-<rect x="584.8" y="246" width="56.0" height="16" fill="#ff8a66"/>
-<text x="648.8" y="259" font-size="12" fill="#eef1e4" font-weight="700">68</text>
-<text x="890" y="259" text-anchor="end" font-size="11" fill="#a3c2b1">源码或文档可见</text>
-<text x="250" y="284" text-anchor="end" font-size="12" fill="#eef1e4" font-family="IBM Plex Mono,ui-monospace,monospace">11 kestra-io/kestra</text>
-<rect x="260.0" y="272" width="100.8" height="16" fill="#eef1e4"/>
-<rect x="360.8" y="272" width="112.0" height="16" fill="#d4893b"/>
-<rect x="472.8" y="272" width="100.8" height="16" fill="#7fb89a"/>
-<rect x="573.6" y="272" width="56.0" height="16" fill="#ff8a66"/>
-<text x="637.6" y="285" font-size="12" fill="#eef1e4" font-weight="700">66</text>
-<text x="890" y="285" text-anchor="end" font-size="11" fill="#a3c2b1">源码或文档可见</text>
-<text x="250" y="310" text-anchor="end" font-size="12" fill="#eef1e4" font-family="IBM Plex Mono,ui-monospace,monospace">12 windmill-labs/windmill</text>
-<rect x="260.0" y="298" width="112.0" height="16" fill="#eef1e4"/>
-<rect x="372.0" y="298" width="123.2" height="16" fill="#d4893b"/>
-<rect x="495.2" y="298" width="100.8" height="16" fill="#7fb89a"/>
-<rect x="596.0" y="298" width="33.6" height="16" fill="#ff8a66"/>
-<text x="637.6" y="311" font-size="12" fill="#eef1e4" font-weight="700">66</text>
-<text x="890" y="311" text-anchor="end" font-size="11" fill="#a3c2b1">源码或文档可见</text>
-<text x="250" y="336" text-anchor="end" font-size="12" fill="#eef1e4" font-family="IBM Plex Mono,ui-monospace,monospace">13 node-red/node-red</text>
-<rect x="260.0" y="324" width="123.2" height="16" fill="#eef1e4"/>
-<rect x="383.2" y="324" width="112.0" height="16" fill="#d4893b"/>
-<rect x="495.2" y="324" width="67.2" height="16" fill="#7fb89a"/>
-<rect x="562.4" y="324" width="56.0" height="16" fill="#ff8a66"/>
-<text x="626.4" y="337" font-size="12" fill="#eef1e4" font-weight="700">64</text>
-<text x="890" y="337" text-anchor="end" font-size="11" fill="#a3c2b1">源码或文档可见</text>
-<text x="250" y="362" text-anchor="end" font-size="12" fill="#eef1e4" font-family="IBM Plex Mono,ui-monospace,monospace">14 BerriAI/litellm</text>
-<rect x="260.0" y="350" width="100.8" height="16" fill="#eef1e4"/>
-<rect x="360.8" y="350" width="134.4" height="16" fill="#d4893b"/>
-<rect x="495.2" y="350" width="67.2" height="16" fill="#7fb89a"/>
-<rect x="562.4" y="350" width="39.2" height="16" fill="#ff8a66"/>
-<text x="609.6" y="363" font-size="12" fill="#eef1e4" font-weight="700">61</text>
-<text x="890" y="363" text-anchor="end" font-size="11" fill="#a3c2b1">源码或文档可见</text>
-<text x="250" y="388" text-anchor="end" font-size="12" fill="#eef1e4" font-family="IBM Plex Mono,ui-monospace,monospace">15 inngest/inngest</text>
-<rect x="260.0" y="376" width="89.6" height="16" fill="#eef1e4"/>
-<rect x="349.6" y="376" width="123.2" height="16" fill="#d4893b"/>
-<rect x="472.8" y="376" width="100.8" height="16" fill="#7fb89a"/>
-<rect x="573.6" y="376" width="28.0" height="16" fill="#ff8a66"/>
-<text x="609.6" y="389" font-size="12" fill="#eef1e4" font-weight="700">61</text>
-<text x="890" y="389" text-anchor="end" font-size="11" fill="#a3c2b1">源码或文档可见</text>
-<text x="250" y="414" text-anchor="end" font-size="12" fill="#eef1e4" font-family="IBM Plex Mono,ui-monospace,monospace">16 coze-dev/coze-loop</text>
-<rect x="260.0" y="402" width="78.4" height="16" fill="#eef1e4"/>
-<rect x="338.4" y="402" width="100.8" height="16" fill="#d4893b"/>
-<rect x="439.2" y="402" width="89.6" height="16" fill="#7fb89a"/>
-<rect x="528.8" y="402" width="50.4" height="16" fill="#ff8a66"/>
-<text x="587.2" y="415" font-size="12" fill="#eef1e4" font-weight="700">57</text>
-<text x="890" y="415" text-anchor="end" font-size="11" fill="#a3c2b1">源码或文档可见</text>
-<text x="250" y="440" text-anchor="end" font-size="12" fill="#eef1e4" font-family="IBM Plex Mono,ui-monospace,monospace">17 huginn/huginn</text>
-<rect x="260.0" y="428" width="100.8" height="16" fill="#eef1e4"/>
-<rect x="360.8" y="428" width="89.6" height="16" fill="#d4893b"/>
-<rect x="450.4" y="428" width="67.2" height="16" fill="#7fb89a"/>
-<rect x="517.6" y="428" width="44.8" height="16" fill="#ff8a66"/>
-<text x="570.4" y="441" font-size="12" fill="#eef1e4" font-weight="700">54</text>
-<text x="890" y="441" text-anchor="end" font-size="11" fill="#a3c2b1">源码或文档可见</text>
-<text x="250" y="466" text-anchor="end" font-size="12" fill="#eef1e4" font-family="IBM Plex Mono,ui-monospace,monospace">18 enescingoz/awesome-n8n-templates</text>
-<rect x="260.0" y="454" width="145.6" height="16" fill="#eef1e4"/>
-<rect x="405.6" y="454" width="78.4" height="16" fill="#d4893b"/>
-<rect x="484.0" y="454" width="33.6" height="16" fill="#7fb89a"/>
-<rect x="517.6" y="454" width="44.8" height="16" fill="#ff8a66"/>
-<text x="570.4" y="467" font-size="12" fill="#eef1e4" font-weight="700">54</text>
-<text x="890" y="467" text-anchor="end" font-size="11" fill="#a3c2b1">源码或文档可见</text>
-<text x="250" y="492" text-anchor="end" font-size="12" fill="#eef1e4" font-family="IBM Plex Mono,ui-monospace,monospace">19 coze-dev/coze-js</text>
-<rect x="260.0" y="480" width="123.2" height="16" fill="#eef1e4"/>
-<rect x="383.2" y="480" width="100.8" height="16" fill="#d4893b"/>
-<rect x="484.0" y="480" width="33.6" height="16" fill="#7fb89a"/>
-<rect x="517.6" y="480" width="44.8" height="16" fill="#ff8a66"/>
-<text x="570.4" y="493" font-size="12" fill="#eef1e4" font-weight="700">54</text>
-<text x="890" y="493" text-anchor="end" font-size="11" fill="#a3c2b1">源码或文档可见</text>
-<text x="250" y="518" text-anchor="end" font-size="12" fill="#eef1e4" font-family="IBM Plex Mono,ui-monospace,monospace">20 Zie619/n8n-workflows</text>
-<rect x="260.0" y="506" width="134.4" height="16" fill="#eef1e4"/>
-<rect x="394.4" y="506" width="78.4" height="16" fill="#d4893b"/>
-<rect x="472.8" y="506" width="33.6" height="16" fill="#7fb89a"/>
-<rect x="506.4" y="506" width="22.4" height="16" fill="#ff8a66"/>
-<text x="536.8" y="519" font-size="12" fill="#eef1e4" font-weight="700">48</text>
-<text x="890" y="519" text-anchor="end" font-size="11" fill="#a3c2b1">源码或文档可见</text>
-<rect x="260" y="534" width="10" height="10" fill="#eef1e4"/><text x="274" y="543" font-size="11" fill="#a3c2b1">业务适配</text>
-<rect x="380" y="534" width="10" height="10" fill="#d4893b"/><text x="394" y="543" font-size="11" fill="#a3c2b1">本地远程协同</text>
-<rect x="500" y="534" width="10" height="10" fill="#7fb89a"/><text x="514" y="543" font-size="11" fill="#a3c2b1">运行追踪恢复</text>
-<rect x="620" y="534" width="10" height="10" fill="#ff8a66"/><text x="634" y="543" font-size="11" fill="#a3c2b1">维护许可</text>
-</svg></div>
-<h3>排名总表</h3>
-<div class="tw"><table class="ledger dense"><thead><tr><th class="n">#</th><th>项目</th><th>commit</th><th>得分</th><th>状态</th><th>核心机制</th></tr></thead><tbody><tr class="hot"><td class="n">01</td><td><a href="#r01">n8n-io/n8n</a><br><span class="small">★214355 · Sustainable Use License（fair-code，非 OSI）</span></td><td class="mono">5f83192<br><span class="small">2026-12-17</span></td><td class="mono b">86</td><td><span class="st st-ok">实测通过</span></td><td>可视化工作流引擎：节点级 retryOnFail / maxTries、onError=continueErrorOutput 错误输出分支、Wait 节点挂起等人工、执行记录落库</td></tr><tr class="hot"><td class="n">02</td><td><a href="#r02">czlonkowski/n8n-mcp</a><br><span class="small">★23410 · MIT</span></td><td class="mono">e3e70ba<br><span class="small">2026-12-12</span></td><td class="mono b">84</td><td><span class="st st-ok">实测通过</span></td><td>MCP Server：内置 n8n 节点库数据，提供 search_nodes / get_node / validate_workflow，让 AI 助手按真实节点定义生成和校验工作流</td></tr><tr class="hot"><td class="n">03</td><td><a href="#r03">larksuite/node-sdk</a><br><span class="small">★300 · MIT</span></td><td class="mono">210f32a<br><span class="small">2026-12-14</span></td><td class="mono b">76</td><td><span class="st st-lim">实测受限</span></td><td>飞书官方 Node SDK：API 客户端、事件订阅 EventDispatcher（解密 + 签名校验）、URL 校验 challenge、卡片回调处理</td></tr><tr class=""><td class="n">04</td><td><a href="#r04">langchain-ai/langgraph</a><br><span class="small">★46400 · MIT</span></td><td class="mono">7e673f6<br><span class="small">2026-12-17</span></td><td class="mono b">74</td><td><span class="st st-doc">源码或文档可见</span></td><td>状态图编排：checkpointer 持久化每一步状态，interrupt() 暂停等人、Command(resume) 继续；节点级重试策略</td></tr><tr class=""><td class="n">05</td><td><a href="#r05">activepieces/activepieces</a><br><span class="small">★26141 · MIT（ee 目录除外）</span></td><td class="mono">5f04072<br><span class="small">2026-12-17</span></td><td class="mono b">72</td><td><span class="st st-doc">源码或文档可见</span></td><td>开源自动化平台：pieces 插件体系（TypeScript）、流程版本、分支与循环、内置人工审批（approval）步骤</td></tr><tr class=""><td class="n">06</td><td><a href="#r06">larksuite/lark-openapi-mcp</a><br><span class="small">★890 · MIT</span></td><td class="mono">2192035<br><span class="small">2025-08-14</span></td><td class="mono b">72</td><td><span class="st st-doc">源码或文档可见</span></td><td>飞书官方 OpenAPI MCP：把多维表格、消息、文档等接口包装成 MCP 工具，支持按工具白名单开放</td></tr><tr class=""><td class="n">07</td><td><a href="#r07">langgenius/dify</a><br><span class="small">★163165 · 修改版 Apache-2.0（附加条件）</span></td><td class="mono">0c286b8<br><span class="small">2026-12-16</span></td><td class="mono b">71</td><td><span class="st st-doc">源码或文档可见</span></td><td>LLM 应用平台：工作流、RAG、节点失败重试与错误分支、运行日志与 token 统计</td></tr><tr class=""><td class="n">08</td><td><a href="#r08">coze-dev/coze-studio</a><br><span class="small">★21851 · Apache-2.0</span></td><td class="mono">fefb05f<br><span class="small">2026-07-29</span></td><td class="mono b">71</td><td><span class="st st-doc">源码或文档可见</span></td><td>扣子开源版：可视化工作流 + 智能体 + 插件 + 知识库，Go 后端，可本地部署</td></tr><tr class=""><td class="n">09</td><td><a href="#r09">temporalio/temporal</a><br><span class="small">★25111 · MIT</span></td><td class="mono">6ceffa1<br><span class="small">2026-12-16</span></td><td class="mono b">68</td><td><span class="st st-doc">源码或文档可见</span></td><td>持久化执行引擎：Activity 超时与重试策略（初始间隔、退避系数、最大次数）、Signal 等人工、事件历史可回放</td></tr><tr class=""><td class="n">10</td><td><a href="#r10">triggerdotdev/trigger.dev</a><br><span class="small">★16963 · Apache-2.0</span></td><td class="mono">33ff850<br><span class="small">2026-12-17</span></td><td class="mono b">68</td><td><span class="st st-doc">源码或文档可见</span></td><td>TypeScript 后台任务平台：任务级 retry 配置、wait.for / waitpoint 等人工、运行面板</td></tr><tr class=""><td class="n">11</td><td><a href="#r11">kestra-io/kestra</a><br><span class="small">★30535 · Apache-2.0</span></td><td class="mono">6051130<br><span class="small">2026-12-16</span></td><td class="mono b">66</td><td><span class="st st-doc">源码或文档可见</span></td><td>声明式（YAML）编排：任务重试、超时、errors 分支、Pause 任务等人工</td></tr><tr class=""><td class="n">12</td><td><a href="#r12">windmill-labs/windmill</a><br><span class="small">★19124 · Apache-2.0 / AGPLv3 / 商业混合</span></td><td class="mono">1f67746<br><span class="small">2026-12-17</span></td><td class="mono b">66</td><td><span class="st st-doc">源码或文档可见</span></td><td>代码优先的流程平台：脚本即节点、审批步骤（approval）、错误处理器、定时与 Webhook</td></tr><tr class=""><td class="n">13</td><td><a href="#r13">node-red/node-red</a><br><span class="small">★23977 · Apache-2.0</span></td><td class="mono">da85f1c<br><span class="small">2026-12-16</span></td><td class="mono b">64</td><td><span class="st st-doc">源码或文档可见</span></td><td>低代码事件流：节点 + 连线、catch 节点捕获错误、流程导出为 JSON</td></tr><tr class=""><td class="n">14</td><td><a href="#r14">BerriAI/litellm</a><br><span class="small">★65155 · MIT（enterprise 目录除外）</span></td><td class="mono">4616ce2<br><span class="small">2026-12-17</span></td><td class="mono b">61</td><td><span class="st st-doc">源码或文档可见</span></td><td>模型网关：统一 OpenAI 格式调用多家模型，超时、重试、fallback 模型、按 key 统计花费</td></tr><tr class=""><td class="n">15</td><td><a href="#r15">inngest/inngest</a><br><span class="small">★6134 · SSPL（服务端）</span></td><td class="mono">831180c<br><span class="small">2026-12-17</span></td><td class="mono b">61</td><td><span class="st st-doc">源码或文档可见</span></td><td>步骤函数：step.run 自动重试、step.waitForEvent 等待外部事件、并发与限流</td></tr><tr class=""><td class="n">16</td><td><a href="#r16">coze-dev/coze-loop</a><br><span class="small">★5823 · Apache-2.0</span></td><td class="mono">36b9796<br><span class="small">2026-11-10</span></td><td class="mono b">57</td><td><span class="st st-doc">源码或文档可见</span></td><td>扣子罗盘开源版：Prompt 调试、评测集、运行观测（trace）</td></tr><tr class=""><td class="n">17</td><td><a href="#r17">huginn/huginn</a><br><span class="small">★50785 · MIT</span></td><td class="mono">28536de<br><span class="small">2026-12-14</span></td><td class="mono b">54</td><td><span class="st st-doc">源码或文档可见</span></td><td>自托管「代理」：监控网页、RSS、邮件，按事件链处理，老牌稳定</td></tr><tr class=""><td class="n">18</td><td><a href="#r18">enescingoz/awesome-n8n-templates</a><br><span class="small">★26862 · CC-BY-4.0</span></td><td class="mono">8271103<br><span class="small">2026-09-12</span></td><td class="mono b">54</td><td><span class="st st-doc">源码或文档可见</span></td><td>280+ 个 n8n 模板合集，按 Gmail、Telegram、Notion、AI 等分类</td></tr><tr class=""><td class="n">19</td><td><a href="#r19">coze-dev/coze-js</a><br><span class="small">★294 · MIT</span></td><td class="mono">0023db5<br><span class="small">2026-05-18</span></td><td class="mono b">54</td><td><span class="st st-doc">源码或文档可见</span></td><td>扣子 API 的 JS SDK：调用智能体、工作流，流式输出</td></tr><tr class=""><td class="n">20</td><td><a href="#r20">Zie619/n8n-workflows</a><br><span class="small">★57554 · MIT（内容来源需核实）</span></td><td class="mono">94007c1<br><span class="small">2026-06-24</span></td><td class="mono b">48</td><td><span class="st st-doc">源码或文档可见</span></td><td>大规模 n8n 工作流收集库，带检索页面</td></tr></tbody></table></div>
-<h3>三分支总图</h3>
-<div class="branch" id="branch"><div class="tabs" role="tablist">
-<button class="on" data-b="n" role="tab">正常执行</button><button data-b="t" role="tab">模型超时</button><button data-b="r" role="tab">人工退回</button>
-<button class="step" id="stepBtn">逐步播放 ▸</button></div>
-<div class="svgwrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" role="img" aria-label="正常执行/模型超时/人工退回 三分支总图" class="branch-svg" font-family="PingFang SC,Noto Sans SC,sans-serif">
-<rect width="960" height="340" fill="#0f3b2d"/>
-<line class="e n t r" data-a="in" data-b="parse" x1="140" y1="170" x2="170" y2="170" stroke="#c98439" stroke-width="2.5"/>
-<line class="e n t r" data-a="parse" data-b="gen" x1="290" y1="170" x2="320" y2="170" stroke="#c98439" stroke-width="2.5"/>
-<line class="e n r" data-a="gen" data-b="val" x1="440" y1="170" x2="500" y2="170" stroke="#c98439" stroke-width="2.5"/>
-<line class="e n t r" data-a="val" data-b="gate" x1="620" y1="170" x2="660" y2="170" stroke="#c98439" stroke-width="2.5"/>
-<line class="e n t r" data-a="gate" data-b="out" x1="780" y1="170" x2="820" y2="170" stroke="#c98439" stroke-width="2.5"/>
-<line class="e t" data-a="gen" data-b="local" x1="380" y1="150" x2="380" y2="80" stroke="#c98439" stroke-width="2.5"/>
-<line class="e t" data-a="local" data-b="val" x1="440" y1="60" x2="500" y2="170" stroke="#c98439" stroke-width="2.5"/>
-<line class="e r" data-a="gate" data-b="regen" x1="720" y1="190" x2="560" y2="270" stroke="#c98439" stroke-width="2.5"/>
-<line class="e r" data-a="regen" data-b="val" x1="560" y1="270" x2="560" y2="190" stroke="#c98439" stroke-width="2.5"/>
-<g class="nd" data-n="in"><rect x="20" y="150" width="120" height="40" rx="5" fill="#134a39" stroke="#c98439" stroke-width="1.6"/>
-<text x="80" y="167" text-anchor="middle" font-size="12" fill="#eef1e4">触发</text>
-<text x="80" y="182" text-anchor="middle" font-size="12" fill="#eef1e4">表单·飞书·定时</text>
-</g>
-<g class="nd" data-n="parse"><rect x="170" y="150" width="120" height="40" rx="5" fill="#134a39" stroke="#c98439" stroke-width="1.6"/>
-<text x="230" y="167" text-anchor="middle" font-size="12" fill="#eef1e4">统一字段</text>
-<text x="230" y="182" text-anchor="middle" font-size="12" fill="#eef1e4">脱敏</text>
-</g>
-<g class="nd" data-n="gen"><rect x="320" y="150" width="120" height="40" rx="5" fill="#134a39" stroke="#c98439" stroke-width="1.6"/>
-<text x="380" y="167" text-anchor="middle" font-size="12" fill="#eef1e4">remote LLM</text>
-<text x="380" y="182" text-anchor="middle" font-size="12" fill="#eef1e4">分类·摘要</text>
-</g>
-<g class="nd" data-n="val"><rect x="500" y="150" width="120" height="40" rx="5" fill="#134a39" stroke="#c98439" stroke-width="1.6"/>
-<text x="560" y="167" text-anchor="middle" font-size="12" fill="#eef1e4">解析</text>
-<text x="560" y="182" text-anchor="middle" font-size="12" fill="#eef1e4">字段校验</text>
-</g>
-<g class="nd" data-n="gate"><rect x="660" y="150" width="120" height="40" rx="5" fill="#134a39" stroke="#c98439" stroke-width="1.6"/>
-<text x="720" y="167" text-anchor="middle" font-size="12" fill="#eef1e4">interrupt</text>
-<text x="720" y="182" text-anchor="middle" font-size="12" fill="#eef1e4">人工审批</text>
-</g>
-<g class="nd" data-n="out"><rect x="820" y="150" width="120" height="40" rx="5" fill="#134a39" stroke="#c98439" stroke-width="1.6"/>
-<text x="880" y="167" text-anchor="middle" font-size="12" fill="#eef1e4">输出</text>
-<text x="880" y="182" text-anchor="middle" font-size="12" fill="#eef1e4">多维表格·通知</text>
-</g>
-<g class="nd" data-n="local"><rect x="320" y="40" width="120" height="40" rx="5" fill="#134a39" stroke="#c98439" stroke-width="1.6"/>
-<text x="380" y="57" text-anchor="middle" font-size="12" fill="#eef1e4">fallback</text>
-<text x="380" y="72" text-anchor="middle" font-size="12" fill="#eef1e4">本地规则</text>
-</g>
-<g class="nd" data-n="regen"><rect x="500" y="270" width="120" height="40" rx="5" fill="#134a39" stroke="#c98439" stroke-width="1.6"/>
-<text x="560" y="287" text-anchor="middle" font-size="12" fill="#eef1e4">只重做</text>
-<text x="560" y="302" text-anchor="middle" font-size="12" fill="#eef1e4">被退回的一条</text>
-</g>
-<text x="20" y="325" font-size="12" fill="#a3c2b1">白＝正常执行 · 橙＝模型超时 · 虚线＝人工退回 ｜ 依据：n8n t1/t1b 与 n8n-mcp t2 本机实测；退回重做机制参照方向 06 LangGraph 实测</text></svg></div>
-<p id="branchNote" class="note"></p></div>
-<h3>Top 3 试跑结果</h3>
-<div class="tw"><table class="ledger"><thead><tr><th class="n">#</th><th>项目</th><th>做了什么</th><th>结果</th></tr></thead><tbody>
-<tr><td class="n">01</td><td>n8n 2.50.14（npm 本地安装，无 Docker）</td><td>import:workflow 导入演示流程和两份骨架；execute --id 用 3 条假数据执行；另做整节点失败的重试对照（t1b）</td><td><span class="st st-ok">实测通过</span> 执行 1080 ms，3 条分别进入自动 / 兜底 / 人工；t1b 重试 3 次用时 2032 ms 后走错误输出。发现：单条数据报错直接进错误输出，不触发节点重试</td></tr>
-<tr><td class="n">02</td><td>n8n-mcp 2.107.0</td><td>stdio JSON-RPC 调用 validate_workflow，校验完整骨架、精简骨架和演示流程；另放一份故意写坏的对照组</td><td><span class="st st-ok">实测通过</span> 3 份 valid，0 错误 0 警告，用时 866 ms；对照组报 4 个错误（未知节点、悬空连接、表达式括号）</td></tr>
-<tr><td class="n">03</td><td>飞书 node-sdk 1.78.0</td><td>用临时生成的测试密钥在本地加密事件，测 challenge、验签分发、篡改签名</td><td><span class="st st-lim">实测受限</span> challenge 正确；正确签名的消息被分发；篡改签名被拒绝。设置 Encrypt Key 后不再比对 Verification Token。真实 API 需要自建应用凭据，未调用</td></tr>
-</tbody></table></div>
-<p class="note">最值得移植的一项机制：<b>n8n 的 onError=continueErrorOutput + retryOnFail</b>。每个外部调用节点自带「重试 → 仍失败走第二个出口」，兜底和人工分支直接连在这个出口上，不用另写错误工作流。注意：它只对整节点失败生效，单条数据的错误需要在节点内自己判断。</p>
-<h3>逐项图解与试跑指令</h3><div class="cards"><article class="card" id="r01"><object data="diagrams/repo-01.svg" type="image/svg+xml" aria-label="n8n-io/n8n 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/n8n-io/n8n">github.com/n8n-io/n8n</a> · <a href="https://github.com/n8n-io/n8n/commit/5f83192f0d789ad2918a7a224a6b997dccd3cf5a">commit 5f83192</a></dd><dt>核心机制</dt><dd>可视化工作流引擎：节点级 retryOnFail / maxTries、onError=continueErrorOutput 错误输出分支、Wait 节点挂起等人工、执行记录落库</dd><dt>可借用</dt><dd>套餐骨架就是一份 n8n JSON：每个远程调用节点默认重试 3 次，失败走错误输出接本地兜底，审批用 Wait 节点挂起后按回调继续</dd><dt>位置与调度</dt><dd>客户端：客户自己的 n8n（自托管或云） / 推理：远程模型经 HTTP Request 节点 / 交接：Wait 节点 + 飞书卡片回调 / 存储：执行记录 + 多维表格</dd><dt>证据</dt><dd>trials/t1：npm 装 n8n 2.50.14，import:workflow + execute --id 跑通演示流程。3 条样例：正常 → 自动写入；「模拟超时」→ 错误输出 → 本地兜底 → 人工队列；「投诉」→ 人工队列。t1b：整节点失败时重试 3 次（≈2s）后才走错误输出</dd><dt>试跑指令</dt><dd><code>cd trials &amp;&amp; npm i n8n &amp;&amp; export N8N_USER_FOLDER=$PWD/n8n-home &amp;&amp; npx n8n import:workflow --input=../samples/workflows/t1-demo.json &amp;&amp; npx n8n execute --id=t1demo000000001 --rawOutput  # 通过条件：status=success 且 3 条分别进入对应分支</code></dd></dl></article><article class="card" id="r02"><object data="diagrams/repo-02.svg" type="image/svg+xml" aria-label="czlonkowski/n8n-mcp 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/czlonkowski/n8n-mcp">github.com/czlonkowski/n8n-mcp</a> · <a href="https://github.com/czlonkowski/n8n-mcp/commit/e3e70ba11af4621674179a659451806da9801739">commit e3e70ba</a></dd><dt>核心机制</dt><dd>MCP Server：内置 n8n 节点库数据，提供 search_nodes / get_node / validate_workflow，让 AI 助手按真实节点定义生成和校验工作流</dd><dt>可借用</dt><dd>交付前的自动质检：生成的骨架先过 validate_workflow（节点类型、连接、表达式、可达性），不合格不发货</dd><dt>位置与调度</dt><dd>客户端：Cursor、Claude 等 MCP 客户端 / 推理：调用方的模型 / 交接：validate_workflow 报告 / 存储：本地 nodes.db</dd><dt>证据</dt><dd>trials/t2：n8n-mcp 2.107.0 经 stdio JSON-RPC 调用。完整骨架 17 节点、精简骨架 6 节点、演示流程 7 节点全部 valid，0 错误 0 警告；故意写坏的对照组报出 4 个错误（未知节点、悬空连接、表达式括号）</dd><dt>试跑指令</dt><dd><code>cd trials &amp;&amp; npm i n8n-mcp &amp;&amp; node t2_n8n_mcp.mjs  # 通过条件：三份 valid=true，且 neg-control valid=false</code></dd></dl></article><article class="card" id="r03"><object data="diagrams/repo-03.svg" type="image/svg+xml" aria-label="larksuite/node-sdk 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/larksuite/node-sdk">github.com/larksuite/node-sdk</a> · <a href="https://github.com/larksuite/node-sdk/commit/210f32a5b245235074fca8b56f760349430808f5">commit 210f32a</a></dd><dt>核心机制</dt><dd>飞书官方 Node SDK：API 客户端、事件订阅 EventDispatcher（解密 + 签名校验）、URL 校验 challenge、卡片回调处理</dd><dt>可借用</dt><dd>飞书触发和审批回调的安全底线：事件先验签再处理；签名不对直接丢弃，不进入流程</dd><dt>位置与调度</dt><dd>客户端：自托管 Node 服务或 n8n Code 节点 / 推理：无 / 交接：事件分发到处理函数 / 存储：无（只转发）</dd><dt>证据</dt><dd>trials/t3：SDK 1.78.0，用临时生成的测试密钥本地加密事件。challenge 正确返回；正确签名的消息事件被分发；篡改签名被拒绝。发现：设置 Encrypt Key 后只校验签名，不再比对 Verification Token。真实 API 调用需要自建应用凭据，未执行</dd><dt>试跑指令</dt><dd><code>cd trials &amp;&amp; npm i @larksuiteoapi/node-sdk &amp;&amp; node t3_lark_events.mjs  # 通过条件：dispatch.got 有内容且 tampered.handlerCalled=false</code></dd></dl></article><article class="card" id="r04"><object data="diagrams/repo-04.svg" type="image/svg+xml" aria-label="langchain-ai/langgraph 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/langchain-ai/langgraph">github.com/langchain-ai/langgraph</a> · <a href="https://github.com/langchain-ai/langgraph/commit/7e673f6171dc7550f0b357f24ac5dcb645ed4c62">commit 7e673f6</a></dd><dt>核心机制</dt><dd>状态图编排：checkpointer 持久化每一步状态，interrupt() 暂停等人、Command(resume) 继续；节点级重试策略</dd><dt>可借用</dt><dd>「人工退回只重做这一条」的参照实现：状态按条保存，退回时从断点恢复，不重跑整批</dd><dt>位置与调度</dt><dd>客户端：Python、JS 进程 / 推理：任意模型 / 交接：interrupt + resume / 存储：checkpointer（SQLite、Postgres）</dd><dt>证据</dt><dd>方向 06 已在本机实测 interrupt/resume（见 sidebiz-06 报告）；本方向未重复运行，只引用机制</dd><dt>试跑指令</dt><dd><code>pip install langgraph &amp;&amp; python -c &quot;import langgraph; print(&#x27;ok&#x27;)&quot;  # 机制参照，见方向 06 t1</code></dd></dl></article><article class="card" id="r05"><object data="diagrams/repo-05.svg" type="image/svg+xml" aria-label="activepieces/activepieces 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/activepieces/activepieces">github.com/activepieces/activepieces</a> · <a href="https://github.com/activepieces/activepieces/commit/5f04072fee3bf650f2001765b18fd6780c5266e0">commit 5f04072</a></dd><dt>核心机制</dt><dd>开源自动化平台：pieces 插件体系（TypeScript）、流程版本、分支与循环、内置人工审批（approval）步骤</dd><dt>可借用</dt><dd>可作为 n8n 之外的备选交付平台；它的 piece 打包方式适合把常用飞书动作封装成可复用组件</dd><dt>位置与调度</dt><dd>客户端：自托管 Web / 推理：AI pieces / 交接：approval 步骤 / 存储：Postgres</dd><dt>证据</dt><dd>LICENSE 原文：packages/ee 与 server/api/src/app/ee 走商业许可，其余 MIT</dd><dt>试跑指令</dt><dd><code>docker run -d -p 8080:80 activepieces/activepieces  # 本机无 Docker，未执行</code></dd></dl></article><article class="card" id="r06"><object data="diagrams/repo-06.svg" type="image/svg+xml" aria-label="larksuite/lark-openapi-mcp 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/larksuite/lark-openapi-mcp">github.com/larksuite/lark-openapi-mcp</a> · <a href="https://github.com/larksuite/lark-openapi-mcp/commit/21920354ec6e3966b52e89152620c5085e496b55">commit 2192035</a></dd><dt>核心机制</dt><dd>飞书官方 OpenAPI MCP：把多维表格、消息、文档等接口包装成 MCP 工具，支持按工具白名单开放</dd><dt>可借用</dt><dd>给客户的 AI 助手接飞书时，用白名单只开放需要的几个接口，比给整套权限安全</dd><dt>位置与调度</dt><dd>客户端：MCP 客户端 / 推理：调用方模型 / 交接：MCP 工具调用 / 存储：飞书多维表格</dd><dt>证据</dt><dd>README 写明工具白名单参数和用户/应用两种身份；最近提交 2025-08-14，更新偏慢</dd><dt>试跑指令</dt><dd><code>npx -y @larksuiteoapi/lark-mcp mcp -a &lt;你的 App ID&gt; -s &lt;你的 App Secret&gt;  # 需本人凭据，未执行</code></dd></dl></article><article class="card" id="r07"><object data="diagrams/repo-07.svg" type="image/svg+xml" aria-label="langgenius/dify 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/langgenius/dify">github.com/langgenius/dify</a> · <a href="https://github.com/langgenius/dify/commit/0c286b85525a200998b46ee0b6562528d89b2105">commit 0c286b8</a></dd><dt>核心机制</dt><dd>LLM 应用平台：工作流、RAG、节点失败重试与错误分支、运行日志与 token 统计</dd><dt>可借用</dt><dd>运行日志里的「每次调用 token 和耗时」值得照搬到套餐的月报里，用来解释成本</dd><dt>位置与调度</dt><dd>客户端：自托管或云 / 推理：多模型 / 交接：人工输入节点 / 存储：Postgres + 向量库</dd><dt>证据</dt><dd>LICENSE 原文：多租户 SaaS 与去除 logo 有附加限制，不能当作标准 Apache 使用</dd><dt>试跑指令</dt><dd><code>git clone https://github.com/langgenius/dify &amp;&amp; cd dify/docker &amp;&amp; docker compose up -d  # 本机无 Docker，未执行</code></dd></dl></article><article class="card" id="r08"><object data="diagrams/repo-08.svg" type="image/svg+xml" aria-label="coze-dev/coze-studio 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/coze-dev/coze-studio">github.com/coze-dev/coze-studio</a> · <a href="https://github.com/coze-dev/coze-studio/commit/fefb05ff27be1da939612fbf9faf5db62583b8ae">commit fefb05f</a></dd><dt>核心机制</dt><dd>扣子开源版：可视化工作流 + 智能体 + 插件 + 知识库，Go 后端，可本地部署</dd><dt>可借用</dt><dd>Coze 套餐可以在开源版里先搭好再迁到客户的扣子空间，交付物写清「模型和插件需客户自己开通」</dd><dt>位置与调度</dt><dd>客户端：自托管 Web / 推理：客户配置的模型 / 交接：工作流节点 / 存储：MySQL + 对象存储</dd><dt>证据</dt><dd>README 写明 docker compose 部署与最低配置；最近提交 2026-07-29</dd><dt>试跑指令</dt><dd><code>git clone https://github.com/coze-dev/coze-studio &amp;&amp; cd coze-studio/docker &amp;&amp; docker compose up -d  # 本机无 Docker，未执行</code></dd></dl></article><article class="card" id="r09"><object data="diagrams/repo-09.svg" type="image/svg+xml" aria-label="temporalio/temporal 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/temporalio/temporal">github.com/temporalio/temporal</a> · <a href="https://github.com/temporalio/temporal/commit/6ceffa187201bf8deb31bd19c4d3ab9ac6b40425">commit 6ceffa1</a></dd><dt>核心机制</dt><dd>持久化执行引擎：Activity 超时与重试策略（初始间隔、退避系数、最大次数）、Signal 等人工、事件历史可回放</dd><dt>可借用</dt><dd>重试参数的写法可以照抄进配置清单：初始 2s、退避 2 倍、最多 3 次、不可重试的错误类型单列</dd><dt>位置与调度</dt><dd>客户端：Worker 进程 / 推理：Activity 内调用 / 交接：Signal / 存储：事件历史</dd><dt>证据</dt><dd>官方文档写明 RetryPolicy 各字段与默认值；对轻量套餐偏重，只借鉴参数设计</dd><dt>试跑指令</dt><dd><code>temporal server start-dev  # 需安装 temporal CLI，未执行</code></dd></dl></article><article class="card" id="r10"><object data="diagrams/repo-10.svg" type="image/svg+xml" aria-label="triggerdotdev/trigger.dev 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/triggerdotdev/trigger.dev">github.com/triggerdotdev/trigger.dev</a> · <a href="https://github.com/triggerdotdev/trigger.dev/commit/33ff850594f22d5bb0303c45cc9a5be500c6e039">commit 33ff850</a></dd><dt>核心机制</dt><dd>TypeScript 后台任务平台：任务级 retry 配置、wait.for / waitpoint 等人工、运行面板</dd><dt>可借用</dt><dd>「等待人工 token」的设计：审批链接只对单条任务有效、带过期时间</dd><dt>位置与调度</dt><dd>客户端：TS 代码 / 推理：任务内调用 / 交接：waitpoint token / 存储：Postgres</dd><dt>证据</dt><dd>文档写明 retry.maxAttempts 与 waitpoint 过期参数</dd><dt>试跑指令</dt><dd><code>npx trigger.dev@latest init  # 需账号或自托管，未执行</code></dd></dl></article><article class="card" id="r11"><object data="diagrams/repo-11.svg" type="image/svg+xml" aria-label="kestra-io/kestra 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/kestra-io/kestra">github.com/kestra-io/kestra</a> · <a href="https://github.com/kestra-io/kestra/commit/6051130f57e4657906c7c23015ac7f0ed29fa76f">commit 6051130</a></dd><dt>核心机制</dt><dd>声明式（YAML）编排：任务重试、超时、errors 分支、Pause 任务等人工</dd><dt>可借用</dt><dd>用 YAML 写流程的思路适合做「配置清单」的格式参照：人能读、能 diff</dd><dt>位置与调度</dt><dd>客户端：自托管 Web / 推理：插件 / 交接：Pause 任务 / 存储：数据库 + 内部存储</dd><dt>证据</dt><dd>文档写明 retry、timeout、errors 字段</dd><dt>试跑指令</dt><dd><code>docker run --rm -p 8080:8080 kestra/kestra server local  # 本机无 Docker，未执行</code></dd></dl></article><article class="card" id="r12"><object data="diagrams/repo-12.svg" type="image/svg+xml" aria-label="windmill-labs/windmill 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/windmill-labs/windmill">github.com/windmill-labs/windmill</a> · <a href="https://github.com/windmill-labs/windmill/commit/1f67746653200634a1c25a4efbe295ad8c5ea7de">commit 1f67746</a></dd><dt>核心机制</dt><dd>代码优先的流程平台：脚本即节点、审批步骤（approval）、错误处理器、定时与 Webhook</dd><dt>可借用</dt><dd>审批步骤生成一次性恢复链接，适合发到飞书卡片里</dd><dt>位置与调度</dt><dd>客户端：自托管 Web / 推理：脚本内调用 / 交接：approval 步骤 / 存储：Postgres</dd><dt>证据</dt><dd>LICENSE 原文：按文件混合 Apache / AGPL / 企业版，商用前要逐个确认</dd><dt>试跑指令</dt><dd><code>docker compose up -d  # 本机无 Docker，未执行</code></dd></dl></article><article class="card" id="r13"><object data="diagrams/repo-13.svg" type="image/svg+xml" aria-label="node-red/node-red 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/node-red/node-red">github.com/node-red/node-red</a> · <a href="https://github.com/node-red/node-red/commit/da85f1cf05a581560f0571ad24332903c7804bfc">commit da85f1c</a></dd><dt>核心机制</dt><dd>低代码事件流：节点 + 连线、catch 节点捕获错误、流程导出为 JSON</dd><dt>可借用</dt><dd>catch 节点集中处理错误的做法，对应套餐里的「统一失败通知」</dd><dt>位置与调度</dt><dd>客户端：Node 进程 / 推理：社区 AI 节点 / 交接：无内置审批 / 存储：flows.json</dd><dt>证据</dt><dd>官方文档写明 catch / status 节点用法；没有内置人工审批</dd><dt>试跑指令</dt><dd><code>npx node-red  # 可本地运行，本方向未执行</code></dd></dl></article><article class="card" id="r14"><object data="diagrams/repo-14.svg" type="image/svg+xml" aria-label="BerriAI/litellm 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/BerriAI/litellm">github.com/BerriAI/litellm</a> · <a href="https://github.com/BerriAI/litellm/commit/4616ce2905c21285cf894f9fcb4f53310ea84d08">commit 4616ce2</a></dd><dt>核心机制</dt><dd>模型网关：统一 OpenAI 格式调用多家模型，超时、重试、fallback 模型、按 key 统计花费</dd><dt>可借用</dt><dd>「远程模型超时 → 换备用模型」可以放在网关层；月度花费按 key 统计，便于给客户对账</dd><dt>位置与调度</dt><dd>客户端：代理服务 / 推理：多家模型 / 交接：fallback 列表 / 存储：花费记录</dd><dt>证据</dt><dd>LICENSE 原文：enterprise 目录另行许可。注意：不得用于 API 转售或中转（闲鱼 AI 治理禁止项）</dd><dt>试跑指令</dt><dd><code>pip install litellm &amp;&amp; litellm --model &lt;你的模型&gt;  # 需本人模型凭据，未执行</code></dd></dl></article><article class="card" id="r15"><object data="diagrams/repo-15.svg" type="image/svg+xml" aria-label="inngest/inngest 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/inngest/inngest">github.com/inngest/inngest</a> · <a href="https://github.com/inngest/inngest/commit/831180cf25af6869762c78fef6d7c40c42bcc821">commit 831180c</a></dd><dt>核心机制</dt><dd>步骤函数：step.run 自动重试、step.waitForEvent 等待外部事件、并发与限流</dd><dt>可借用</dt><dd>「等外部事件再继续」可以对应飞书卡片按钮回调</dd><dt>位置与调度</dt><dd>客户端：SDK 代码 / 推理：步骤内调用 / 交接：waitForEvent / 存储：事件日志</dd><dt>证据</dt><dd>LICENSE 原文：服务端 SSPL，SDK 另行许可；商用托管需注意</dd><dt>试跑指令</dt><dd><code>npx inngest-cli@latest dev  # 未执行</code></dd></dl></article><article class="card" id="r16"><object data="diagrams/repo-16.svg" type="image/svg+xml" aria-label="coze-dev/coze-loop 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/coze-dev/coze-loop">github.com/coze-dev/coze-loop</a> · <a href="https://github.com/coze-dev/coze-loop/commit/36b9796878604bc87e0fadd047dc27e89dfe8c26">commit 36b9796</a></dd><dt>核心机制</dt><dd>扣子罗盘开源版：Prompt 调试、评测集、运行观测（trace）</dd><dt>可借用</dt><dd>给套餐加「交付前评测」：用 10 条样例跑一遍分类准确率，结果写进交付报告</dd><dt>位置与调度</dt><dd>客户端：自托管 Web / 推理：被测模型 / 交接：评测报告 / 存储：数据库</dd><dt>证据</dt><dd>README 写明评测与观测功能</dd><dt>试跑指令</dt><dd><code>docker compose up -d  # 本机无 Docker，未执行</code></dd></dl></article><article class="card" id="r17"><object data="diagrams/repo-17.svg" type="image/svg+xml" aria-label="huginn/huginn 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/huginn/huginn">github.com/huginn/huginn</a> · <a href="https://github.com/huginn/huginn/commit/28536debb2bb93d62fadce667b6fa5c4000a47c0">commit 28536de</a></dd><dt>核心机制</dt><dd>自托管「代理」：监控网页、RSS、邮件，按事件链处理，老牌稳定</dd><dt>可借用</dt><dd>适合信息监控类套餐的参照，但界面和插件偏旧，不作为主交付平台</dd><dt>位置与调度</dt><dd>客户端：自托管 Rails / 推理：无 / 交接：事件链 / 存储：数据库</dd><dt>证据</dt><dd>README 写明 agent / event 模型</dd><dt>试跑指令</dt><dd><code>docker run -it -p 3000:3000 ghcr.io/huginn/huginn  # 本机无 Docker，未执行</code></dd></dl></article><article class="card" id="r18"><object data="diagrams/repo-18.svg" type="image/svg+xml" aria-label="enescingoz/awesome-n8n-templates 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/enescingoz/awesome-n8n-templates">github.com/enescingoz/awesome-n8n-templates</a> · <a href="https://github.com/enescingoz/awesome-n8n-templates/commit/827110332c21cbe000ab13f6d292d5adb1f1f8db">commit 8271103</a></dd><dt>核心机制</dt><dd>280+ 个 n8n 模板合集，按 Gmail、Telegram、Notion、AI 等分类</dd><dt>可借用</dt><dd>做套餐时先查有没有现成模板可参考；复用需署名（CC BY 4.0）</dd><dt>位置与调度</dt><dd>客户端：n8n 导入 / 推理：模板内配置 / 交接：无 / 存储：JSON 文件</dd><dt>证据</dt><dd>LICENSE 原文为 CC BY 4.0：可商用，需署名并注明修改</dd><dt>试跑指令</dt><dd><code>git clone --depth 1 https://github.com/enescingoz/awesome-n8n-templates  # 只读参考</code></dd></dl></article><article class="card" id="r19"><object data="diagrams/repo-19.svg" type="image/svg+xml" aria-label="coze-dev/coze-js 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/coze-dev/coze-js">github.com/coze-dev/coze-js</a> · <a href="https://github.com/coze-dev/coze-js/commit/0023db52dc4302e32ad8072d046756c987d51be3">commit 0023db5</a></dd><dt>核心机制</dt><dd>扣子 API 的 JS SDK：调用智能体、工作流，流式输出</dd><dt>可借用</dt><dd>当客户选 Coze 时，可用它在 n8n Code 节点里调用扣子工作流，统一纳入重试和兜底</dd><dt>位置与调度</dt><dd>客户端：Node、浏览器 / 推理：扣子平台 / 交接：无 / 存储：无</dd><dt>证据</dt><dd>README 写明 workflows.runs 等接口；需客户自己的扣子令牌</dd><dt>试跑指令</dt><dd><code>npm i @coze/api  # 调用需本人令牌，未执行</code></dd></dl></article><article class="card" id="r20"><object data="diagrams/repo-20.svg" type="image/svg+xml" aria-label="Zie619/n8n-workflows 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/Zie619/n8n-workflows">github.com/Zie619/n8n-workflows</a> · <a href="https://github.com/Zie619/n8n-workflows/commit/94007c1445d9258a7da116646b79473e7c7c3282">commit 94007c1</a></dd><dt>核心机制</dt><dd>大规模 n8n 工作流收集库，带检索页面</dd><dt>可借用</dt><dd>只能当「别人怎么连节点」的参考；仓库自述内容来自各处收集，单个流程的原作者授权不明，不可直接转卖</dd><dt>位置与调度</dt><dd>客户端：浏览检索 / 推理：无 / 交接：无 / 存储：JSON 文件</dd><dt>证据</dt><dd>仓库描述为「all of the workflows of n8n i could find」；MIT 只覆盖仓库代码，收集来的流程版权不清</dd><dt>试跑指令</dt><dd><code>git clone --depth 1 https://github.com/Zie619/n8n-workflows  # 只读参考，不复用内容</code></dd></dl></article></div>
-</section><section id="principles"><header class="sh"><span class="no">04</span><div><h2>第一性原理 7 问</h2><p class="lead">问题：客户为什么要花钱买一条自动化流程，而不是自己照着免费教程搭？</p></div></header><div class="tw"><table class="ledger"><thead><tr><th class="n">#</th><th>问题</th><th>回答</th></tr></thead><tbody><tr><td class="n">01</td><td>1 惯例与真相</td><td>照搬惯例：节点越多越显得专业；按小时报价；交付即结束。只是历史习惯：自动化必须写代码，或者必须买 SaaS。客观约束：外部接口一定会超时、限流、改版；模型一定会答错。所以客户买的是「坏了也有人兜住」的流程，不是节点数量。</td></tr><tr><td class="n">02</td><td>2 基础单元与成本</td><td>基础单元＝1 个触发 + 1 个处理 + 1 个输出 + 失败分支 + 说明。机器成本很低：本机执行演示 1.08 秒，校验 3 份骨架不到 1 秒（t1、t2）；月调用成本按配置器估算为几元到几十元（取决于所用模型单价，建议值）。真正的成本在客户环境：权限、回调地址、凭据。</td></tr><tr><td class="n">03</td><td>3 需求是谁的</td><td>是不会配置、又每天重复整理信息的个人和小商家。原始问题依然存在。可以删：花哨的多智能体、超过 3 个处理节点的套餐、代管服务器。先删，再固定模板，最后才自动生成。</td></tr><tr><td class="n">04</td><td>4 规模极大时</td><td>卖 1000 单时，问题变成「客户环境千差万别」和「接口改版后批量修」。从零重做：套餐骨架由生成器出，修复只改生成器，再给所有客户推送更新版本。</td></tr><tr><td class="n">05</td><td>5 抄不走的部分</td><td>单个流程一天就能被抄，官方模板也会越来越多。留得住的是：故障处理模板、检查表、交付录屏、售后边界带来的信任，以及每个客户场景的积累。</td></tr><tr><td class="n">06</td><td>6 赚钱还是创造价值</td><td>目标是让小团队每天少花 30 分钟在重复整理上。最坏结果：7 天咨询不足 2，损失约 10 小时；示范流程留着自己用，可以接受。不愿面对的坏消息：¥68 的挂牌价说明价格带很低；平台官方模板和 AI 搭建助手可能替代简单套餐。沉没成本：前 8 个方向的投入不影响本方向的止损判断。</td></tr><tr><td class="n">07</td><td>7 砍掉 30% 冗余</td><td>砍：多智能体、向量库、代管服务器、长教程、超过 3 个套餐。驱动力：把交互设计里「异常状态和兜底」的经验用到服务流程上，同时为 HMI 积累「降级与人工接管」案例。危机处理：一旦客户数据外泄或凭据误用，立即停用相关流程、通知客户更换密钥，并复盘写进检查表。</td></tr></tbody></table></div>
-<h3>结论与行动</h3>
-<ol><li>值得做 7 天验证，前提是固定范围、不碰凭据、不做中转。</li><li>先只上 A 套餐和一条示范录屏；B、C 等有咨询再补。</li><li>上架草稿交本人确认；7 天按成功线和止损线（建议值）判定。</li></ol></section><section id="scale"><header class="sh"><span class="no">06</span><div><h2>100 倍能力提升分析（未改代码）</h2><p class="lead">对象：从「客户说需求」到「交付可运行流程」的链路。目标能力：每周能交付的合格套餐数，同时故障处理不缩水。</p></div></header><h3>真实运行数据（本机）</h3>
-<div class="tw"><table class="ledger"><thead><tr><th class="n">#</th><th>环节</th><th>实测/估算</th><th>来源</th></tr></thead><tbody><tr><td class="n">01</td><td>生成完整骨架（17 节点）与精简骨架（6 节点）</td><td>不到 1 秒</td><td>trials/gen_skeletons.mjs（实测）</td></tr><tr><td class="n">02</td><td>n8n-mcp 校验 3 份工作流</td><td>915 ms，0 错误</td><td>trials/t2_out.json（实测）</td></tr><tr><td class="n">03</td><td>n8n 执行演示流程（3 条样例，三条路线）</td><td>1.08 秒；含 CLI 启动约 7.8 秒</td><td>trials/t1_out.json（实测）</td></tr><tr><td class="n">04</td><td>人工从空白画布搭一条同等流程</td><td>约 2–3 h</td><td>推断，待计时验证</td></tr><tr><td class="n">05</td><td>在客户环境配置凭据、权限、回调地址</td><td>约 1–2 h / 单</td><td>推断，待计时验证</td></tr></tbody></table></div>
-<p>结论：生成和校验已经是秒级。瓶颈是客户环境配置和沟通。</p>
-<div class="tw"><table class="ledger"><thead><tr><th class="n">#</th><th>方案</th><th>第一性依据</th><th>预计收益</th><th>验证方法</th></tr></thead><tbody><tr><td class="n">01</td><td>A 配置器生成骨架</td><td>套餐的结构是有限组合（4 触发 × 3 处理 × 2 输出）</td><td>搭骨架 2–3 h → 约 10 min（≈15×）</td><td>计时 3 单</td></tr><tr><td class="n">02</td><td>B 自动校验 + 演示执行</td><td>人工点检节点和连线是重复劳动</td><td>点检 30 min → 约 10 秒（这部分约 180×）</td><td>对照组必须报错</td></tr><tr><td class="n">03</td><td>C 客户环境清单 + 录屏指导</td><td>大多数卡点是相同的几个权限和地址</td><td>环境配置 1–2 h → 30–45 min（≈2–3×）</td><td>记录每单耗时</td></tr><tr><td class="n">04</td><td>D 修复只改生成器</td><td>同一接口改版影响所有客户</td><td>N 个客户分别修 → 改一次、批量推送（≈N×）</td><td>模拟一次字段变更</td></tr></tbody></table></div>
-<p>按整单工时估算：从约 4–5 h 降到约 1 h（约 4–5×）。要到 100 倍，只能把「每单都有的人工环境配置」变成客户自助（清单 + 视频 + 自检脚本），并让修复在生成器层面一次完成。100 倍只在「生成 + 校验」这一段成立（推断，需计时验证）。</p>
-<p class="note">没有改动任何代码；以上方案待本人确认后再实施。</p><figure class="inline-img"><img data-img="hmi" alt="黄昏车内中控屏上显示三条分支的抽象流程线，驾驶员的手放在旁边" width="640" height="480"><figcaption>座舱服务同样要处理超时、降级和交给人（示意图，AI 生成）</figcaption></figure></section><section id="risks"><header class="sh"><span class="no">07</span><div><h2>20 项风险：方向 09 × HMI 主线</h2><p class="lead">每一项给出在本方向上的具体做法和可检测信号。</p></div></header><div class="tw"><table class="ledger dense"><thead><tr><th class="n">#</th><th>风险</th><th>本方向做法</th><th>检测信号</th></tr></thead><tbody><tr><td class="n">01</td><td class="b">信息过载型分析瘫痪</td><td>不再比较更多自动化平台，只用 n8n + 飞书</td><td>每天新增看教程时长 &gt;30 min 触发提醒</td></tr><tr><td class="n">02</td><td class="b">完美主义作品集陷阱</td><td>示范流程只要通过 4 项检查就录屏</td><td>发布日写死，到期交本人确认</td></tr><tr><td class="n">03</td><td class="b">城市选择过度优化</td><td>套餐是线上交付，与城市无关；HMI 投递照常两城并投</td><td>每周投递数 ≥10</td></tr><tr><td class="n">04</td><td class="b">薪酬锚定过高</td><td>先用 ¥99 建议价验证，不跟 800 元企业定制比</td><td>7 天无成交再调整</td></tr><tr><td class="n">05</td><td class="b">沉没成本绑定游戏经验</td><td>不碰游戏账号、外挂类自动化；只迁移「异常状态设计」能力</td><td>套餐中游戏相关场景 = 0</td></tr><tr><td class="n">06</td><td class="b">全有或全无</td><td>有咨询就算阶段信号</td><td>按天记录咨询、成交、耗时</td></tr><tr><td class="n">07</td><td class="b">工具跳跃症</td><td>不同时学 Dify、Coze、Activepieces；Coze 只在客户指定时做</td><td>本月新增平台数 ≤1</td></tr><tr><td class="n">08</td><td class="b">确认偏误</td><td>明确写出：¥68 是单个卖家挂牌价，800 元是媒体个案</td><td>每周记 1 条反面证据</td></tr><tr><td class="n">09</td><td class="b">并行项目分散</td><td>本方向限 7 天、每天 ≤1.5 h</td><td>时间日志占比 ≤25%</td></tr><tr><td class="n">10</td><td class="b">外部验证依赖</td><td>用咨询和成交判断，不用「流程够不够复杂」判断</td><td>7 天后看数字</td></tr><tr><td class="n">11</td><td class="b">年龄焦虑放大</td><td>以 90 天为单位复盘</td><td>90 天复盘表</td></tr><tr><td class="n">12</td><td class="b">低估量产与组织经验</td><td>把「超时 → 降级 → 人工接管」做成作品集案例，这是座舱语音与车机服务的核心问题</td><td>面试能讲出三条分支的例子</td></tr><tr><td class="n">13</td><td class="b">FOMO</td><td>新的 AI 智能体平台先进「下周再看」清单</td><td>清单项当周启动数</td></tr><tr><td class="n">14</td><td class="b">短期可量化 vs 长期积累</td><td>每做一单，就给检查表补 1 条故障模式</td><td>检查表条数周增长</td></tr><tr><td class="n">15</td><td class="b">自我叙事固化</td><td>标题用问题导向：「咨询总漏回？」而不是「AI 智能体专家」</td><td>标题审查</td></tr><tr><td class="n">16</td><td class="b">风险规避伪装成准备</td><td>硬指标：1 条示范流程 + 录屏 + 售后边界 = 可交本人发布</td><td>达标当天提交草稿</td></tr><tr><td class="n">17</td><td class="b">比较对象错位</td><td>对标闲鱼个人卖家，不对标集成商</td><td>对标清单只含个人卖家</td></tr><tr><td class="n">18</td><td class="b">AI 能力高估</td><td>AI 只做分类和摘要；拿不准的进人工队列</td><td>每个套餐都有兜底分支</td></tr><tr><td class="n">19</td><td class="b">目标漂移</td><td>一句话目标：7 天咨询 ≥5 且成交 ≥1</td><td>新增功能先对照这句话</td></tr><tr><td class="n">20</td><td class="b">负面自我对话循环</td><td>「我不是程序员」→ 立刻做 1 个最小动作：跑一次 t1 演示</td><td>动作日志</td></tr></tbody></table></div></section><section id="models"><header class="sh"><span class="no">08</span><div><h2>20 个思维模型核对</h2><p class="lead">逐项对照网站内容；原清单缺少自动化与数据合规专用的模型，补充 6 个。</p></div></header><div class="tw"><table class="ledger dense"><thead><tr><th class="n">#</th><th>模型</th><th>在方向 09 的落点</th><th>核对</th></tr></thead><tbody><tr><td class="n">01</td><td class="b">第一性原理</td><td>客户买的是坏了也有人兜住的流程，不是节点数</td><td class="mono">✔ 7 问</td></tr><tr><td class="n">02</td><td class="b">系统思维</td><td>触发 → 处理 → 输出 → 失败分支 → 人工 → 反馈到检查表</td><td class="mono">✔ 三分支图</td></tr><tr><td class="n">03</td><td class="b">概率思维</td><td>接口一定会失败，只是概率问题；所以重试和兜底是默认项</td><td class="mono">✔ t1b</td></tr><tr><td class="n">04</td><td class="b">复利思维</td><td>检查表和生成器越用越完整，下一单越快</td><td class="mono">✔ 100 倍分析</td></tr><tr><td class="n">05</td><td class="b">逆向思维</td><td>先想客户为什么退款：调不通、范围扯皮、数据出问题</td><td class="mono">✔ 售后边界</td></tr><tr><td class="n">06</td><td class="b">二阶思维</td><td>低价引流 → 客户期待无限调试 → 利润为负</td><td class="mono">✔ 调试次数写死</td></tr><tr><td class="n">07</td><td class="b">机会成本</td><td>每天 1.5 h 上限保护 HMI 主线</td><td class="mono">✔ 风险 9</td></tr><tr><td class="n">08</td><td class="b">边际思维</td><td>第 4 个套餐的边际价值低于把 A 套餐的故障处理做全</td><td class="mono">✔ 先上 A</td></tr><tr><td class="n">09</td><td class="b">均值回归</td><td>3,200 元首月是媒体个案，不能当预期</td><td class="mono">✔ 证据口径</td></tr><tr><td class="n">10</td><td class="b">帕累托 80/20</td><td>登记、汇总、通知三类覆盖大部分小团队需求</td><td class="mono">✔ 三个套餐</td></tr><tr><td class="n">11</td><td class="b">奥卡姆剃刀</td><td>能用 HTTP 节点就不用专用插件；能用表格就不用数据库</td><td class="mono">✔ 骨架</td></tr><tr><td class="n">12</td><td class="b">证实偏差</td><td>¥68 挂牌和 800 元个案都不能证明需求可持续，写出来</td><td class="mono">✔ 已标注</td></tr><tr><td class="n">13</td><td class="b">认知偏误清单</td><td>锚定：详情页先列 800 元起的定制，再展示 ¥99 套餐（建议值）</td><td class="mono">✔ 定价</td></tr><tr><td class="n">14</td><td class="b">峰终定律</td><td>客户最记得第一次跑通和第一次出错时有没有人兜</td><td class="mono">✔ 兜底 + 录屏</td></tr><tr><td class="n">15</td><td class="b">福格行为模型</td><td>触发＝又漏回了咨询；能力＝勾选即可；动机＝每天省 30 分钟</td><td class="mono">✔ 受众</td></tr><tr><td class="n">16</td><td class="b">地图≠疆域</td><td>校验通过不等于客户环境能跑；仍要在客户环境执行一次</td><td class="mono">✔ 限制说明</td></tr><tr><td class="n">17</td><td class="b">能力圈</td><td>流程设计和异常状态在圈内；服务器运维不在，所以不代管</td><td class="mono">✔ 边界</td></tr><tr><td class="n">18</td><td class="b">囚徒困境</td><td>同行压价到几十元；用故障处理和透明范围区分，不比价</td><td class="mono">✔ 定价</td></tr><tr><td class="n">19</td><td class="b">代理问题</td><td>卖家想少调试，客户想多改；用次数和范围对齐</td><td class="mono">✔ 售后边界</td></tr><tr><td class="n">20</td><td class="b">反脆弱</td><td>每次失败都变成检查表的一条，下次自动覆盖</td><td class="mono">✔ 检查表</td></tr></tbody></table></div><h3>补充模型</h3><div class="tw"><table class="ledger"><thead><tr><th class="n">+</th><th>模型</th><th>怎么用</th></tr></thead><tbody><tr><td class="n">+1</td><td class="b">人在环（Human-in-the-loop）</td><td>模型拿不准时交给人，人的判断再回流成规则</td></tr><tr><td class="n">+2</td><td class="b">幂等性</td><td>重试不能写入两行；写入前按来源 ID 去重</td></tr><tr><td class="n">+3</td><td class="b">最小必要原则</td><td>个人信息只收集完成流程必需的字段（《个人信息保护法》第 6 条）</td></tr><tr><td class="n">+4</td><td class="b">故障模式与影响分析（FMEA）</td><td>逐个节点列出可能的失败、影响和处理方式</td></tr><tr><td class="n">+5</td><td class="b">优雅降级</td><td>远程模型不可用时用本地规则继续，不让整条流程停</td></tr><tr><td class="n">+6</td><td class="b">Jobs-to-be-Done</td><td>客户雇用套餐的任务是「不再漏掉任何一条咨询」</td></tr></tbody></table></div></section><section id="rounds"><header class="sh"><span class="no">09</span><div><h2>去 AI 味：5 轮迭代记录</h2><p class="lead">每轮写发现、改动和检查结果。检查由脚本或截图完成，原始记录见 iterations/ROUND_LOG.md。</p></div></header><ol class="rounds"><li><b>R1 · 流程板看不清</b><p>发现：勾满 9 个选项后，17 个节点被压缩进固定宽度，节点文字小到无法阅读（截图 r0-tool-full）。</p><p>改动：流程板按自然尺寸绘制，超出部分在框内横向滚动，不再整体缩小。</p><p class="mono small">检查：Playwright 1366px 截图对比 + 390px 页面宽度 → 节点文字恢复 12px；页面宽度保持 390</p></li><li><b>R2 · 首屏数字说明折成三行</b><p>发现：首屏「3/3 样例进入预期分支（n8n 本机执行）」在 1366px 宽度下折成三行，括号单独掉到第三行。</p><p>改动：改成两行短句：「样例走对分支 / n8n 本机执行」「校验错误 / 3 份工作流」。</p><p class="mono small">检查：首屏截图 r0-hero 与 r1-hero 对比 → 三行 → 两行</p></li><li><b>R3 · Wait 节点版本过旧</b><p>发现：n8n-mcp 的 get_node 提示 Wait 节点应使用 typeVersion 1.2，生成器写的是 1.1。</p><p>改动：生成器改为 1.2，重新生成骨架，再跑一遍校验和 n8n 导入。</p><p class="mono small">检查：t2 校验 + n8n import:workflow → 3 份仍 0 错误 0 警告；导入成功</p></li><li><b>R4 · 套话与超长句</b><p>发现：禁用词扫描命中「生态」1 次、「躺赚」1 次；排除名单写成一句 274 字的长句，还有括号套括号。</p><p>改动：改成直白说法；排除名单拆成 5 条列表；证据句拆成两句。</p><p class="mono small">检查：27 个禁用词扫描 + 按句统计 &gt;70 字 → 禁用词 2 → 0；长句 33 → 31（剩余多为命令和机制清单）</p></li><li><b>R5 · 链接 404 与小字对比度</b><p>发现：HEAD 核验 20 个 commit 链接，activepieces 的 7 位短 SHA 返回 404；结构图里铜色小字对比度 4.42，低于 4.5。截图还发现得分图里「实测通过」用了底色同色，看不见。</p><p>改动：commit 链接改用 listCommits / getCommit 取到的 40 位完整 SHA（页面仍显示 7 位）；结构图铜色小字改为 #e9a35a。得分图的「实测通过」改为浅绿 #b5e57c，结构图分数条改为铜色。</p><p class="mono small">检查：20 个链接 HEAD + WCAG 对比度计算 → 404 1 个 → 0 个（20/20 返回 200）；4.42 → 5.85；「实测通过」对比度 10.01</p></li></ol></section><section id="verify" class="verify"><header class="sh"><span class="no">10</span><div><h2>价值、有效性与数据验证</h2><p class="lead">本页是全站唯一的验证说明页。</p></div></header><h3>这个网站的价值</h3>
-<ul><li>把方向 09 从「接单搭流程」改写成「3 个固定范围、带故障处理的套餐」，并给出 7 天验证方法。</li><li>提供一个在线配置器：勾选即生成 n8n 骨架、配置清单和报价草稿，可以直接当作商品详情页的演示。</li><li>生成器、校验和演示执行都在本机跑过，结果文件公开在 trials/。</li><li>为 HMI 作品集提供「超时降级 + 人工接管」的服务设计案例。</li></ul>
-<h3>有效性怎么验证</h3>
-<div class="tw"><table class="ledger"><thead><tr><th class="n">#</th><th>要验证什么</th><th>指标</th><th>数据从哪里来</th><th>当前状态</th></tr></thead><tbody><tr><td class="n">01</td><td>骨架能被 n8n 接受</td><td>import:workflow 成功；校验 0 错误</td><td>trials/t2_out.json；n8n import 日志</td><td>已实测</td></tr><tr><td class="n">02</td><td>三条路线真的能走通</td><td>3 条样例进入自动 / 兜底 / 人工</td><td>trials/t1_out.json</td><td>已实测</td></tr><tr><td class="n">03</td><td>重试真的生效</td><td>整节点失败重试 3 次后走错误输出</td><td>trials/t1b_out.json</td><td>已实测</td></tr><tr><td class="n">04</td><td>飞书事件安全</td><td>验签通过才分发，篡改即拒绝</td><td>trials/t3_out.json</td><td>本地实测；真实 API 未调用</td></tr><tr><td class="n">05</td><td>客户环境能跑</td><td>在客户自己的 n8n 和飞书应用里跑通</td><td>首单交付记录</td><td>未开始</td></tr><tr><td class="n">06</td><td>有人愿意付费</td><td>7 天咨询 / 成交 / 每单调试时长</td><td>平台后台（本人查看）</td><td>未上架</td></tr></tbody></table></div>
-<h3>必要性怎么判断</h3>
-<ul><li>已知证据：闲鱼「阿布AI智能体」全店卖出 1,289（全店累计，不是单品），n8n 定制挂牌 ¥68（挂牌价不等于成交价）；媒体个案企业定制起价 800 元、首月 4 单 3,200 元。</li><li>未知：真实客单价、调试与售后耗时、需求持续性。</li><li>止损线（建议值）：7 天咨询 &lt;2，或单次调试 &gt;3 小时。成功线（建议值）：咨询 ≥5 且成交 ≥1。以上都是建议值，不是已验证的市场数据。</li></ul>
-<h3>凭据与数据合规</h3>
-<ul><li>生成的 JSON 只含 &lt;YOUR_...&gt; 占位符；配置器在页面本地运行，不上传任何输入。</li><li>交付时客户自己在 n8n 凭据里填写密钥；卖家不索要、不保存账号密码，不代管服务器。</li><li>流程只保留需要的字段（「统一字段与脱敏」节点），测试只用假数据。</li><li>不做境外模型账号代注册、API 中转或转售；n8n 采用 Sustainable Use License，按客户自用部署交付，不把 n8n 本身包装成托管服务出售。</li></ul>
-<h3>证据口径</h3>
-<ul><li>GitHub 数据取自 2026-12-17 04:33–04:40（上海时间）的查询，Stars 会变化。</li><li>月成本 = 月运行次数 × AI 节点数 × 每次 token ÷ 1000 × 单价；单价默认 0.004 元 / 千 token 只是示例值，请按所用模型的官方价格填写。</li><li>交付工时、定价、倍数都是建议值或推断，已在原处标注。</li></ul><p class="small">长文：<a href="report.md">report.md</a> · 数据：<a href="samples/ranked-repos.json">ranked-repos.json</a> · <a href="samples/verified-repos.json">verified-repos.json</a> · 试跑输出：<a href="trials/t1_out.json">t1</a> / <a href="trials/t1b_out.json">t1b</a> / <a href="trials/t2_out.json">t2</a> / <a href="trials/t2b_out.json">t2b</a> / <a href="trials/t3_out.json">t3</a> · 工作流：<a href="samples/workflows/skeleton-full.json">完整骨架</a> / <a href="samples/workflows/t1-demo.json">演示流程</a> · 生成器：<a href="samples/wf-builder.js">wf-builder.js</a> · 迭代：<a href="iterations/ROUND_LOG.md">ROUND_LOG.md</a></p></section>
-<footer><span>方向 09 · 2026-12-17 · 证据口径见 #verify</span><a href="#top">回到顶部 ↑</a></footer>
-<script src="samples/wf-builder.js"></script><script src="assets-data-hero.js"></script><script src="assets-data-desk.js"></script><script src="assets-data-hmi.js"></script><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>兜底 09 — 坏了也有人兜底的 AI 自动化套餐</title>
+  <meta name="description" content="把 n8n、飞书和 AI 做成三款边界清楚的轻量套餐。固定范围、固定价格，内置重试、超时降级和人工退回；含在线配置器、20 个 GitHub 项目核验与本机实测。">
+  <link rel="canonical" href="https://wulinjun007.github.io/sidebiz-09-ai-automation-packages/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="兜底 09 — 坏了也有人兜底的 AI 自动化套餐">
+  <meta property="og:description" content="把 n8n、飞书和 AI 做成三款边界清楚的轻量套餐。固定范围、固定价格，内置重试、超时降级和人工退回；含在线配置器、20 个 GitHub 项目核验与本机实测。">
+  <meta property="og:url" content="https://wulinjun007.github.io/sidebiz-09-ai-automation-packages/">
+  <meta property="og:image" content="https://wulinjun007.github.io/sidebiz-09-ai-automation-packages/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header" data-header>
+  <div class="container nav-wrap">
+    <a class="brand" href="#top" aria-label="兜底 09 首页">
+      <span class="brand-mark" aria-hidden="true">9</span>
+      <span class="brand-word">兜底<span class="brand-en">FALLBACK 09</span></span>
+    </a>
+    <nav class="primary-nav" aria-label="主导航"><a href="#why" data-nav="why">为什么</a><a href="#plans" data-nav="plans">套餐</a><a href="#configurator" data-nav="configurator">配置器</a><a href="#repos" data-nav="repos">项目</a><a href="#global" data-nav="global">全球</a><a href="#validate" data-nav="validate">7 天验证</a></nav>
+    <div class="nav-actions">
+      <a class="nav-quiet" href="design-references.html">设计基准</a>
+      <a class="btn btn-primary btn-small" href="#configurator">开始配置</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="打开菜单">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="移动端导航" hidden>
+    <a href="#why">为什么</a><a href="#plans">套餐</a><a href="#configurator">配置器</a><a href="#repos">项目</a><a href="#global">全球</a><a href="#validate">7 天验证</a>
+    <a href="design-references.html">设计基准</a>
+  </nav>
+</header>
+<main id="main">
+
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow eyebrow-light reveal">SIDEBIZ 09 · AI AUTOMATION PACKAGES</p>
+      <h1 class="hero-title reveal" id="hero-title" style="--d:.05s">自动化，<br><span class="hero-line">坏了也<span class="hero-accent">有人兜底</span>。</span></h1>
+      <p class="hero-lead reveal" style="--d:.12s">把 n8n、飞书和 AI 做成三款边界清楚的轻量套餐。固定范围、固定交付，内置重试、超时降级与人工退回。</p>
+      <div class="hero-cta reveal" style="--d:.18s">
+        <a class="btn btn-primary btn-lg" href="#configurator">配置我的流程 <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost btn-lg" href="#why">看它怎么兜底</a>
+      </div>
+      <p class="hero-footnote reveal" style="--d:.24s"><span class="live-dot" aria-hidden="true"></span>配置器全程本地生成 · 不含任何凭据</p>
+    </div>
+    <div class="hero-visual reveal" style="--d:.14s">
+      <div class="flow-card" data-theater data-route="normal">
+  <div class="flow-card-top">
+    <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="flow-status"><span class="pulse-dot" aria-hidden="true"></span><span data-theater-status>正在运行 · 正常路线</span></div>
+    <button class="icon-btn" type="button" data-theater-play aria-label="重新播放路线演示" title="重播"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+  </div>
+  <div class="flow-tabs" role="tablist" aria-label="选择演示路线">
+    <button type="button" role="tab" aria-selected="true" data-route-btn="normal">正常执行</button>
+    <button type="button" role="tab" aria-selected="false" data-route-btn="timeout">模型超时</button>
+    <button type="button" role="tab" aria-selected="false" data-route-btn="return">人工退回</button>
+  </div>
+  <div class="flow-stage">
+    <svg class="flow-svg" viewBox="0 0 660 380" role="img" aria-labelledby="flowTitle flowDesc">
+      <title id="flowTitle">自动化流程的三条路线</title>
+      <desc id="flowDesc">表单提交进入 AI 分类，再经人工确认写入多维表格并通知；模型超时改走本地规则兜底；人工退回只重做这一条。</desc>
+      <defs>
+        <marker id="arrowBase" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#63636a"/></marker>
+        <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#2997ff"/></marker>
+        <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#ff9f0a"/></marker>
+        <marker id="arrowPink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#ff5b7a"/></marker>
+        <filter id="packetGlow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <g class="edges" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path class="fedge route-normal route-timeout route-return" data-edge="e1" data-tone="blue" d="M146 122 H184" marker-end="url(#arrowBase)"/>
+        <path class="fedge route-normal route-timeout route-return" data-edge="e2" data-tone="blue" d="M316 122 H356" marker-end="url(#arrowBase)"/>
+        <path class="fedge route-normal route-timeout route-return" data-edge="e3" data-tone="blue" d="M488 122 H528" marker-end="url(#arrowBase)"/>
+        <path class="fedge route-timeout" data-edge="eFall1" data-tone="orange" d="M250 160 V256" marker-end="url(#arrowBase)"/>
+        <path class="fedge route-timeout" data-edge="eFall2" data-tone="orange" d="M316 289 H334 Q346 289 346 277 V132 Q346 122 356 122" marker-end="url(#arrowBase)"/>
+        <path class="fedge route-return" data-edge="eReturn" data-tone="pink" d="M422 84 C422 40 398 22 366 22 H306 C274 22 250 42 250 84" marker-end="url(#arrowBase)"/>
+      </g>
+      <text class="edge-label label-orange" x="260" y="214">重试 3 次失败</text>
+      <text class="edge-label label-pink" x="336" y="48" text-anchor="middle">只重做这一条</text>
+      <g class="fnodes">
+        <g class="fnode" data-node="n1" tabindex="0" role="group" aria-label="01 触发：表单提交">
+          <rect x="22" y="84" width="124" height="76" rx="16"/>
+          <text class="fnode-kicker" x="36" y="107">01 · 触发</text>
+          <text class="fnode-title" x="36" y="135">表单提交</text>
+          <text class="fnode-sub" x="36" y="152">表单 / 链接</text>
+        </g>
+        <g class="fnode" data-node="n2" tabindex="0" role="group" aria-label="02 模型：AI 分类">
+          <rect x="184" y="84" width="132" height="76" rx="16"/>
+          <text class="fnode-kicker" x="198" y="107">02 · 模型</text>
+          <text class="fnode-title" x="198" y="135">AI 分类</text>
+          <text class="fnode-sub" x="198" y="152">远程 HTTP 调用</text>
+        </g>
+        <g class="fnode fnode-fallback" data-node="n2b" tabindex="0" role="group" aria-label="F 兜底：本地规则">
+          <rect x="184" y="256" width="132" height="66" rx="16"/>
+          <text class="fnode-kicker" x="198" y="279">F · 兜底</text>
+          <text class="fnode-title" x="198" y="303">本地规则</text>
+          <text class="fnode-sub" x="198" y="316">标记「待人工分类」</text>
+        </g>
+        <g class="fnode" data-node="n3" tabindex="0" role="group" aria-label="03 人工：人工确认">
+          <rect x="356" y="84" width="132" height="76" rx="16"/>
+          <text class="fnode-kicker" x="370" y="107">03 · 人工</text>
+          <text class="fnode-title" x="370" y="135">人工确认</text>
+          <text class="fnode-sub" x="370" y="152">可退回 / 可放行</text>
+        </g>
+        <g class="fnode" data-node="n4" tabindex="0" role="group" aria-label="04 输出：写入与通知">
+          <rect x="528" y="84" width="112" height="76" rx="16"/>
+          <text class="fnode-kicker" x="542" y="107">04 · 输出</text>
+          <text class="fnode-title" x="542" y="135">写入 + 通知</text>
+          <text class="fnode-sub" x="542" y="152">多维表格 / 群</text>
+        </g>
+      </g>
+      <circle class="packet" data-packet r="4.5" cx="22" cy="122" filter="url(#packetGlow)" opacity="0"/>
+    </svg>
+  </div>
+  <p class="flow-note" data-theater-note>表单 → AI 分类 → 人工确认 → 写入多维表格并通知。</p>
+  <div class="flow-card-bottom">
+    <div class="flow-legend" aria-hidden="true">
+      <span><i class="legend-dot blue"></i>正常</span>
+      <span><i class="legend-dot orange"></i>降级</span>
+      <span><i class="legend-dot pink"></i>退回</span>
+    </div>
+    <span class="flow-time" data-theater-time>t1 · 1.080 s 实测</span>
+  </div>
+</div>
+    </div>
+  </div>
+  <div class="container hero-stats reveal" style="--d:.26s">
+    <div><strong>3/3</strong><span>实测样例走对分支</span></div>
+    <div><strong>0</strong><span>校验错误 / 3 份工作流</span></div>
+    <div><strong>20</strong><span>GitHub 项目逐一核验</span></div>
+    <div><strong>7 天</strong><span>从 0 到上架的最小验证</span></div>
+  </div>
+</section>
+
+<section class="section bg-light" id="why" aria-labelledby="why-title">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="eyebrow eyebrow-dark">01 · Reliability by design</p>
+      <h2 id="why-title">不是更长的流程，<br>是更稳的流程。</h2>
+      <p class="section-lead">客户买的不是「AI 能做什么」，而是出错时会发生什么。三条故障路线，写进每一个套餐。</p>
+    </header>
+    <div class="bento">
+      <article class="bento-card reveal" style="--tag:#0071e3">
+        <span class="card-tag">Retry · 重试</span>
+        <h3>先重试 3 次，<br>再谈失败。</h3>
+        <p>外部调用失败时自动重试，默认 3 次、每次间隔 2 秒；仍失败才进入错误分支。</p>
+        <div class="mini-visual" aria-hidden="true">
+          <svg viewBox="0 0 360 132" role="presentation">
+            <defs><marker id="retryArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#0071e3"/></marker></defs>
+            <rect x="6" y="48" width="84" height="36" rx="12" fill="#fff" stroke="#d2d2d7"/><text x="48" y="70" text-anchor="middle" font-size="11.5" fill="#6e6e73">调用失败</text>
+            <rect x="132" y="48" width="84" height="36" rx="12" fill="#fff" stroke="#d2d2d7"/><text x="174" y="70" text-anchor="middle" font-size="11.5" fill="#6e6e73">自动重试</text>
+            <rect x="258" y="48" width="96" height="36" rx="12" fill="#e8f2ff" stroke="#0071e3"/><text x="306" y="70" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0062c4">成功 / 兜底</text>
+            <path d="M90 66 H126" stroke="#86868b" stroke-width="1.6" marker-end="url(#retryArrow)"/>
+            <path d="M216 66 H252" stroke="#86868b" stroke-width="1.6" marker-end="url(#retryArrow)"/>
+            <path d="M196 48 C196 14 144 14 144 42" fill="none" stroke="#0071e3" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#retryArrow)"/>
+            <text x="173" y="18" text-anchor="middle" font-size="10" fill="#0071e3">×3 · 间隔 2 秒</text>
+            <text x="48" y="106" font-size="10" fill="#86868b">01 失败</text><text x="174" y="106" text-anchor="middle" font-size="10" fill="#86868b">02 重试</text><text x="306" y="106" text-anchor="end" font-size="10" fill="#86868b">03 结果</text>
+          </svg>
+        </div>
+        <p class="card-foot">t1b 实测：整节点失败重试 3 次，约 2.03 s 后走错误出口。</p>
+      </article>
+
+      <article class="bento-card reveal" style="--tag:#9f5200;--d:.07s">
+        <span class="card-tag">Fallback · 超时兜底</span>
+        <h3>模型挂了，<br>流程不停。</h3>
+        <p>远程模型超时或重试耗尽，自动切到本地规则分类，并标记「待人工分类」进入队列。</p>
+        <div class="mini-visual" aria-hidden="true">
+          <svg viewBox="0 0 360 132" role="presentation">
+            <defs><marker id="fbArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#ff9f0a"/></marker><marker id="fgArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#8e8e93"/></marker></defs>
+            <rect x="6" y="22" width="92" height="34" rx="12" fill="#fff" stroke="#d2d2d7"/><text x="52" y="43" text-anchor="middle" font-size="11.5" fill="#6e6e73">AI 分类</text>
+            <path d="M98 39 H190" stroke="#c7c7cc" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#fgArrow)"/>
+            <text x="144" y="30" text-anchor="middle" font-size="9.5" fill="#86868b">正常</text>
+            <path d="M58 56 C58 86 44 94 44 88 M58 58 C58 80 120 78 120 82" fill="none" stroke="none"/>
+            <path d="M52 56 C52 112 148 112 148 96" fill="none" stroke="#ff9f0a" stroke-width="1.7" stroke-dasharray="4 4" marker-end="url(#fbArrow)"/>
+            <text x="108" y="122" text-anchor="middle" font-size="10" font-weight="600" fill="#b25e00">超时 → 本地规则</text>
+            <rect x="154" y="72" width="100" height="34" rx="12" fill="#fff7ec" stroke="#ff9f0a"/><text x="204" y="93" text-anchor="middle" font-size="11.5" font-weight="600" fill="#9a5200">本地兜底</text>
+            <path d="M254 89 H286" stroke="#ff9f0a" stroke-width="1.7" marker-end="url(#fbArrow)"/>
+            <rect x="292" y="72" width="62" height="34" rx="12" fill="#fff" stroke="#d2d2d7"/><text x="323" y="93" text-anchor="middle" font-size="11.5" fill="#6e6e73">人工</text>
+          </svg>
+        </div>
+        <p class="card-foot">t1 实测：「模拟超时」样例进入本地兜底并转人工队列。</p>
+      </article>
+
+      <article class="bento-card reveal" style="--tag:#c31b45;--d:.14s">
+        <span class="card-tag">Return · 人工退回</span>
+        <h3>退回一条，<br>只重做这一条。</h3>
+        <p>审批不通过时回到 AI 节点重做当前条目，其余结果保留；退回超过 2 次转人工处理。</p>
+        <div class="mini-visual" aria-hidden="true">
+          <svg viewBox="0 0 360 132" role="presentation">
+            <defs><marker id="rtArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#ff375f"/></marker></defs>
+            <rect x="20" y="56" width="94" height="38" rx="12" fill="#fff" stroke="#d2d2d7"/><text x="67" y="80" text-anchor="middle" font-size="11.5" fill="#6e6e73">AI 重做</text>
+            <rect x="154" y="56" width="94" height="38" rx="12" fill="#fff" stroke="#d2d2d7"/><text x="201" y="80" text-anchor="middle" font-size="11.5" fill="#6e6e73">人工确认</text>
+            <rect x="282" y="56" width="70" height="38" rx="12" fill="#e8f2ff" stroke="#0071e3"/><text x="317" y="80" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0062c4">入表</text>
+            <path d="M114 75 H148 M248 75 H276" stroke="#86868b" stroke-width="1.6"/>
+            <path d="M201 56 C201 12 120 10 67 24 V50" fill="none" stroke="#ff375f" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#rtArrow)"/>
+            <text x="134" y="20" text-anchor="middle" font-size="10" font-weight="600" fill="#c31b45">只退回 1 条</text>
+            <text x="180" y="120" text-anchor="middle" font-size="10" fill="#86868b">其余条目不动 · 超过 2 次转人工</text>
+          </svg>
+        </div>
+        <p class="card-foot">机制参照 LangGraph interrupt / resume 的按条恢复。</p>
+      </article>
+
+      <article class="bento-card bento-wide reveal" style="--d:.08s">
+        <div class="cred-copy">
+          <span class="card-tag">Credentials · 凭据隔离</span>
+          <h3>凭据，永远不经过我们。</h3>
+          <p>交付文件里只有占位符。模型 Key、飞书应用密钥、群机器人地址，都由你在自己的 n8n 里填写。</p>
+          <ul class="cred-list">
+            <li><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>生成的 JSON 不含任何密钥</li>
+            <li><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>不代管账号，不做 API 中转</li>
+            <li><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>只保留流程必要的字段，测试用假数据</li>
+          </ul>
+        </div>
+        <div class="cred-visual" aria-label="凭据占位符示例">
+          <div class="cred-bar"><span class="live-dot"></span>workflow-credentials · 仅占位符</div>
+          <pre><span class="c-key">"url"</span>: <span class="c-str">"&lt;YOUR_MODEL_BASE_URL&gt;/chat/completions"</span>,
+<span class="c-key">"model"</span>: <span class="c-str">"&lt;YOUR_MODEL&gt;"</span>,
+<span class="c-key">"auth"</span>: <span class="c-str">"&lt;YOUR_HTTP_HEADER_CREDENTIAL&gt;"</span>,
+<span class="c-key">"bitable"</span>: <span class="c-str">"&lt;YOUR_APP_TOKEN&gt;/&lt;YOUR_TABLE_ID&gt;"</span></pre>
+          <div class="cred-foot"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> 在 n8n 凭据库中绑定，不写进文件</div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-white" id="plans" aria-labelledby="plans-title">
+  <div class="container">
+    <header class="section-head split reveal">
+      <div>
+        <p class="eyebrow eyebrow-dark">02 · Packages</p>
+        <h2 id="plans-title">三款套餐，<br>范围写在前面。</h2>
+      </div>
+      <div class="head-aside">
+        <p>固定输入、固定处理、固定输出。交付物统一，超出范围就是定制，不靠「看情况」报价。</p>
+        <span class="pill-note">建议价 · 待 7 天验证</span>
+      </div>
+    </header>
+
+    <div class="plans-grid">
+      <article class="plan-card reveal">
+        <div class="plan-top"><span class="plan-id">A</span><span class="plan-kicker">第一次自动化</span></div>
+        <h3>咨询登记</h3>
+        <p class="plan-desc">表单进来，自动分类，落进飞书多维表格。</p>
+        <div class="plan-price"><span class="currency">¥</span><strong>99</strong><span class="unit">/ 一次性</span></div>
+        <div class="plan-flow" aria-label="流程：表单或 Webhook，AI 分类，多维表格"><span>表单 / Webhook</span><svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>AI 分类</span><svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>多维表格</span></div>
+        <ul class="plan-list">
+          <li><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>失败重试 3 次，超时走本地兜底</li>
+          <li><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>2 次远程调试 · 7 天答疑</li>
+          <li><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>工作流 JSON + 配置清单 + 演示录屏</li>
+          <li><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>凭据由客户自己填写</li>
+        </ul>
+        <button class="btn btn-secondary btn-block" type="button" data-pick-plan="a">用配置器试 A 套餐</button>
+      </article>
+
+      <article class="plan-card reveal" style="--d:.08s">
+        <div class="plan-top"><span class="plan-id">B</span><span class="plan-kicker">每天省 30 分钟</span></div>
+        <h3>日报汇总</h3>
+        <p class="plan-desc">每天 9 点，把昨天的信息收成一段话推送到群。</p>
+        <div class="plan-price"><span class="currency">¥</span><strong>199</strong><span class="unit">/ 一次性</span></div>
+        <div class="plan-flow" aria-label="流程：定时与飞书消息，AI 摘要，群通知"><span>定时 + 飞书</span><svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>AI 摘要</span><svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>群通知</span></div>
+        <ul class="plan-list">
+          <li><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>失败重试 3 次，超时走本地兜底</li>
+          <li><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>2 次远程调试 · 14 天答疑</li>
+          <li><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>工作流 JSON + 配置清单 + 演示录屏</li>
+          <li><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>含群机器人配置说明</li>
+        </ul>
+        <button class="btn btn-secondary btn-block" type="button" data-pick-plan="b">用配置器试 B 套餐</button>
+      </article>
+
+      <article class="plan-card plan-featured reveal" style="--d:.16s">
+        <div class="plan-top"><span class="plan-id">C</span><span class="plan-kicker">含人工审批</span><span class="plan-badge">最完整</span></div>
+        <h3>客户跟进</h3>
+        <p class="plan-desc">拿不准的先问你；退回了，只重做这一条。</p>
+        <div class="plan-price"><span class="currency">¥</span><strong>399</strong><span class="unit">/ 一次性</span></div>
+        <div class="plan-flow" aria-label="流程：表单、飞书或 Webhook，分类与摘要，人工审批，多维表格与群通知"><span>表单 / 飞书</span><svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>分类 + 摘要</span><svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>人工审批</span><svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>入表 + 通知</span></div>
+        <ul class="plan-list">
+          <li><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>重试 + 兜底 + 人工退回单条重做</li>
+          <li><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>3 次远程调试 · 30 天答疑</li>
+          <li><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>审批人 ≤ 3 人，附审批卡片说明</li>
+          <li><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>工作流 JSON + 配置清单 + 演示录屏</li>
+        </ul>
+        <button class="btn btn-light btn-block" type="button" data-pick-plan="c">用配置器试 C 套餐</button>
+      </article>
+    </div>
+
+    <div class="plans-foot reveal">
+      <div class="plans-foot-main">
+        <strong>每个套餐都交付：</strong>
+        <span>工作流 JSON（仅占位符）</span><span>配置清单</span><span>3 分钟演示录屏</span><span>故障处理说明</span>
+      </div>
+      <div class="plans-foot-side">
+        <span>可选维护 <b>¥49 / 月</b></span>
+        <span>超出调试 <b>¥50 / 次</b></span>
+        <span>定制 <b>¥800 起</b></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-dark config-section" id="configurator" aria-labelledby="config-title">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="eyebrow eyebrow-light">03 · Flow studio</p>
+      <h2 id="config-title">把流程，<br>配成你的。</h2>
+      <p class="section-lead">勾选触发、处理和输出，实时看到流程图、成本、工时和交付检查。只在浏览器本地计算，不上传。</p>
+    </header>
+    <div class="studio reveal" data-studio>
+      <aside class="studio-controls" aria-label="流程配置选项">
+        <div class="control-head"><span>配置</span><span class="pill-note dark">本地计算</span></div>
+        <fieldset class="opt-group">
+          <legend>触发源 <span>可多选</span></legend>
+          <div class="opt-grid" id="gTrig"></div>
+        </fieldset>
+        <fieldset class="opt-group">
+          <legend>处理节点 <span>可多选</span></legend>
+          <div class="opt-grid" id="gProc"></div>
+        </fieldset>
+        <fieldset class="opt-group">
+          <legend>输出 <span>1–2 个</span></legend>
+          <div class="opt-grid" id="gOut"></div>
+        </fieldset>
+        <fieldset class="opt-group">
+          <legend>故障处理 <span>建议全开</span></legend>
+          <div class="opt-grid" id="gOpts">
+            <label class="pad"><input type="checkbox" id="oFb" checked><span>超时本地兜底</span></label>
+            <label class="pad"><input type="checkbox" id="oRet" checked><span>退回只重做一条</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="opt-group cost-group">
+          <legend>成本估算 <span>示例值</span></legend>
+          <label class="num" for="runs"><span>月运行次数 <b id="runsV">600 次</b></span><input type="range" id="runs" min="50" max="5000" step="50" value="600"></label>
+          <label class="num" for="tok"><span>每次调用 token</span><input type="number" id="tok" value="1500" min="100" step="100" inputmode="numeric"></label>
+          <label class="num" for="price"><span>每千 token 单价（元）</span><input type="number" id="price" value="0.004" min="0" step="0.001" inputmode="decimal"><em>按你用的模型官方价填写</em></label>
+        </fieldset>
+      </aside>
+      <div class="studio-main">
+        <div class="studio-toolbar">
+          <span>实时流程</span>
+          <span class="mono" id="flowSummary">—</span>
+        </div>
+        <div class="board" id="board" tabindex="0" aria-label="实时流程预览，可横向滚动"></div>
+        <div class="meters" id="meters"></div>
+        <ul class="checks" id="checks" aria-label="交付检查"></ul>
+        <div class="outputs">
+          <div class="out-tabs">
+            <div class="out-tab-buttons" id="outTabs" role="tablist" aria-label="输出格式">
+              <button type="button" role="tab" aria-selected="true" class="on" data-o="json">n8n JSON</button>
+              <button type="button" role="tab" aria-selected="false" data-o="list">配置清单</button>
+              <button type="button" role="tab" aria-selected="false" data-o="quote">报价草稿</button>
+            </div>
+            <div class="out-actions">
+              <button type="button" id="copy"><svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>复制</span></button>
+              <button type="button" id="dl" class="primary"><svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg><span>下载</span></button>
+            </div>
+          </div>
+          <pre id="code" class="code" tabindex="0" aria-label="生成的配置内容"></pre>
+        </div>
+      </div>
+    </div>
+    <p class="studio-note reveal">下载的 JSON 可在 n8n 里「Import from File」。导入后逐个打开标注了凭据的节点，绑定你自己的凭据；Webhook 地址由 n8n 生成。月成本 = 月运行次数 × AI 节点数 × 每次 token ÷ 1000 × 单价，单价默认值仅为示例。</p>
+  </div>
+</section>
+
+<section class="section bg-light" id="proof" aria-labelledby="proof-title">
+  <div class="container">
+    <header class="section-head split reveal">
+      <div>
+        <p class="eyebrow eyebrow-dark">04 · Proof, not promises</p>
+        <h2 id="proof-title">先跑通，<br>再交付。</h2>
+      </div>
+      <div class="head-aside">
+        <p>所有「可交付」的判断都来自本机执行记录。数据与原始输出都在仓库里，可以复跑。</p>
+        <span class="pill-note">2026-12-17 本机实测</span>
+      </div>
+    </header>
+
+    <div class="proof-grid">
+      <article class="proof-card proof-hero reveal">
+        <div class="proof-top"><span class="card-tag">t1 · n8n 2.50.14</span><span class="proof-pill">实测通过</span></div>
+        <strong class="big-number">1.08<small>s</small></strong>
+        <p class="proof-desc">3 条样例，分别进入正常、兜底、人工三条路线。这是「坏了有人兜底」不是口号的证据。</p>
+        <div class="route-results">
+          <div><i class="legend-dot blue"></i><span>正常</span><b>自动写入</b></div>
+          <div><i class="legend-dot orange"></i><span>超时</span><b>待人工分类</b></div>
+          <div><i class="legend-dot pink"></i><span>售后</span><b>人工队列</b></div>
+        </div>
+        <a class="proof-link" href="trials/t1_out.json" target="_blank" rel="noopener">查看原始输出 <svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </article>
+
+      <article class="proof-card reveal" style="--d:.06s">
+        <div class="proof-top"><span class="card-tag">t2 · n8n-mcp 2.107.0</span><span class="proof-pill">0 errors</span></div>
+        <strong class="big-number">866<small>ms</small></strong>
+        <p class="proof-desc">完整骨架 17 节点、精简骨架 6 节点、演示流程 7 节点，3 份全部 valid，0 错误 0 警告。</p>
+        <span class="proof-sub">含 4 触发器 · 19 条有效连接校验</span>
+      </article>
+
+      <article class="proof-card reveal" style="--d:.12s">
+        <div class="proof-top"><span class="card-tag">t1b · 重试对照</span><span class="proof-pill">3 次重试</span></div>
+        <strong class="big-number">2.03<small>s</small></strong>
+        <p class="proof-desc">整节点失败时重试 3 次后走错误出口，兜底分支确实执行。</p>
+        <span class="proof-sub">发现：单条数据报错不触发节点重试</span>
+      </article>
+
+      <article class="proof-card reveal" style="--d:.06s">
+        <div class="proof-top"><span class="card-tag">t2b · 负向对照</span><span class="proof-pill warn">故意写坏</span></div>
+        <strong class="big-number">4<small>errors</small></strong>
+        <p class="proof-desc">未知节点、悬空连接、表达式括号错误全部被校验器拦下。</p>
+        <span class="proof-sub">对照组 valid = false · 1 条警告</span>
+      </article>
+
+      <article class="proof-card proof-t3 reveal" style="--d:.12s">
+        <div class="proof-top"><span class="card-tag">t3 · 飞书 node-sdk 1.78.0</span><span class="proof-pill">实测受限</span></div>
+        <ul class="t3-list">
+          <li><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>challenge 校验</span><b>通过</b></li>
+          <li><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>正确签名事件分发</span><b>通过</b></li>
+          <li><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.4 3 7.8 7.5 9.5 4.5-1.7 7.5-5.1 7.5-9.5V6Z"/><path d="m9 12 2 2 4-4"/></svg><span>篡改签名</span><b>已拒绝</b></li>
+        </ul>
+        <p class="proof-desc">真实飞书 API 需要自建应用凭据，本次未调用；不读取、不保存任何真实密钥。</p>
+      </article>
+    </div>
+    <p class="proof-foot reveal">实测环境：n8n 2.50.14 · n8n-mcp 2.107.0 · node-sdk 1.78.0。原始文件：<a href="trials/t1_out.json">t1</a> · <a href="trials/t1b_out.json">t1b</a> · <a href="trials/t2_out.json">t2</a> · <a href="trials/t2b_out.json">t2b</a> · <a href="trials/t3_out.json">t3</a></p>
+  </div>
+</section>
+
+<section class="section bg-white" id="repos" aria-labelledby="repos-title">
+  <div class="container">
+    <header class="section-head split reveal">
+      <div>
+        <p class="eyebrow eyebrow-dark">05 · GitHub field notes</p>
+        <h2 id="repos-title">20 个 GitHub 项目，<br>按能否交付来排。</h2>
+      </div>
+      <div class="head-aside">
+        <p>统一用同一个题：表单咨询 → AI 分类 → 飞书多维表格，带重试、兜底和人工审批。按业务适配、协同、追踪恢复、维护许可四项打分。</p>
+        <span class="pill-note">数据抓取 2026-12-17</span>
+      </div>
+    </header>
+
+    <div class="repo-top3"><article class="top-repo reveal" style="--d:0.06s">
+      <div class="top-repo-head">
+        <div>
+          <p class="repo-rank">#01 · 工作流平台</p>
+          <h3>n8n-io/n8n</h3>
+        </div>
+        <div class="score-ring" style="--score:86" aria-label="综合得分 86"><span>86</span></div>
+      </div>
+      <div class="repo-meta-row">
+        <span class="status-pill st-ok">实测通过</span>
+        <span class="meta-muted">214.4k stars</span>
+        <span class="meta-muted">Sustainable Use License（fair-code，非 OSI）</span>
+      </div>
+      <div class="arch-grid"><div class="arch-cell"><span>客户端</span><p title="客户自己的 n8n（自托管或云）">客户自己的 n8n（自托管或云）</p></div><div class="arch-cell"><span>推理</span><p title="远程模型经 HTTP Request 节点">远程模型经 HTTP Request 节点</p></div><div class="arch-cell"><span>交接</span><p title="Wait 节点 + 飞书卡片回调">Wait 节点 + 飞书卡片回调</p></div><div class="arch-cell"><span>存储</span><p title="执行记录 + 多维表格">执行记录 + 多维表格</p></div></div>
+      <p class="top-repo-borrow"><span>可借用</span>套餐骨架就是一份 n8n JSON：每个远程调用节点默认重试 3 次，失败走错误输出接本地兜底，审批用 Wait 节点挂起后按回调继续</p>
+      <button class="text-link" type="button" data-repo-open="1">查看机制与实测 <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </article><article class="top-repo reveal" style="--d:0.12s">
+      <div class="top-repo-head">
+        <div>
+          <p class="repo-rank">#02 · 校验与安全</p>
+          <h3>czlonkowski/n8n-mcp</h3>
+        </div>
+        <div class="score-ring" style="--score:84" aria-label="综合得分 84"><span>84</span></div>
+      </div>
+      <div class="repo-meta-row">
+        <span class="status-pill st-ok">实测通过</span>
+        <span class="meta-muted">23.4k stars</span>
+        <span class="meta-muted">MIT</span>
+      </div>
+      <div class="arch-grid"><div class="arch-cell"><span>客户端</span><p title="Cursor、Claude 等 MCP 客户端">Cursor、Claude 等 MCP 客户端</p></div><div class="arch-cell"><span>推理</span><p title="调用方的模型">调用方的模型</p></div><div class="arch-cell"><span>交接</span><p title="validate_workflow 报告">validate_workflow 报告</p></div><div class="arch-cell"><span>存储</span><p title="本地 nodes.db">本地 nodes.db</p></div></div>
+      <p class="top-repo-borrow"><span>可借用</span>交付前的自动质检：生成的骨架先过 validate_workflow（节点类型、连接、表达式、可达性），不合格不发货</p>
+      <button class="text-link" type="button" data-repo-open="2">查看机制与实测 <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </article><article class="top-repo reveal" style="--d:0.18s">
+      <div class="top-repo-head">
+        <div>
+          <p class="repo-rank">#03 · 校验与安全</p>
+          <h3>larksuite/node-sdk</h3>
+        </div>
+        <div class="score-ring" style="--score:76" aria-label="综合得分 76"><span>76</span></div>
+      </div>
+      <div class="repo-meta-row">
+        <span class="status-pill st-lim">实测受限</span>
+        <span class="meta-muted">300 stars</span>
+        <span class="meta-muted">MIT</span>
+      </div>
+      <div class="arch-grid"><div class="arch-cell"><span>客户端</span><p title="自托管 Node 服务或 n8n Code 节点">自托管 Node 服务或 n8n Code 节点</p></div><div class="arch-cell"><span>推理</span><p title="无">无</p></div><div class="arch-cell"><span>交接</span><p title="事件分发到处理函数">事件分发到处理函数</p></div><div class="arch-cell"><span>存储</span><p title="无（只转发）">无（只转发）</p></div></div>
+      <p class="top-repo-borrow"><span>可借用</span>飞书触发和审批回调的安全底线：事件先验签再处理；签名不对直接丢弃，不进入流程</p>
+      <button class="text-link" type="button" data-repo-open="3">查看机制与实测 <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </article></div>
+
+    <div class="repo-explorer reveal">
+      <div class="repo-tools">
+        <div class="filter-chips" role="group" aria-label="筛选项目方向">
+          <button type="button" class="chip is-active" data-repo-filter="all" aria-pressed="true">全部 <span>20</span></button>
+          <button type="button" class="chip" data-repo-filter="workflow" aria-pressed="false">工作流平台 <span>10</span></button>
+          <button type="button" class="chip" data-repo-filter="quality" aria-pressed="false">校验与安全 <span>5</span></button>
+          <button type="button" class="chip" data-repo-filter="recovery" aria-pressed="false">运行与恢复 <span>4</span></button>
+          <button type="button" class="chip" data-repo-filter="gateway" aria-pressed="false">模型网关 <span>1</span></button>
+          <button type="button" class="chip" data-repo-filter="tested" aria-pressed="false">已实测 <span>3</span></button>
+        </div>
+        <label class="search-field">
+          <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="repoSearch" placeholder="搜索项目、机制、许可证" aria-label="搜索 GitHub 项目" autocomplete="off">
+        </label>
+      </div>
+      <div class="repo-table-wrap">
+        <table class="repo-table" id="repoTable">
+          <thead>
+            <tr>
+              <th class="col-rank">#</th>
+              <th class="col-name">项目</th>
+              <th class="col-cat">方向</th>
+              <th class="col-score">得分</th>
+              <th class="col-stars">Stars</th>
+              <th class="col-license">许可证</th>
+              <th class="col-status">核验状态</th>
+              <th class="col-action"><span class="sr-only">操作</span></th>
+            </tr>
+          </thead>
+          <tbody><tr data-repo-row data-rank="1" data-cat="workflow" data-status="实测通过" data-search="n8n-io/n8n 工作流平台 sustainable use license（fair-code，非 osi） 可视化工作流引擎：节点级 retryonfail / maxtries、onerror=continueerroroutput 错误输出分支、wait 节点挂起等人工、执行记录落库 套餐骨架就是一份 n8n json：每个远程调用节点默认重试 3 次，失败走错误输出接本地兜底，审批用 wait 节点挂起后按回调继续 实测通过">
+        <td class="col-rank">01</td>
+        <td class="col-name"><strong>n8n-io/n8n</strong><span>可视化工作流引擎</span><em class="repo-mobile-status st-ok">实测通过</em></td>
+        <td class="col-cat"><span class="cat-tag">工作流平台</span></td>
+        <td class="col-score"><div class="score-bar"><i style="width:86%"></i></div><b>86</b></td>
+        <td class="col-stars">214.4k</td>
+        <td class="col-license">Sustainable Use License（fair-code，非 OSI）</td>
+        <td class="col-status"><span class="status-pill st-ok">实测通过</span></td>
+        <td class="col-action"><button class="row-btn" type="button" data-repo-open="1">详情 <svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></td>
+      </tr><tr data-repo-row data-rank="2" data-cat="quality" data-status="实测通过" data-search="czlonkowski/n8n-mcp 校验与安全 mit mcp server：内置 n8n 节点库数据，提供 search_nodes / get_node / validate_workflow，让 ai 助手按真实节点定义生成和校验工作流 交付前的自动质检：生成的骨架先过 validate_workflow（节点类型、连接、表达式、可达性），不合格不发货 实测通过">
+        <td class="col-rank">02</td>
+        <td class="col-name"><strong>czlonkowski/n8n-mcp</strong><span>MCP Server</span><em class="repo-mobile-status st-ok">实测通过</em></td>
+        <td class="col-cat"><span class="cat-tag">校验与安全</span></td>
+        <td class="col-score"><div class="score-bar"><i style="width:84%"></i></div><b>84</b></td>
+        <td class="col-stars">23.4k</td>
+        <td class="col-license">MIT</td>
+        <td class="col-status"><span class="status-pill st-ok">实测通过</span></td>
+        <td class="col-action"><button class="row-btn" type="button" data-repo-open="2">详情 <svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></td>
+      </tr><tr data-repo-row data-rank="3" data-cat="quality" data-status="实测受限" data-search="larksuite/node-sdk 校验与安全 mit 飞书官方 node sdk：api 客户端、事件订阅 eventdispatcher（解密 + 签名校验）、url 校验 challenge、卡片回调处理 飞书触发和审批回调的安全底线：事件先验签再处理；签名不对直接丢弃，不进入流程 实测受限">
+        <td class="col-rank">03</td>
+        <td class="col-name"><strong>larksuite/node-sdk</strong><span>飞书官方 Node SDK</span><em class="repo-mobile-status st-lim">实测受限</em></td>
+        <td class="col-cat"><span class="cat-tag">校验与安全</span></td>
+        <td class="col-score"><div class="score-bar"><i style="width:76%"></i></div><b>76</b></td>
+        <td class="col-stars">300</td>
+        <td class="col-license">MIT</td>
+        <td class="col-status"><span class="status-pill st-lim">实测受限</span></td>
+        <td class="col-action"><button class="row-btn" type="button" data-repo-open="3">详情 <svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></td>
+      </tr><tr data-repo-row data-rank="4" data-cat="recovery" data-status="源码或文档可见" data-search="langchain-ai/langgraph 运行与恢复 mit 状态图编排：checkpointer 持久化每一步状态，interrupt() 暂停等人、command(resume) 继续；节点级重试策略 「人工退回只重做这一条」的参照实现：状态按条保存，退回时从断点恢复，不重跑整批 源码或文档可见">
+        <td class="col-rank">04</td>
+        <td class="col-name"><strong>langchain-ai/langgraph</strong><span>状态图编排</span><em class="repo-mobile-status st-doc">源码或文档可见</em></td>
+        <td class="col-cat"><span class="cat-tag">运行与恢复</span></td>
+        <td class="col-score"><div class="score-bar"><i style="width:74%"></i></div><b>74</b></td>
+        <td class="col-stars">46.4k</td>
+        <td class="col-license">MIT</td>
+        <td class="col-status"><span class="status-pill st-doc">源码或文档可见</span></td>
+        <td class="col-action"><button class="row-btn" type="button" data-repo-open="4">详情 <svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></td>
+      </tr><tr data-repo-row data-rank="5" data-cat="workflow" data-status="源码或文档可见" data-search="activepieces/activepieces 工作流平台 mit（ee 目录除外） 开源自动化平台：pieces 插件体系（typescript）、流程版本、分支与循环、内置人工审批（approval）步骤 可作为 n8n 之外的备选交付平台；它的 piece 打包方式适合把常用飞书动作封装成可复用组件 源码或文档可见">
+        <td class="col-rank">05</td>
+        <td class="col-name"><strong>activepieces/activepieces</strong><span>开源自动化平台</span><em class="repo-mobile-status st-doc">源码或文档可见</em></td>
+        <td class="col-cat"><span class="cat-tag">工作流平台</span></td>
+        <td class="col-score"><div class="score-bar"><i style="width:72%"></i></div><b>72</b></td>
+        <td class="col-stars">26.1k</td>
+        <td class="col-license">MIT（ee 目录除外）</td>
+        <td class="col-status"><span class="status-pill st-doc">源码或文档可见</span></td>
+        <td class="col-action"><button class="row-btn" type="button" data-repo-open="5">详情 <svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></td>
+      </tr><tr data-repo-row data-rank="6" data-cat="quality" data-status="源码或文档可见" data-search="larksuite/lark-openapi-mcp 校验与安全 mit 飞书官方 openapi mcp：把多维表格、消息、文档等接口包装成 mcp 工具，支持按工具白名单开放 给客户的 ai 助手接飞书时，用白名单只开放需要的几个接口，比给整套权限安全 源码或文档可见">
+        <td class="col-rank">06</td>
+        <td class="col-name"><strong>larksuite/lark-openapi-mcp</strong><span>飞书官方 OpenAPI MCP</span><em class="repo-mobile-status st-doc">源码或文档可见</em></td>
+        <td class="col-cat"><span class="cat-tag">校验与安全</span></td>
+        <td class="col-score"><div class="score-bar"><i style="width:72%"></i></div><b>72</b></td>
+        <td class="col-stars">890</td>
+        <td class="col-license">MIT</td>
+        <td class="col-status"><span class="status-pill st-doc">源码或文档可见</span></td>
+        <td class="col-action"><button class="row-btn" type="button" data-repo-open="6">详情 <svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></td>
+      </tr><tr data-repo-row data-rank="7" data-cat="workflow" data-status="源码或文档可见" data-search="langgenius/dify 工作流平台 修改版 apache-2.0（附加条件） llm 应用平台：工作流、rag、节点失败重试与错误分支、运行日志与 token 统计 运行日志里的「每次调用 token 和耗时」值得照搬到套餐的月报里，用来解释成本 源码或文档可见">
+        <td class="col-rank">07</td>
+        <td class="col-name"><strong>langgenius/dify</strong><span>LLM 应用平台</span><em class="repo-mobile-status st-doc">源码或文档可见</em></td>
+        <td class="col-cat"><span class="cat-tag">工作流平台</span></td>
+        <td class="col-score"><div class="score-bar"><i style="width:71%"></i></div><b>71</b></td>
+        <td class="col-stars">163.2k</td>
+        <td class="col-license">修改版 Apache-2.0（附加条件）</td>
+        <td class="col-status"><span class="status-pill st-doc">源码或文档可见</span></td>
+        <td class="col-action"><button class="row-btn" type="button" data-repo-open="7">详情 <svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></td>
+      </tr><tr data-repo-row data-rank="8" data-cat="workflow" data-status="源码或文档可见" data-search="coze-dev/coze-studio 工作流平台 apache-2.0 扣子开源版：可视化工作流 + 智能体 + 插件 + 知识库，go 后端，可本地部署 coze 套餐可以在开源版里先搭好再迁到客户的扣子空间，交付物写清「模型和插件需客户自己开通」 源码或文档可见">
+        <td class="col-rank">08</td>
+        <td class="col-name"><strong>coze-dev/coze-studio</strong><span>扣子开源版</span><em class="repo-mobile-status st-doc">源码或文档可见</em></td>
+        <td class="col-cat"><span class="cat-tag">工作流平台</span></td>
+        <td class="col-score"><div class="score-bar"><i style="width:71%"></i></div><b>71</b></td>
+        <td class="col-stars">21.9k</td>
+        <td class="col-license">Apache-2.0</td>
+        <td class="col-status"><span class="status-pill st-doc">源码或文档可见</span></td>
+        <td class="col-action"><button class="row-btn" type="button" data-repo-open="8">详情 <svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></td>
+      </tr><tr data-repo-row data-rank="9" data-cat="recovery" data-status="源码或文档可见" data-search="temporalio/temporal 运行与恢复 mit 持久化执行引擎：activity 超时与重试策略（初始间隔、退避系数、最大次数）、signal 等人工、事件历史可回放 重试参数的写法可以照抄进配置清单：初始 2s、退避 2 倍、最多 3 次、不可重试的错误类型单列 源码或文档可见">
+        <td class="col-rank">09</td>
+        <td class="col-name"><strong>temporalio/temporal</strong><span>持久化执行引擎</span><em class="repo-mobile-status st-doc">源码或文档可见</em></td>
+        <td class="col-cat"><span class="cat-tag">运行与恢复</span></td>
+        <td class="col-score"><div class="score-bar"><i style="width:68%"></i></div><b>68</b></td>
+        <td class="col-stars">25.1k</td>
+        <td class="col-license">MIT</td>
+        <td class="col-status"><span class="status-pill st-doc">源码或文档可见</span></td>
+        <td class="col-action"><button class="row-btn" type="button" data-repo-open="9">详情 <svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></td>
+      </tr><tr data-repo-row data-rank="10" data-cat="recovery" data-status="源码或文档可见" data-search="triggerdotdev/trigger.dev 运行与恢复 apache-2.0 typescript 后台任务平台：任务级 retry 配置、wait.for / waitpoint 等人工、运行面板 「等待人工 token」的设计：审批链接只对单条任务有效、带过期时间 源码或文档可见">
+        <td class="col-rank">10</td>
+        <td class="col-name"><strong>triggerdotdev/trigger.dev</strong><span>TypeScript 后台任务平台</span><em class="repo-mobile-status st-doc">源码或文档可见</em></td>
+        <td class="col-cat"><span class="cat-tag">运行与恢复</span></td>
+        <td class="col-score"><div class="score-bar"><i style="width:68%"></i></div><b>68</b></td>
+        <td class="col-stars">17.0k</td>
+        <td class="col-license">Apache-2.0</td>
+        <td class="col-status"><span class="status-pill st-doc">源码或文档可见</span></td>
+        <td class="col-action"><button class="row-btn" type="button" data-repo-open="10">详情 <svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></td>
+      </tr><tr data-repo-row data-rank="11" data-cat="workflow" data-status="源码或文档可见" data-search="kestra-io/kestra 工作流平台 apache-2.0 声明式（yaml）编排：任务重试、超时、errors 分支、pause 任务等人工 用 yaml 写流程的思路适合做「配置清单」的格式参照：人能读、能 diff 源码或文档可见">
+        <td class="col-rank">11</td>
+        <td class="col-name"><strong>kestra-io/kestra</strong><span>声明式（YAML）编排</span><em class="repo-mobile-status st-doc">源码或文档可见</em></td>
+        <td class="col-cat"><span class="cat-tag">工作流平台</span></td>
+        <td class="col-score"><div class="score-bar"><i style="width:66%"></i></div><b>66</b></td>
+        <td class="col-stars">30.5k</td>
+        <td class="col-license">Apache-2.0</td>
+        <td class="col-status"><span class="status-pill st-doc">源码或文档可见</span></td>
+        <td class="col-action"><button class="row-btn" type="button" data-repo-open="11">详情 <svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></td>
+      </tr><tr data-repo-row data-rank="12" data-cat="workflow" data-status="源码或文档可见" data-search="windmill-labs/windmill 工作流平台 apache-2.0 / agplv3 / 商业混合 代码优先的流程平台：脚本即节点、审批步骤（approval）、错误处理器、定时与 webhook 审批步骤生成一次性恢复链接，适合发到飞书卡片里 源码或文档可见">
+        <td class="col-rank">12</td>
+        <td class="col-name"><strong>windmill-labs/windmill</strong><span>代码优先的流程平台</span><em class="repo-mobile-status st-doc">源码或文档可见</em></td>
+        <td class="col-cat"><span class="cat-tag">工作流平台</span></td>
+        <td class="col-score"><div class="score-bar"><i style="width:66%"></i></div><b>66</b></td>
+        <td class="col-stars">19.1k</td>
+        <td class="col-license">Apache-2.0 / AGPLv3 / 商业混合</td>
+        <td class="col-status"><span class="status-pill st-doc">源码或文档可见</span></td>
+        <td class="col-action"><button class="row-btn" type="button" data-repo-open="12">详情 <svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></td>
+      </tr><tr data-repo-row data-rank="13" data-cat="workflow" data-status="源码或文档可见" data-search="node-red/node-red 工作流平台 apache-2.0 低代码事件流：节点 + 连线、catch 节点捕获错误、流程导出为 json catch 节点集中处理错误的做法，对应套餐里的「统一失败通知」 源码或文档可见">
+        <td class="col-rank">13</td>
+        <td class="col-name"><strong>node-red/node-red</strong><span>低代码事件流</span><em class="repo-mobile-status st-doc">源码或文档可见</em></td>
+        <td class="col-cat"><span class="cat-tag">工作流平台</span></td>
+        <td class="col-score"><div class="score-bar"><i style="width:64%"></i></div><b>64</b></td>
+        <td class="col-stars">24.0k</td>
+        <td class="col-license">Apache-2.0</td>
+        <td class="col-status"><span class="status-pill st-doc">源码或文档可见</span></td>
+        <td class="col-action"><button class="row-btn" type="button" data-repo-open="13">详情 <svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></td>
+      </tr><tr data-repo-row data-rank="14" data-cat="gateway" data-status="源码或文档可见" data-search="berriai/litellm 模型网关 mit（enterprise 目录除外） 模型网关：统一 openai 格式调用多家模型，超时、重试、fallback 模型、按 key 统计花费 「远程模型超时 → 换备用模型」可以放在网关层；月度花费按 key 统计，便于给客户对账 源码或文档可见">
+        <td class="col-rank">14</td>
+        <td class="col-name"><strong>BerriAI/litellm</strong><span>模型网关</span><em class="repo-mobile-status st-doc">源码或文档可见</em></td>
+        <td class="col-cat"><span class="cat-tag">模型网关</span></td>
+        <td class="col-score"><div class="score-bar"><i style="width:61%"></i></div><b>61</b></td>
+        <td class="col-stars">65.2k</td>
+        <td class="col-license">MIT（enterprise 目录除外）</td>
+        <td class="col-status"><span class="status-pill st-doc">源码或文档可见</span></td>
+        <td class="col-action"><button class="row-btn" type="button" data-repo-open="14">详情 <svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></td>
+      </tr><tr data-repo-row data-rank="15" data-cat="recovery" data-status="源码或文档可见" data-search="inngest/inngest 运行与恢复 sspl（服务端） 步骤函数：step.run 自动重试、step.waitforevent 等待外部事件、并发与限流 「等外部事件再继续」可以对应飞书卡片按钮回调 源码或文档可见">
+        <td class="col-rank">15</td>
+        <td class="col-name"><strong>inngest/inngest</strong><span>步骤函数</span><em class="repo-mobile-status st-doc">源码或文档可见</em></td>
+        <td class="col-cat"><span class="cat-tag">运行与恢复</span></td>
+        <td class="col-score"><div class="score-bar"><i style="width:61%"></i></div><b>61</b></td>
+        <td class="col-stars">6.1k</td>
+        <td class="col-license">SSPL（服务端）</td>
+        <td class="col-status"><span class="status-pill st-doc">源码或文档可见</span></td>
+        <td class="col-action"><button class="row-btn" type="button" data-repo-open="15">详情 <svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></td>
+      </tr><tr data-repo-row data-rank="16" data-cat="quality" data-status="源码或文档可见" data-search="coze-dev/coze-loop 校验与安全 apache-2.0 扣子罗盘开源版：prompt 调试、评测集、运行观测（trace） 给套餐加「交付前评测」：用 10 条样例跑一遍分类准确率，结果写进交付报告 源码或文档可见">
+        <td class="col-rank">16</td>
+        <td class="col-name"><strong>coze-dev/coze-loop</strong><span>扣子罗盘开源版</span><em class="repo-mobile-status st-doc">源码或文档可见</em></td>
+        <td class="col-cat"><span class="cat-tag">校验与安全</span></td>
+        <td class="col-score"><div class="score-bar"><i style="width:57%"></i></div><b>57</b></td>
+        <td class="col-stars">5.8k</td>
+        <td class="col-license">Apache-2.0</td>
+        <td class="col-status"><span class="status-pill st-doc">源码或文档可见</span></td>
+        <td class="col-action"><button class="row-btn" type="button" data-repo-open="16">详情 <svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></td>
+      </tr><tr data-repo-row data-rank="17" data-cat="workflow" data-status="源码或文档可见" data-search="huginn/huginn 工作流平台 mit 自托管「代理」：监控网页、rss、邮件，按事件链处理，老牌稳定 适合信息监控类套餐的参照，但界面和插件偏旧，不作为主交付平台 源码或文档可见">
+        <td class="col-rank">17</td>
+        <td class="col-name"><strong>huginn/huginn</strong><span>自托管「代理」</span><em class="repo-mobile-status st-doc">源码或文档可见</em></td>
+        <td class="col-cat"><span class="cat-tag">工作流平台</span></td>
+        <td class="col-score"><div class="score-bar"><i style="width:54%"></i></div><b>54</b></td>
+        <td class="col-stars">50.8k</td>
+        <td class="col-license">MIT</td>
+        <td class="col-status"><span class="status-pill st-doc">源码或文档可见</span></td>
+        <td class="col-action"><button class="row-btn" type="button" data-repo-open="17">详情 <svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></td>
+      </tr><tr data-repo-row data-rank="18" data-cat="workflow" data-status="源码或文档可见" data-search="enescingoz/awesome-n8n-templates 工作流平台 cc-by-4.0 280+ 个 n8n 模板合集，按 gmail、telegram、notion、ai 等分类 做套餐时先查有没有现成模板可参考；复用需署名（cc by 4.0） 源码或文档可见">
+        <td class="col-rank">18</td>
+        <td class="col-name"><strong>enescingoz/awesome-n8n-templates</strong><span>280+ 个 n8n 模板合集，按 Gmail、Teleg…</span><em class="repo-mobile-status st-doc">源码或文档可见</em></td>
+        <td class="col-cat"><span class="cat-tag">工作流平台</span></td>
+        <td class="col-score"><div class="score-bar"><i style="width:54%"></i></div><b>54</b></td>
+        <td class="col-stars">26.9k</td>
+        <td class="col-license">CC-BY-4.0</td>
+        <td class="col-status"><span class="status-pill st-doc">源码或文档可见</span></td>
+        <td class="col-action"><button class="row-btn" type="button" data-repo-open="18">详情 <svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></td>
+      </tr><tr data-repo-row data-rank="19" data-cat="quality" data-status="源码或文档可见" data-search="coze-dev/coze-js 校验与安全 mit 扣子 api 的 js sdk：调用智能体、工作流，流式输出 当客户选 coze 时，可用它在 n8n code 节点里调用扣子工作流，统一纳入重试和兜底 源码或文档可见">
+        <td class="col-rank">19</td>
+        <td class="col-name"><strong>coze-dev/coze-js</strong><span>扣子 API 的 JS SDK</span><em class="repo-mobile-status st-doc">源码或文档可见</em></td>
+        <td class="col-cat"><span class="cat-tag">校验与安全</span></td>
+        <td class="col-score"><div class="score-bar"><i style="width:54%"></i></div><b>54</b></td>
+        <td class="col-stars">294</td>
+        <td class="col-license">MIT</td>
+        <td class="col-status"><span class="status-pill st-doc">源码或文档可见</span></td>
+        <td class="col-action"><button class="row-btn" type="button" data-repo-open="19">详情 <svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></td>
+      </tr><tr data-repo-row data-rank="20" data-cat="workflow" data-status="源码或文档可见" data-search="zie619/n8n-workflows 工作流平台 mit（内容来源需核实） 大规模 n8n 工作流收集库，带检索页面 只能当「别人怎么连节点」的参考；仓库自述内容来自各处收集，单个流程的原作者授权不明，不可直接转卖 源码或文档可见">
+        <td class="col-rank">20</td>
+        <td class="col-name"><strong>Zie619/n8n-workflows</strong><span>大规模 n8n 工作流收集库，带检索页面</span><em class="repo-mobile-status st-doc">源码或文档可见</em></td>
+        <td class="col-cat"><span class="cat-tag">工作流平台</span></td>
+        <td class="col-score"><div class="score-bar"><i style="width:48%"></i></div><b>48</b></td>
+        <td class="col-stars">57.6k</td>
+        <td class="col-license">MIT（内容来源需核实）</td>
+        <td class="col-status"><span class="status-pill st-doc">源码或文档可见</span></td>
+        <td class="col-action"><button class="row-btn" type="button" data-repo-open="20">详情 <svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></td>
+      </tr></tbody>
+        </table>
+      </div>
+      <p class="repo-empty" id="repoEmpty" hidden>没有匹配的项目，换个关键词或筛选条件试试。</p>
+      <div class="repo-explorer-foot">
+        <span id="repoCount">显示 20 / 20 个项目</span>
+        <span>评分 = 适配 40 + 协同 30 + 追踪恢复 20 + 维护许可 10</span>
+      </div>
+    </div>
+    <p class="repo-foot reveal">检索时间 2026-12-17 04:33–04:40（上海时间）；每个项目均取默认分支最新 commit，许可证读取原文或仓库 LICENSE。Stars 会变化，完整核验表见 <a href="samples/ranked-repos.json">ranked-repos.json</a> 与 <a href="report.md">report.md</a>。</p>
+  </div>
+</section>
+
+<section class="section bg-light" id="global" aria-labelledby="global-title">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="eyebrow eyebrow-dark">06 · Global context</p>
+      <h2 id="global-title">把视野放大：<br>全球赛道在往哪走。</h2>
+      <p class="section-lead">自动化平台已经从「连起来」卷到「可治理、可恢复、可审计」。这恰好说明：小团队真正缺的不是更多节点，而是出问题时有人负责。</p>
+    </header>
+
+    <div class="global-grid">
+      <article class="global-feature reveal">
+        <span class="card-tag">01 · Billing model</span>
+        <h3>计费单位，<br>决定 AI 流程的成本结构。</h3>
+        <p>同一条 6 个计费步骤的流程跑 1,000 次：Zapier 按任务累加，Make 按 credits 消耗，n8n 整次运行只算 1 次 execution。步骤越多，差异越大。</p>
+        <div class="billing-viz" aria-label="1,000 次运行、每次 6 个计费步骤的计费单位对比示意">
+          <span class="bill-title">1,000 次运行 · 每次 6 个计费步骤（示意）</span>
+          <div class="bill-row"><span class="bill-name">Zapier · Tasks</span><div class="bill-track"><i style="width:100%"></i></div><b>≈ 6,000</b></div>
+          <div class="bill-row"><span class="bill-name">Make · Credits*</span><div class="bill-track orange"><i style="width:100%"></i></div><b>≈ 6,000</b></div>
+          <div class="bill-row"><span class="bill-name">n8n · Executions</span><div class="bill-track blue"><i style="width:17%"></i></div><b>1,000</b></div>
+        </div>
+        <p class="bill-note">* 按每个计费步骤 1 个 task / credit 估算；实际触发器、高级 AI 功能和套餐规则可能不同。仅说明计费单位差异，不构成报价。</p>
+        <div class="source-row">
+          <a href="https://zapier.com/pricing" target="_blank" rel="noopener">Zapier 定价 <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a href="https://www.make.com/en/pricing" target="_blank" rel="noopener">Make 定价 <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a href="https://n8n.io/pricing" target="_blank" rel="noopener">n8n 定价 <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </div>
+      </article>
+
+      <div class="global-side">
+        <article class="global-card reveal" style="--d:.06s">
+          <span class="card-tag">02 · License</span>
+          <h3>n8n 不是 OSI 开源，交付边界要先讲清。</h3>
+          <p>它采用 Sustainable Use License（fair-code）。可基于客户自己的实例做流程配置与交付，但不能把 n8n 白标成托管服务按访问收费。</p>
+          <a class="source-link" href="https://github.com/n8n-io/n8n/blob/master/LICENSE.md" target="_blank" rel="noopener">LICENSE.md <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="global-card reveal" style="--d:.12s">
+          <span class="card-tag">03 · Durable execution</span>
+          <h3>「等待」和「恢复」成了一等公民。</h3>
+          <p>LangGraph 的 interrupt / resume、Temporal 的 Signal、Trigger.dev 的 waitpoint：都在解决同一件事——流程可以停下来等人，再接着跑。</p>
+          <a class="source-link" href="https://github.com/langchain-ai/langgraph" target="_blank" rel="noopener">LangGraph <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a class="source-link" href="https://github.com/temporalio/temporal" target="_blank" rel="noopener">Temporal <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+        <article class="global-card reveal" style="--d:.18s">
+          <span class="card-tag">04 · Fallback</span>
+          <h3>平台做模型网关，套餐做本地兜底。</h3>
+          <p>LiteLLM 在网关层处理超时、重试与 fallback；轻量套餐不额外引入网关，用本地规则兜底，让远程模型失败时流程仍能继续。</p>
+          <a class="source-link" href="https://github.com/BerriAI/litellm" target="_blank" rel="noopener">LiteLLM <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </article>
+      </div>
+    </div>
+
+    <div class="conclusion reveal">
+      <span class="conclusion-mark" aria-hidden="true"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z"/></svg></span>
+      <div>
+        <strong>不卖通用平台，卖一条有人兜底的交付。</strong>
+        <p>平台越强，客户越需要有人把权限、凭据、失败分支和售后边界翻译成能跑的东西。这，就是三款轻量套餐的位置。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-white" id="validate" aria-labelledby="validate-title">
+  <div class="container">
+    <div class="validate-panel reveal">
+      <header class="validate-head">
+        <p class="eyebrow eyebrow-light">07 · 7-day validation</p>
+        <h2 id="validate-title">7 天，只验证一件事：<br>有人愿意为「兜底」付钱吗？</h2>
+        <p>不先做平台，不先堆功能。搭一条示范流程、录一段演示、写上架草稿，再用真实咨询判断。</p>
+      </header>
+      <ol class="timeline">
+        <li><span class="day">D1</span><strong>搭示范流程</strong><p>副业咨询登记：表单 → AI 分类 → 多维表格</p></li>
+        <li><span class="day">D2</span><strong>补齐三条路线</strong><p>加重试、超时兜底、人工复核，用配置器对照骨架</p></li>
+        <li><span class="day">D3</span><strong>录 3 分钟演示</strong><p>先看结果，再看故障：超时与退回各演示一次</p></li>
+        <li><span class="day">D4</span><strong>写上架草稿</strong><p>3 条标题、详情页、售后边界，交本人确认</p></li>
+        <li><span class="day">D5</span><strong>发布</strong><p>本人确认后上架，不代发、不碰账号凭据</p></li>
+        <li><span class="day">D6</span><strong>记录咨询</strong><p>咨询数、成交数、每次咨询耗时</p></li>
+        <li><span class="day">D7</span><strong>按线判断</strong><p>对照成功线与止损线，决定继续还是停</p></li>
+      </ol>
+      <div class="validation-lines">
+        <div class="vline vline-success">
+          <span>成功线 · 建议值</span>
+          <strong>咨询 ≥ 5 <em>且</em> 成交 ≥ 1</strong>
+          <p>说明「固定范围 + 故障处理」的套餐有人愿意试。</p>
+        </div>
+        <div class="vline vline-stop">
+          <span>止损线 · 建议值</span>
+          <strong>咨询 &lt; 2 <em>或</em> 单次调试 &gt; 3 h</strong>
+          <p>说明价格带或需求强度不成立，7 天后停止，不加码。</p>
+        </div>
+      </div>
+      <div class="validate-foot">
+        <span>对照样本：闲鱼单店 n8n 定制挂牌 ¥68（挂牌价，不等于成交价）；媒体个案企业定制起价 ¥800、首月 4 单 ¥3,200（个案，不可外推）。</span>
+        <a href="report.md">查看完整 7 天方案 <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-light" id="evidence" aria-labelledby="evidence-title">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="eyebrow eyebrow-dark">08 · Evidence &amp; boundaries</p>
+      <h2 id="evidence-title">边界，<br>比承诺更重要。</h2>
+      <p class="section-lead">哪些是实测，哪些是推断，哪些是建议值，都写在明面上。这样交付时才不会靠「应该没问题」。</p>
+    </header>
+
+    <div class="evidence-grid">
+      <article class="boundary-card reveal">
+        <h3>我们不做的事</h3>
+        <ul class="boundary-list">
+          <li><span class="num-badge">01</span><div><strong>不碰你的凭据</strong><p>交付文件只有 &lt;YOUR_...&gt; 占位符，密钥由你在自己的 n8n 凭据库中填写。</p></div></li>
+          <li><span class="num-badge">02</span><div><strong>不做 API 中转或转售</strong><p>不代注册境外模型账号，不碰越狱提示词，不把模型 API 包装成自己的服务。</p></div></li>
+          <li><span class="num-badge">03</span><div><strong>不代管账号与服务器</strong><p>流程交付到你的 n8n 或扣子空间；权限、回调地址、凭据都由你掌握。</p></div></li>
+          <li><span class="num-badge">04</span><div><strong>不收集无关数据</strong><p>只保留流程需要的字段，统一字段并脱敏，测试只用假数据。</p></div></li>
+        </ul>
+      </article>
+
+      <article class="evidence-card reveal" style="--d:.08s">
+        <h3>证据口径</h3>
+        <dl class="evidence-dl">
+          <div><dt>已实测</dt><dd>n8n 2.50.14 本机执行：3 条样例分别进入正常、兜底、人工三条路线，耗时 1080 ms。</dd></div>
+          <div><dt>已实测</dt><dd>整节点失败时重试 3 次（约 2.03 s）后走错误出口；单条数据报错直接进错误出口，不触发节点重试。</dd></div>
+          <div><dt>已实测</dt><dd>n8n-mcp 2.107.0 校验完整骨架、精简骨架和演示流程：3 份全部 valid，0 错误 0 警告。 故意写坏的对照组被拦下：4 个错误（未知节点、悬空连接、表达式括号）。</dd></div>
+          <div><dt>本地实测 · 受限</dt><dd>飞书 node-sdk 1.78.0 本地测试：challenge 通过、正确签名事件被分发、篡改签名被拒绝；真实 API 未调用。</dd></div>
+          <div><dt>未开始</dt><dd>客户环境跑通、真实付费与成交数据，目前尚无。</dd></div>
+        </dl>
+        <div class="evidence-links">
+          <a href="report.md">完整报告</a>
+          <a href="samples/ranked-repos.json">20 项核验 JSON</a>
+          <a href="trials/t1_out.json">t1</a>
+          <a href="trials/t1b_out.json">t1b</a>
+          <a href="trials/t2_out.json">t2</a>
+          <a href="trials/t2b_out.json">t2b</a>
+          <a href="trials/t3_out.json">t3</a>
+          <a href="samples/wf-builder.js">wf-builder.js</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="iterations reveal">
+      <div class="iterations-head">
+        <h3>去 AI 味的 5 轮迭代</h3>
+        <p>每一轮都从真实问题出发：文字读不清、数字折行、节点版本过旧、套话、404 和低对比度。</p>
+      </div>
+      <div class="iteration-grid"><article class="iteration reveal" style="--d:0.00s">
+      <span class="r-tag">R1</span>
+      <strong>流程板看不清</strong>
+      <p>流程板按自然尺寸绘制，超出部分在框内横向滚动，不再整体缩小。</p>
+      <span class="r-result">节点文字恢复 12px；页面宽度保持 390</span>
+    </article><article class="iteration reveal" style="--d:0.05s">
+      <span class="r-tag">R2</span>
+      <strong>首屏数字说明折成三行</strong>
+      <p>改成两行短句：「样例走对分支 / n8n 本机执行」「校验错误 / 3 份工作流」。</p>
+      <span class="r-result">三行 → 两行</span>
+    </article><article class="iteration reveal" style="--d:0.10s">
+      <span class="r-tag">R3</span>
+      <strong>Wait 节点版本过旧</strong>
+      <p>生成器改为 1.2，重新生成骨架，再跑一遍校验和 n8n 导入。</p>
+      <span class="r-result">3 份仍 0 错误 0 警告；导入成功</span>
+    </article><article class="iteration reveal" style="--d:0.15s">
+      <span class="r-tag">R4</span>
+      <strong>套话与超长句</strong>
+      <p>改成直白说法；排除名单拆成 5 条列表；证据句拆成两句。</p>
+      <span class="r-result">禁用词 2 → 0；长句 33 → 31（剩余多为命令和机制清单）</span>
+    </article><article class="iteration reveal" style="--d:0.20s">
+      <span class="r-tag">R5</span>
+      <strong>链接 404 与小字对比度</strong>
+      <p>commit 链接改用 listCommits / getCommit 取到的 40 位完整 SHA（页面仍显示 7 位）；结构图铜色小字改为 #e9a35a。得分图的「实测通过」改为浅绿 #b5e57c，结构图分数条改为铜色。</p>
+      <span class="r-result">404 1 个 → 0 个（20/20 返回 200）；4.42 → 5.85；「实测通过」对比度 10.01</span>
+    </article></div>
+      <a class="text-link dark" href="iterations/ROUND_LOG.md">查看完整迭代日志 <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+
+    <div class="craft-banner reveal">
+      <div>
+        <p class="eyebrow eyebrow-dark">Craft notes</p>
+        <h3>50 个开源设计规范与组件，<br>撑起这套页面。</h3>
+        <p>从 Apple HIG、Primer、Carbon 到 Radix、Motion、Lucide：只借原则与可用性细节，不堆装饰，不套模板。</p>
+      </div>
+      <a class="btn btn-secondary" href="design-references.html">查看 50 个设计基准 <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand brand-footer" href="#top" aria-label="兜底 09 首页">
+          <span class="brand-mark" aria-hidden="true">9</span>
+          <span class="brand-word">兜底<span class="brand-en">FALLBACK 09</span></span>
+        </a>
+        <p>让 AI 自动化不只好用，<br>坏了也有人兜底。</p>
+      </div>
+      <div class="footer-col">
+        <h4>产品</h4>
+        <a href="#plans">三款套餐</a>
+        <a href="#configurator">套餐配置器</a>
+        <a href="#why">三条故障路线</a>
+        <a href="#validate">7 天验证</a>
+      </div>
+      <div class="footer-col">
+        <h4>研究</h4>
+        <a href="#repos">20 个 GitHub 项目</a>
+        <a href="#global">全球自动化赛道</a>
+        <a href="#proof">本机实测数据</a>
+        <a href="report.md">完整报告</a>
+      </div>
+      <div class="footer-col">
+        <h4>更多</h4>
+        <a href="#evidence">证据与边界</a>
+        <a href="design-references.html">50 个设计基准</a>
+        <a href="https://github.com/wulinjun007/sidebiz-09-ai-automation-packages" target="_blank" rel="noopener">GitHub 仓库 <svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 SIDEBIZ 09 · 兜底 FALLBACK</span>
+      <span>定价、工时与单价均为建议值或示例值 · 本机实测口径见证据区</span>
+    </div>
+  </div>
+</footer>
+<dialog class="repo-dialog" id="repoDialog" aria-labelledby="repoDialogTitle">
+  <div class="dialog-inner">
+    <button class="dialog-close" type="button" data-dialog-close aria-label="关闭详情"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="dialog-scroll" id="repoDialogBody"></div>
+  </div>
+</dialog>
+<script type="application/json" id="repo-data">[{"name": "n8n-io/n8n", "sha": "5f83192", "date": "2026-12-17", "stars": 214355, "lic": "Sustainable Use License（fair-code，非 OSI）", "fit": 38, "collab": 24, "track": 18, "maint": 6, "score": 86, "status": "实测通过", "mech": "可视化工作流引擎：节点级 retryOnFail / maxTries、onError=continueErrorOutput 错误输出分支、Wait 节点挂起等人工、执行记录落库", "borrow": "套餐骨架就是一份 n8n JSON：每个远程调用节点默认重试 3 次，失败走错误输出接本地兜底，审批用 Wait 节点挂起后按回调继续", "where": "客户端：客户自己的 n8n（自托管或云） / 推理：远程模型经 HTTP Request 节点 / 交接：Wait 节点 + 飞书卡片回调 / 存储：执行记录 + 多维表格", "ev": "trials/t1：npm 装 n8n 2.50.14，import:workflow + execute --id 跑通演示流程。3 条样例：正常 → 自动写入；「模拟超时」→ 错误输出 → 本地兜底 → 人工队列；「投诉」→ 人工队列。t1b：整节点失败时重试 3 次（≈2s）后才走错误输出", "cmd": "cd trials && npm i n8n && export N8N_USER_FOLDER=$PWD/n8n-home && npx n8n import:workflow --input=../samples/workflows/t1-demo.json && npx n8n execute --id=t1demo000000001 --rawOutput  # 通过条件：status=success 且 3 条分别进入对应分支", "ctrl": ["retryOnFail", "onError", "Wait", "execute"], "rank": 1, "category": "workflow", "category_cn": "工作流平台", "sha_full": "5f83192f0d789ad2918a7a224a6b997dccd3cf5a"}, {"name": "czlonkowski/n8n-mcp", "sha": "e3e70ba", "date": "2026-12-12", "stars": 23410, "lic": "MIT", "fit": 34, "collab": 26, "track": 14, "maint": 10, "score": 84, "status": "实测通过", "mech": "MCP Server：内置 n8n 节点库数据，提供 search_nodes / get_node / validate_workflow，让 AI 助手按真实节点定义生成和校验工作流", "borrow": "交付前的自动质检：生成的骨架先过 validate_workflow（节点类型、连接、表达式、可达性），不合格不发货", "where": "客户端：Cursor、Claude 等 MCP 客户端 / 推理：调用方的模型 / 交接：validate_workflow 报告 / 存储：本地 nodes.db", "ev": "trials/t2：n8n-mcp 2.107.0 经 stdio JSON-RPC 调用。完整骨架 17 节点、精简骨架 6 节点、演示流程 7 节点全部 valid，0 错误 0 警告；故意写坏的对照组报出 4 个错误（未知节点、悬空连接、表达式括号）", "cmd": "cd trials && npm i n8n-mcp && node t2_n8n_mcp.mjs  # 通过条件：三份 valid=true，且 neg-control valid=false", "ctrl": ["validate", "get_node", "stdio", "nodes.db"], "rank": 2, "category": "quality", "category_cn": "校验与安全", "sha_full": "e3e70ba11af4621674179a659451806da9801739"}, {"name": "larksuite/node-sdk", "sha": "210f32a", "date": "2026-12-14", "stars": 300, "lic": "MIT", "fit": 32, "collab": 22, "track": 12, "maint": 10, "score": 76, "status": "实测受限", "mech": "飞书官方 Node SDK：API 客户端、事件订阅 EventDispatcher（解密 + 签名校验）、URL 校验 challenge、卡片回调处理", "borrow": "飞书触发和审批回调的安全底线：事件先验签再处理；签名不对直接丢弃，不进入流程", "where": "客户端：自托管 Node 服务或 n8n Code 节点 / 推理：无 / 交接：事件分发到处理函数 / 存储：无（只转发）", "ev": "trials/t3：SDK 1.78.0，用临时生成的测试密钥本地加密事件。challenge 正确返回；正确签名的消息事件被分发；篡改签名被拒绝。发现：设置 Encrypt Key 后只校验签名，不再比对 Verification Token。真实 API 调用需要自建应用凭据，未执行", "cmd": "cd trials && npm i @larksuiteoapi/node-sdk && node t3_lark_events.mjs  # 通过条件：dispatch.got 有内容且 tampered.handlerCalled=false", "ctrl": ["EventDispatcher", "challenge", "signature", "encrypt"], "rank": 3, "category": "quality", "category_cn": "校验与安全", "sha_full": "210f32a5b245235074fca8b56f760349430808f5"}, {"name": "langchain-ai/langgraph", "sha": "7e673f6", "date": "2026-12-17", "stars": 46400, "lic": "MIT", "fit": 20, "collab": 24, "track": 20, "maint": 10, "score": 74, "status": "源码或文档可见", "mech": "状态图编排：checkpointer 持久化每一步状态，interrupt() 暂停等人、Command(resume) 继续；节点级重试策略", "borrow": "「人工退回只重做这一条」的参照实现：状态按条保存，退回时从断点恢复，不重跑整批", "where": "客户端：Python、JS 进程 / 推理：任意模型 / 交接：interrupt + resume / 存储：checkpointer（SQLite、Postgres）", "ev": "方向 06 已在本机实测 interrupt/resume（见 sidebiz-06 报告）；本方向未重复运行，只引用机制", "cmd": "pip install langgraph && python -c \"import langgraph; print('ok')\"  # 机制参照，见方向 06 t1", "ctrl": ["interrupt", "resume", "checkpoint", "retry"], "rank": 4, "category": "recovery", "category_cn": "运行与恢复", "sha_full": "7e673f6171dc7550f0b357f24ac5dcb645ed4c62"}, {"name": "activepieces/activepieces", "sha": "5f04072", "date": "2026-12-17", "stars": 26141, "lic": "MIT（ee 目录除外）", "fit": 30, "collab": 22, "track": 14, "maint": 6, "score": 72, "status": "源码或文档可见", "mech": "开源自动化平台：pieces 插件体系（TypeScript）、流程版本、分支与循环、内置人工审批（approval）步骤", "borrow": "可作为 n8n 之外的备选交付平台；它的 piece 打包方式适合把常用飞书动作封装成可复用组件", "where": "客户端：自托管 Web / 推理：AI pieces / 交接：approval 步骤 / 存储：Postgres", "ev": "LICENSE 原文：packages/ee 与 server/api/src/app/ee 走商业许可，其余 MIT", "cmd": "docker run -d -p 8080:80 activepieces/activepieces  # 本机无 Docker，未执行", "ctrl": ["pieces", "approval", "versions", "MIT"], "rank": 5, "category": "workflow", "category_cn": "工作流平台", "sha_full": "5f04072fee3bf650f2001765b18fd6780c5266e0"}, {"name": "larksuite/lark-openapi-mcp", "sha": "2192035", "date": "2025-08-14", "stars": 890, "lic": "MIT", "fit": 30, "collab": 24, "track": 10, "maint": 8, "score": 72, "status": "源码或文档可见", "mech": "飞书官方 OpenAPI MCP：把多维表格、消息、文档等接口包装成 MCP 工具，支持按工具白名单开放", "borrow": "给客户的 AI 助手接飞书时，用白名单只开放需要的几个接口，比给整套权限安全", "where": "客户端：MCP 客户端 / 推理：调用方模型 / 交接：MCP 工具调用 / 存储：飞书多维表格", "ev": "README 写明工具白名单参数和用户/应用两种身份；最近提交 2025-08-14，更新偏慢", "cmd": "npx -y @larksuiteoapi/lark-mcp mcp -a <你的 App ID> -s <你的 App Secret>  # 需本人凭据，未执行", "ctrl": ["MCP", "allowlist", "bitable", "im"], "rank": 6, "category": "quality", "category_cn": "校验与安全", "sha_full": "21920354ec6e3966b52e89152620c5085e496b55"}, {"name": "langgenius/dify", "sha": "0c286b8", "date": "2026-12-16", "stars": 163165, "lic": "修改版 Apache-2.0（附加条件）", "fit": 28, "collab": 22, "track": 16, "maint": 5, "score": 71, "status": "源码或文档可见", "mech": "LLM 应用平台：工作流、RAG、节点失败重试与错误分支、运行日志与 token 统计", "borrow": "运行日志里的「每次调用 token 和耗时」值得照搬到套餐的月报里，用来解释成本", "where": "客户端：自托管或云 / 推理：多模型 / 交接：人工输入节点 / 存储：Postgres + 向量库", "ev": "LICENSE 原文：多租户 SaaS 与去除 logo 有附加限制，不能当作标准 Apache 使用", "cmd": "git clone https://github.com/langgenius/dify && cd dify/docker && docker compose up -d  # 本机无 Docker，未执行", "ctrl": ["workflow", "retry", "logs", "tokens"], "rank": 7, "category": "workflow", "category_cn": "工作流平台", "sha_full": "0c286b85525a200998b46ee0b6562528d89b2105"}, {"name": "coze-dev/coze-studio", "sha": "fefb05f", "date": "2026-07-29", "stars": 21851, "lic": "Apache-2.0", "fit": 30, "collab": 22, "track": 12, "maint": 7, "score": 71, "status": "源码或文档可见", "mech": "扣子开源版：可视化工作流 + 智能体 + 插件 + 知识库，Go 后端，可本地部署", "borrow": "Coze 套餐可以在开源版里先搭好再迁到客户的扣子空间，交付物写清「模型和插件需客户自己开通」", "where": "客户端：自托管 Web / 推理：客户配置的模型 / 交接：工作流节点 / 存储：MySQL + 对象存储", "ev": "README 写明 docker compose 部署与最低配置；最近提交 2026-07-29", "cmd": "git clone https://github.com/coze-dev/coze-studio && cd coze-studio/docker && docker compose up -d  # 本机无 Docker，未执行", "ctrl": ["workflow", "agent", "plugin", "Apache"], "rank": 8, "category": "workflow", "category_cn": "工作流平台", "sha_full": "fefb05ff27be1da939612fbf9faf5db62583b8ae"}, {"name": "temporalio/temporal", "sha": "6ceffa1", "date": "2026-12-16", "stars": 25111, "lic": "MIT", "fit": 16, "collab": 22, "track": 20, "maint": 10, "score": 68, "status": "源码或文档可见", "mech": "持久化执行引擎：Activity 超时与重试策略（初始间隔、退避系数、最大次数）、Signal 等人工、事件历史可回放", "borrow": "重试参数的写法可以照抄进配置清单：初始 2s、退避 2 倍、最多 3 次、不可重试的错误类型单列", "where": "客户端：Worker 进程 / 推理：Activity 内调用 / 交接：Signal / 存储：事件历史", "ev": "官方文档写明 RetryPolicy 各字段与默认值；对轻量套餐偏重，只借鉴参数设计", "cmd": "temporal server start-dev  # 需安装 temporal CLI，未执行", "ctrl": ["RetryPolicy", "Signal", "history", "timeout"], "rank": 9, "category": "recovery", "category_cn": "运行与恢复", "sha_full": "6ceffa187201bf8deb31bd19c4d3ab9ac6b40425"}, {"name": "triggerdotdev/trigger.dev", "sha": "33ff850", "date": "2026-12-17", "stars": 16963, "lic": "Apache-2.0", "fit": 18, "collab": 22, "track": 18, "maint": 10, "score": 68, "status": "源码或文档可见", "mech": "TypeScript 后台任务平台：任务级 retry 配置、wait.for / waitpoint 等人工、运行面板", "borrow": "「等待人工 token」的设计：审批链接只对单条任务有效、带过期时间", "where": "客户端：TS 代码 / 推理：任务内调用 / 交接：waitpoint token / 存储：Postgres", "ev": "文档写明 retry.maxAttempts 与 waitpoint 过期参数", "cmd": "npx trigger.dev@latest init  # 需账号或自托管，未执行", "ctrl": ["retry", "waitpoint", "runs", "TS"], "rank": 10, "category": "recovery", "category_cn": "运行与恢复", "sha_full": "33ff850594f22d5bb0303c45cc9a5be500c6e039"}, {"name": "kestra-io/kestra", "sha": "6051130", "date": "2026-12-16", "stars": 30535, "lic": "Apache-2.0", "fit": 18, "collab": 20, "track": 18, "maint": 10, "score": 66, "status": "源码或文档可见", "mech": "声明式（YAML）编排：任务重试、超时、errors 分支、Pause 任务等人工", "borrow": "用 YAML 写流程的思路适合做「配置清单」的格式参照：人能读、能 diff", "where": "客户端：自托管 Web / 推理：插件 / 交接：Pause 任务 / 存储：数据库 + 内部存储", "ev": "文档写明 retry、timeout、errors 字段", "cmd": "docker run --rm -p 8080:8080 kestra/kestra server local  # 本机无 Docker，未执行", "ctrl": ["YAML", "retry", "Pause", "errors"], "rank": 11, "category": "workflow", "category_cn": "工作流平台", "sha_full": "6051130f57e4657906c7c23015ac7f0ed29fa76f"}, {"name": "windmill-labs/windmill", "sha": "1f67746", "date": "2026-12-17", "stars": 19124, "lic": "Apache-2.0 / AGPLv3 / 商业混合", "fit": 20, "collab": 22, "track": 18, "maint": 6, "score": 66, "status": "源码或文档可见", "mech": "代码优先的流程平台：脚本即节点、审批步骤（approval）、错误处理器、定时与 Webhook", "borrow": "审批步骤生成一次性恢复链接，适合发到飞书卡片里", "where": "客户端：自托管 Web / 推理：脚本内调用 / 交接：approval 步骤 / 存储：Postgres", "ev": "LICENSE 原文：按文件混合 Apache / AGPL / 企业版，商用前要逐个确认", "cmd": "docker compose up -d  # 本机无 Docker，未执行", "ctrl": ["approval", "errorHandler", "cron", "AGPL"], "rank": 12, "category": "workflow", "category_cn": "工作流平台", "sha_full": "1f67746653200634a1c25a4efbe295ad8c5ea7de"}, {"name": "node-red/node-red", "sha": "da85f1c", "date": "2026-12-16", "stars": 23977, "lic": "Apache-2.0", "fit": 22, "collab": 20, "track": 12, "maint": 10, "score": 64, "status": "源码或文档可见", "mech": "低代码事件流：节点 + 连线、catch 节点捕获错误、流程导出为 JSON", "borrow": "catch 节点集中处理错误的做法，对应套餐里的「统一失败通知」", "where": "客户端：Node 进程 / 推理：社区 AI 节点 / 交接：无内置审批 / 存储：flows.json", "ev": "官方文档写明 catch / status 节点用法；没有内置人工审批", "cmd": "npx node-red  # 可本地运行，本方向未执行", "ctrl": ["flows.json", "catch", "status", "Apache"], "rank": 13, "category": "workflow", "category_cn": "工作流平台", "sha_full": "da85f1cf05a581560f0571ad24332903c7804bfc"}, {"name": "BerriAI/litellm", "sha": "4616ce2", "date": "2026-12-17", "stars": 65155, "lic": "MIT（enterprise 目录除外）", "fit": 18, "collab": 24, "track": 12, "maint": 7, "score": 61, "status": "源码或文档可见", "mech": "模型网关：统一 OpenAI 格式调用多家模型，超时、重试、fallback 模型、按 key 统计花费", "borrow": "「远程模型超时 → 换备用模型」可以放在网关层；月度花费按 key 统计，便于给客户对账", "where": "客户端：代理服务 / 推理：多家模型 / 交接：fallback 列表 / 存储：花费记录", "ev": "LICENSE 原文：enterprise 目录另行许可。注意：不得用于 API 转售或中转（闲鱼 AI 治理禁止项）", "cmd": "pip install litellm && litellm --model <你的模型>  # 需本人模型凭据，未执行", "ctrl": ["fallback", "timeout", "spend", "proxy"], "rank": 14, "category": "gateway", "category_cn": "模型网关", "sha_full": "4616ce2905c21285cf894f9fcb4f53310ea84d08"}, {"name": "inngest/inngest", "sha": "831180c", "date": "2026-12-17", "stars": 6134, "lic": "SSPL（服务端）", "fit": 16, "collab": 22, "track": 18, "maint": 5, "score": 61, "status": "源码或文档可见", "mech": "步骤函数：step.run 自动重试、step.waitForEvent 等待外部事件、并发与限流", "borrow": "「等外部事件再继续」可以对应飞书卡片按钮回调", "where": "客户端：SDK 代码 / 推理：步骤内调用 / 交接：waitForEvent / 存储：事件日志", "ev": "LICENSE 原文：服务端 SSPL，SDK 另行许可；商用托管需注意", "cmd": "npx inngest-cli@latest dev  # 未执行", "ctrl": ["step.run", "waitForEvent", "throttle", "SSPL"], "rank": 15, "category": "recovery", "category_cn": "运行与恢复", "sha_full": "831180cf25af6869762c78fef6d7c40c42bcc821"}, {"name": "coze-dev/coze-loop", "sha": "36b9796", "date": "2026-11-10", "stars": 5823, "lic": "Apache-2.0", "fit": 14, "collab": 18, "track": 16, "maint": 9, "score": 57, "status": "源码或文档可见", "mech": "扣子罗盘开源版：Prompt 调试、评测集、运行观测（trace）", "borrow": "给套餐加「交付前评测」：用 10 条样例跑一遍分类准确率，结果写进交付报告", "where": "客户端：自托管 Web / 推理：被测模型 / 交接：评测报告 / 存储：数据库", "ev": "README 写明评测与观测功能", "cmd": "docker compose up -d  # 本机无 Docker，未执行", "ctrl": ["eval", "trace", "prompt", "Apache"], "rank": 16, "category": "quality", "category_cn": "校验与安全", "sha_full": "36b9796878604bc87e0fadd047dc27e89dfe8c26"}, {"name": "huginn/huginn", "sha": "28536de", "date": "2026-12-14", "stars": 50785, "lic": "MIT", "fit": 18, "collab": 16, "track": 12, "maint": 8, "score": 54, "status": "源码或文档可见", "mech": "自托管「代理」：监控网页、RSS、邮件，按事件链处理，老牌稳定", "borrow": "适合信息监控类套餐的参照，但界面和插件偏旧，不作为主交付平台", "where": "客户端：自托管 Rails / 推理：无 / 交接：事件链 / 存储：数据库", "ev": "README 写明 agent / event 模型", "cmd": "docker run -it -p 3000:3000 ghcr.io/huginn/huginn  # 本机无 Docker，未执行", "ctrl": ["agents", "events", "RSS", "MIT"], "rank": 17, "category": "workflow", "category_cn": "工作流平台", "sha_full": "28536debb2bb93d62fadce667b6fa5c4000a47c0"}, {"name": "enescingoz/awesome-n8n-templates", "sha": "8271103", "date": "2026-09-12", "stars": 26862, "lic": "CC-BY-4.0", "fit": 26, "collab": 14, "track": 6, "maint": 8, "score": 54, "status": "源码或文档可见", "mech": "280+ 个 n8n 模板合集，按 Gmail、Telegram、Notion、AI 等分类", "borrow": "做套餐时先查有没有现成模板可参考；复用需署名（CC BY 4.0）", "where": "客户端：n8n 导入 / 推理：模板内配置 / 交接：无 / 存储：JSON 文件", "ev": "LICENSE 原文为 CC BY 4.0：可商用，需署名并注明修改", "cmd": "git clone --depth 1 https://github.com/enescingoz/awesome-n8n-templates  # 只读参考", "ctrl": ["templates", "CC-BY", "import", "n8n"], "rank": 18, "category": "workflow", "category_cn": "工作流平台", "sha_full": "827110332c21cbe000ab13f6d292d5adb1f1f8db"}, {"name": "coze-dev/coze-js", "sha": "0023db5", "date": "2026-05-18", "stars": 294, "lic": "MIT", "fit": 22, "collab": 18, "track": 6, "maint": 8, "score": 54, "status": "源码或文档可见", "mech": "扣子 API 的 JS SDK：调用智能体、工作流，流式输出", "borrow": "当客户选 Coze 时，可用它在 n8n Code 节点里调用扣子工作流，统一纳入重试和兜底", "where": "客户端：Node、浏览器 / 推理：扣子平台 / 交接：无 / 存储：无", "ev": "README 写明 workflows.runs 等接口；需客户自己的扣子令牌", "cmd": "npm i @coze/api  # 调用需本人令牌，未执行", "ctrl": ["workflows", "stream", "SDK", "MIT"], "rank": 19, "category": "quality", "category_cn": "校验与安全", "sha_full": "0023db52dc4302e32ad8072d046756c987d51be3"}, {"name": "Zie619/n8n-workflows", "sha": "94007c1", "date": "2026-06-24", "stars": 57554, "lic": "MIT（内容来源需核实）", "fit": 24, "collab": 14, "track": 6, "maint": 4, "score": 48, "status": "源码或文档可见", "mech": "大规模 n8n 工作流收集库，带检索页面", "borrow": "只能当「别人怎么连节点」的参考；仓库自述内容来自各处收集，单个流程的原作者授权不明，不可直接转卖", "where": "客户端：浏览检索 / 推理：无 / 交接：无 / 存储：JSON 文件", "ev": "仓库描述为「all of the workflows of n8n i could find」；MIT 只覆盖仓库代码，收集来的流程版权不清", "cmd": "git clone --depth 1 https://github.com/Zie619/n8n-workflows  # 只读参考，不复用内容", "ctrl": ["search", "JSON", "provenance", "ref"], "rank": 20, "category": "workflow", "category_cn": "工作流平台", "sha_full": "94007c1445d9258a7da116646b79473e7c7c3282"}]</script>
+<script src="samples/wf-builder.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>

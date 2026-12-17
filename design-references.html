@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>50 个开源设计规范与组件 — 兜底 09 设计基准</title>
+  <meta name="description" content="重新设计兜底 09 时参考的 50 个 GitHub 开源设计规范、组件、动效、可视化与可访问性项目，以及每条原则在本站的落点。">
+  <link rel="canonical" href="https://wulinjun007.github.io/sidebiz-09-ai-automation-packages/design-references.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="50 个开源设计规范与组件 — 兜底 09 设计基准">
+  <meta property="og:description" content="重新设计兜底 09 时参考的 50 个 GitHub 开源设计规范、组件、动效、可视化与可访问性项目，以及每条原则在本站的落点。">
+  <meta property="og:url" content="https://wulinjun007.github.io/sidebiz-09-ai-automation-packages/design-references.html">
+  <meta property="og:image" content="https://wulinjun007.github.io/sidebiz-09-ai-automation-packages/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-page="design">
+<a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header" data-header>
+  <div class="container nav-wrap">
+    <a class="brand" href="index.html#top" aria-label="兜底 09 首页">
+      <span class="brand-mark" aria-hidden="true">9</span>
+      <span class="brand-word">兜底<span class="brand-en">FALLBACK 09</span></span>
+    </a>
+    <nav class="primary-nav" aria-label="主导航"><a href="index.html#why" data-nav="why">为什么</a><a href="index.html#plans" data-nav="plans">套餐</a><a href="index.html#configurator" data-nav="configurator">配置器</a><a href="index.html#repos" data-nav="repos">项目</a><a href="index.html#global" data-nav="global">全球</a><a href="index.html#validate" data-nav="validate">7 天验证</a></nav>
+    <div class="nav-actions">
+      <a class="nav-quiet" href="index.html">返回首页</a>
+      <a class="btn btn-primary btn-small" href="index.html#configurator">开始配置</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="打开菜单">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="移动端导航" hidden>
+    <a href="index.html#why">为什么</a><a href="index.html#plans">套餐</a><a href="index.html#configurator">配置器</a><a href="index.html#repos">项目</a><a href="index.html#global">全球</a><a href="index.html#validate">7 天验证</a>
+    <a href="index.html">返回首页</a>
+  </nav>
+</header>
+<main id="main">
+<section class="design-hero" id="top">
+  <div class="container">
+    <p class="eyebrow eyebrow-light reveal">CRAFT NOTES · 50 REPOS</p>
+    <h1 class="reveal" style="--d:.05s">好设计，<br>不靠灵感。</h1>
+    <p class="design-lead reveal" style="--d:.1s">这是重新设计「兜底 09」时参考的 50 个 GitHub 开源项目：设计规范、组件、动效、可视化与可访问性。我们只借原则和可用性细节，再把它们落到一个关于「自动化出错时怎么办」的网站上。</p>
+    <div class="design-stats reveal" style="--d:.15s">
+      <div><strong>50</strong><span>个已核验仓库</span></div>
+      <div><strong>5</strong><span>个参考方向</span></div>
+      <div><strong>6</strong><span>条落地原则</span></div>
+      <div><strong>0</strong><span>个前端框架依赖</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-light" id="principles">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="eyebrow eyebrow-dark">HOW WE USED IT</p>
+      <h2>不是收藏夹，<br>是六条设计决定。</h2>
+      <p class="section-lead">每个参考项目都要能回答：它具体改变了本站的哪个决定？</p>
+    </header>
+    <div class="principle-grid"><article class="principle reveal" style="--d:0.00s">
+      <span class="principle-no">01</span>
+      <h3>先清楚，再漂亮</h3>
+      <p>标题直接写结论，一张卡片只讲一件事；让关键数字大过装饰。</p>
+      <span class="principle-ref">shadcn/ui · Primer · Carbon</span>
+    </article><article class="principle reveal" style="--d:0.05s">
+      <span class="principle-no">02</span>
+      <h3>层级来自留白与对比</h3>
+      <p>黑白灰打底，只用蓝 / 橙 / 粉标记三种流程状态；标题紧字距，正文松行高。</p>
+      <span class="principle-ref">Apple HIG · React Spectrum · Geist / Inter</span>
+    </article><article class="principle reveal" style="--d:0.10s">
+      <span class="principle-no">03</span>
+      <h3>动效只解释状态</h3>
+      <p>路径描边、节点点亮、面板过渡都对应真实的「重试 / 兜底 / 退回」，并尊重减少动效设置。</p>
+      <span class="principle-ref">Motion · GSAP · animate-ui · Sonner</span>
+    </article><article class="principle reveal" style="--d:0.15s">
+      <span class="principle-no">04</span>
+      <h3>图先回答一个问题</h3>
+      <p>流程图回答「出错走哪」，条形回答「差多少」，角色分区回答「谁负责哪层」。</p>
+      <span class="principle-ref">D3 · visx · Observable Plot</span>
+    </article><article class="principle reveal" style="--d:0.20s">
+      <span class="principle-no">05</span>
+      <h3>可用性是底线</h3>
+      <p>键盘可操作、焦点可见、语义标签、对比度达标、触控目标至少 44px。</p>
+      <span class="principle-ref">WAI-ARIA APG · axe-core · Radix</span>
+    </article><article class="principle reveal" style="--d:0.25s">
+      <span class="principle-no">06</span>
+      <h3>去掉 AI 味</h3>
+      <p>不堆紫蓝渐变、不放假 3D 插图、不滥用玻璃拟态；每张图都从真实流程或真实数据生成。</p>
+      <span class="principle-ref">awesome-design-md · taste-skill · HIG Doctor</span>
+    </article></div>
+  </div>
+</section>
+
+<section class="section bg-white" id="repos">
+  <div class="container">
+    <header class="section-head split reveal">
+      <div>
+        <p class="eyebrow eyebrow-dark">THE 50</p>
+        <h2>50 个开源项目，<br>按 Stars 编号。</h2>
+      </div>
+      <div class="head-aside">
+        <p>Stars 与许可证取自 GitHub API，核验于 2026-12-17。Star 数只用于排序，不代表对本站的适用度。</p>
+        <span class="pill-note">GitHub 核验 · 2026-12-17</span>
+      </div>
+    </header>
+    <div class="design-tools reveal">
+      <div class="filter-chips" role="group" aria-label="按方向筛选设计参考"><button type="button" class="chip is-active" data-dfilter="all" aria-pressed="true">全部 <span>50</span></button><button type="button" class="chip" data-dfilter="systems" aria-pressed="false">设计规范与组件系统 <span>16</span></button><button type="button" class="chip" data-dfilter="hig" aria-pressed="false">苹果设计与人机界面 <span>7</span></button><button type="button" class="chip" data-dfilter="motion" aria-pressed="false">动效与交互 <span>11</span></button><button type="button" class="chip" data-dfilter="visual" aria-pressed="false">数据可视化与图形 <span>11</span></button><button type="button" class="chip" data-dfilter="a11y" aria-pressed="false">可访问性与字体 <span>5</span></button></div>
+      <label class="search-field"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="designSearch" placeholder="搜索仓库、原则或关键词" aria-label="搜索设计参考" autocomplete="off"></label>
+    </div>
+    <div class="design-groups"><section class="dgroup" data-dgroup="systems" id="cat-systems">
+      <header class="dgroup-head reveal">
+        <div><p class="eyebrow eyebrow-dark">Design systems</p><h2>设计规范与组件系统 <span>16</span></h2></div>
+        <p>可复用的设计令牌、组件 API、状态与可访问性默认值。</p>
+      </header>
+      <div class="design-grid"><article class="drepo" data-dcat="systems" data-search="shadcn-ui/ui 可组合、可拥有源码的组件集合，把可访问性默认值写进组件。 tabs、dialog、筛选等交互都先保证键盘与焦点行为，再谈样式。 mit 设计规范与组件系统">
+        <div class="drepo-top"><span class="drepo-rank">#03</span><span class="drepo-stars">130.9k ★</span></div>
+        <h3>shadcn-ui/ui</h3>
+        <p class="drepo-desc">可组合、可拥有源码的组件集合，把可访问性默认值写进组件。</p>
+        <p class="drepo-borrow"><span>本站借鉴</span>Tabs、Dialog、筛选等交互都先保证键盘与焦点行为，再谈样式。</p>
+        <div class="drepo-foot"><span>MIT</span><a href="https://github.com/shadcn-ui/ui" target="_blank" rel="noopener">GitHub <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article><article class="drepo" data-dcat="systems" data-search="ant-design/ant-design 企业级设计语言与 react 组件库。 数据密集场景里的表格对齐、数字等宽和列宽纪律。 mit 设计规范与组件系统">
+        <div class="drepo-top"><span class="drepo-rank">#06</span><span class="drepo-stars">100.6k ★</span></div>
+        <h3>ant-design/ant-design</h3>
+        <p class="drepo-desc">企业级设计语言与 React 组件库。</p>
+        <p class="drepo-borrow"><span>本站借鉴</span>数据密集场景里的表格对齐、数字等宽和列宽纪律。</p>
+        <div class="drepo-foot"><span>MIT</span><a href="https://github.com/ant-design/ant-design" target="_blank" rel="noopener">GitHub <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article><article class="drepo" data-dcat="systems" data-search="mui/material-ui material design 的大型 react 组件库。 成熟组件的状态拆分：默认、悬停、聚焦、禁用、选中。 mit 设计规范与组件系统">
+        <div class="drepo-top"><span class="drepo-rank">#07</span><span class="drepo-stars">99.5k ★</span></div>
+        <h3>mui/material-ui</h3>
+        <p class="drepo-desc">Material Design 的大型 React 组件库。</p>
+        <p class="drepo-borrow"><span>本站借鉴</span>成熟组件的状态拆分：默认、悬停、聚焦、禁用、选中。</p>
+        <div class="drepo-foot"><span>MIT</span><a href="https://github.com/mui/material-ui" target="_blank" rel="noopener">GitHub <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article><article class="drepo" data-dcat="systems" data-search="ionic-team/ionic-framework 跨平台原生体验 ui 工具包。 触控目标尺寸和移动端底部导航的可用性基线。 mit 设计规范与组件系统">
+        <div class="drepo-top"><span class="drepo-rank">#12</span><span class="drepo-stars">52.8k ★</span></div>
+        <h3>ionic-team/ionic-framework</h3>
+        <p class="drepo-desc">跨平台原生体验 UI 工具包。</p>
+        <p class="drepo-borrow"><span>本站借鉴</span>触控目标尺寸和移动端底部导航的可用性基线。</p>
+        <div class="drepo-foot"><span>MIT</span><a href="https://github.com/ionic-team/ionic-framework" target="_blank" rel="noopener">GitHub <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article><article class="drepo" data-dcat="systems" data-search="saadeghi/daisyui tailwind css 组件库，强调主题与低门槛。 用少量可复用类组合出完整主题，不引入重型运行时。 mit 设计规范与组件系统">
+        <div class="drepo-top"><span class="drepo-rank">#13</span><span class="drepo-stars">43.2k ★</span></div>
+        <h3>saadeghi/daisyui</h3>
+        <p class="drepo-desc">Tailwind CSS 组件库，强调主题与低门槛。</p>
+        <p class="drepo-borrow"><span>本站借鉴</span>用少量可复用类组合出完整主题，不引入重型运行时。</p>
+        <div class="drepo-foot"><span>MIT</span><a href="https://github.com/saadeghi/daisyui" target="_blank" rel="noopener">GitHub <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article><article class="drepo" data-dcat="systems" data-search="chakra-ui/chakra-ui 面向 saas 产品的组件系统。 语义化令牌的命名方式，避免满页硬编码颜色。 mit 设计规范与组件系统">
+        <div class="drepo-top"><span class="drepo-rank">#14</span><span class="drepo-stars">40.8k ★</span></div>
+        <h3>chakra-ui/chakra-ui</h3>
+        <p class="drepo-desc">面向 SaaS 产品的组件系统。</p>
+        <p class="drepo-borrow"><span>本站借鉴</span>语义化令牌的命名方式，避免满页硬编码颜色。</p>
+        <div class="drepo-foot"><span>MIT</span><a href="https://github.com/chakra-ui/chakra-ui" target="_blank" rel="noopener">GitHub <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article><article class="drepo" data-dcat="systems" data-search="mantinedev/mantine 功能完整的 react 组件库。 组件变体 api 的一致性，按钮/卡片/输入框共享尺寸节奏。 mit 设计规范与组件系统">
+        <div class="drepo-top"><span class="drepo-rank">#18</span><span class="drepo-stars">32.1k ★</span></div>
+        <h3>mantinedev/mantine</h3>
+        <p class="drepo-desc">功能完整的 React 组件库。</p>
+        <p class="drepo-borrow"><span>本站借鉴</span>组件变体 API 的一致性，按钮/卡片/输入框共享尺寸节奏。</p>
+        <div class="drepo-foot"><span>MIT</span><a href="https://github.com/mantinedev/mantine" target="_blank" rel="noopener">GitHub <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article><article class="drepo" data-dcat="systems" data-search="heroui-inc/heroui 现代 react ui 库（原 nextui）。 柔和表面与清晰焦点的平衡，适合展示型页面。 apache-2.0 设计规范与组件系统">
+        <div class="drepo-top"><span class="drepo-rank">#19</span><span class="drepo-stars">31.4k ★</span></div>
+        <h3>heroui-inc/heroui</h3>
+        <p class="drepo-desc">现代 React UI 库（原 NextUI）。</p>
+        <p class="drepo-borrow"><span>本站借鉴</span>柔和表面与清晰焦点的平衡，适合展示型页面。</p>
+        <div class="drepo-foot"><span>Apache-2.0</span><a href="https://github.com/heroui-inc/heroui" target="_blank" rel="noopener">GitHub <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article><article class="drepo" data-dcat="systems" data-search="microsoft/fluentui 微软 fluent 设计体系的 web 实现。 层级阴影和中性色的克制用法，减少视觉噪音。 见仓库 设计规范与组件系统">
+        <div class="drepo-top"><span class="drepo-rank">#28</span><span class="drepo-stars">20.5k ★</span></div>
+        <h3>microsoft/fluentui</h3>
+        <p class="drepo-desc">微软 Fluent 设计体系的 Web 实现。</p>
+        <p class="drepo-borrow"><span>本站借鉴</span>层级阴影和中性色的克制用法，减少视觉噪音。</p>
+        <div class="drepo-foot"><span>见仓库</span><a href="https://github.com/microsoft/fluentui" target="_blank" rel="noopener">GitHub <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article><article class="drepo" data-dcat="systems" data-search="radix-ui/primitives 无样式、可访问的 ui 原语库。 tabs、dialog、tooltip 的 aria 模型与焦点回收。 mit 设计规范与组件系统">
+        <div class="drepo-top"><span class="drepo-rank">#30</span><span class="drepo-stars">19.8k ★</span></div>
+        <h3>radix-ui/primitives</h3>
+        <p class="drepo-desc">无样式、可访问的 UI 原语库。</p>
+        <p class="drepo-borrow"><span>本站借鉴</span>Tabs、Dialog、Tooltip 的 ARIA 模型与焦点回收。</p>
+        <div class="drepo-foot"><span>MIT</span><a href="https://github.com/radix-ui/primitives" target="_blank" rel="noopener">GitHub <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article><article class="drepo" data-dcat="systems" data-search="adobe/react-spectrum 强调自适应与可访问性的组件与工具集合。 自适应布局与键盘交互默认值，不把移动端当补丁。 apache-2.0 设计规范与组件系统">
+        <div class="drepo-top"><span class="drepo-rank">#32</span><span class="drepo-stars">16.1k ★</span></div>
+        <h3>adobe/react-spectrum</h3>
+        <p class="drepo-desc">强调自适应与可访问性的组件与工具集合。</p>
+        <p class="drepo-borrow"><span>本站借鉴</span>自适应布局与键盘交互默认值，不把移动端当补丁。</p>
+        <div class="drepo-foot"><span>Apache-2.0</span><a href="https://github.com/adobe/react-spectrum" target="_blank" rel="noopener">GitHub <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article><article class="drepo" data-dcat="systems" data-search="primer/css github 的设计系统 css 实现。 克制的边框、紧凑而清楚的间距，以及链接和焦点样式。 mit 设计规范与组件系统">
+        <div class="drepo-top"><span class="drepo-rank">#34</span><span class="drepo-stars">13.1k ★</span></div>
+        <h3>primer/css</h3>
+        <p class="drepo-desc">GitHub 的设计系统 CSS 实现。</p>
+        <p class="drepo-borrow"><span>本站借鉴</span>克制的边框、紧凑而清楚的间距，以及链接和焦点样式。</p>
+        <div class="drepo-foot"><span>MIT</span><a href="https://github.com/primer/css" target="_blank" rel="noopener">GitHub <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article><article class="drepo" data-dcat="systems" data-search="mui/base-ui 无样式、可访问的基础组件。 样式与行为解耦，交互逻辑不依赖视觉皮肤。 mit 设计规范与组件系统">
+        <div class="drepo-top"><span class="drepo-rank">#36</span><span class="drepo-stars">11.7k ★</span></div>
+        <h3>mui/base-ui</h3>
+        <p class="drepo-desc">无样式、可访问的基础组件。</p>
+        <p class="drepo-borrow"><span>本站借鉴</span>样式与行为解耦，交互逻辑不依赖视觉皮肤。</p>
+        <div class="drepo-foot"><span>MIT</span><a href="https://github.com/mui/base-ui" target="_blank" rel="noopener">GitHub <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article><article class="drepo" data-dcat="systems" data-search="carbon-design-system/carbon ibm 的企业级设计系统。 数据表与指标卡的可读性规范，数字优先于装饰。 apache-2.0 设计规范与组件系统">
+        <div class="drepo-top"><span class="drepo-rank">#37</span><span class="drepo-stars">9.7k ★</span></div>
+        <h3>carbon-design-system/carbon</h3>
+        <p class="drepo-desc">IBM 的企业级设计系统。</p>
+        <p class="drepo-borrow"><span>本站借鉴</span>数据表与指标卡的可读性规范，数字优先于装饰。</p>
+        <div class="drepo-foot"><span>Apache-2.0</span><a href="https://github.com/carbon-design-system/carbon" target="_blank" rel="noopener">GitHub <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article><article class="drepo" data-dcat="systems" data-search="radix-ui/themes 基于 radix 的完整主题化组件库。 用 1–12 级色阶管理背景、边框与强调色，而不是随手调色。 mit 设计规范与组件系统">
+        <div class="drepo-top"><span class="drepo-rank">#38</span><span class="drepo-stars">8.9k ★</span></div>
+        <h3>radix-ui/themes</h3>
+        <p class="drepo-desc">基于 Radix 的完整主题化组件库。</p>
+        <p class="drepo-borrow"><span>本站借鉴</span>用 1–12 级色阶管理背景、边框与强调色，而不是随手调色。</p>
+        <div class="drepo-foot"><span>MIT</span><a href="https://github.com/radix-ui/themes" target="_blank" rel="noopener">GitHub <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article><article class="drepo" data-dcat="systems" data-search="unovue/reka-ui vue 版的可访问基础组件库。 跨框架一致的状态机思路：组件行为不绑死某个框架。 mit 设计规范与组件系统">
+        <div class="drepo-top"><span class="drepo-rank">#43</span><span class="drepo-stars">7.0k ★</span></div>
+        <h3>unovue/reka-ui</h3>
+        <p class="drepo-desc">Vue 版的可访问基础组件库。</p>
+        <p class="drepo-borrow"><span>本站借鉴</span>跨框架一致的状态机思路：组件行为不绑死某个框架。</p>
+        <div class="drepo-foot"><span>MIT</span><a href="https://github.com/unovue/reka-ui" target="_blank" rel="noopener">GitHub <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article></div>
+    </section><section class="dgroup" data-dgroup="hig" id="cat-hig">
+      <header class="dgroup-head reveal">
+        <div><p class="eyebrow eyebrow-dark">Apple HIG &amp; judgment</p><h2>苹果设计与人机界面 <span>7</span></h2></div>
+        <p>Apple 式层级、留白、Bento 叙事，以及去除模板味的设计判断。</p>
+      </header>
+      <div class="design-grid"><article class="drepo" data-dcat="hig" data-search="voltagent/awesome-design-md 把品牌设计系统整理成可执行 design.md 的合集。 把字体、色彩、间距、动效写成明确规则，而不是靠感觉。 mit 苹果设计与人机界面">
+        <div class="drepo-top"><span class="drepo-rank">#01</span><span class="drepo-stars">141.9k ★</span></div>
+        <h3>VoltAgent/awesome-design-md</h3>
+        <p class="drepo-desc">把品牌设计系统整理成可执行 DESIGN.md 的合集。</p>
+        <p class="drepo-borrow"><span>本站借鉴</span>把字体、色彩、间距、动效写成明确规则，而不是靠感觉。</p>
+        <div class="drepo-foot"><span>MIT</span><a href="https://github.com/VoltAgent/awesome-design-md" target="_blank" rel="noopener">GitHub <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article><article class="drepo" data-dcat="hig" data-search="leonxlnx/taste-skill 给编码代理的设计品味技能：方向、参考图与浏览器验收。 先定视觉方向，再用真实截图验收，不堆「ai 风」渐变。 mit 苹果设计与人机界面">
+        <div class="drepo-top"><span class="drepo-rank">#04</span><span class="drepo-stars">130.2k ★</span></div>
+        <h3>Leonxlnx/taste-skill</h3>
+        <p class="drepo-desc">给编码代理的设计品味技能：方向、参考图与浏览器验收。</p>
+        <p class="drepo-borrow"><span>本站借鉴</span>先定视觉方向，再用真实截图验收，不堆「AI 风」渐变。</p>
+        <div class="drepo-foot"><span>MIT</span><a href="https://github.com/Leonxlnx/taste-skill" target="_blank" rel="noopener">GitHub <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article><article class="drepo" data-dcat="hig" data-search="alexpate/awesome-design-systems 经典设计系统索引。 选取参考时按「指南 / 组件 / 源码」三类判断适配度。 unlicense 苹果设计与人机界面">
+        <div class="drepo-top"><span class="drepo-rank">#22</span><span class="drepo-stars">26.6k ★</span></div>
+        <h3>alexpate/awesome-design-systems</h3>
+        <p class="drepo-desc">经典设计系统索引。</p>
+        <p class="drepo-borrow"><span>本站借鉴</span>选取参考时按「指南 / 组件 / 源码」三类判断适配度。</p>
+        <div class="drepo-foot"><span>Unlicense</span><a href="https://github.com/alexpate/awesome-design-systems" target="_blank" rel="noopener">GitHub <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article><article class="drepo" data-dcat="hig" data-search="gztchan/awesome-design 全球设计资源合集。 把视觉参考转成可执行版式原则，而不是直接套模板。 见仓库 苹果设计与人机界面">
+        <div class="drepo-top"><span class="drepo-rank">#31</span><span class="drepo-stars">17.9k ★</span></div>
+        <h3>gztchan/awesome-design</h3>
+        <p class="drepo-desc">全球设计资源合集。</p>
+        <p class="drepo-borrow"><span>本站借鉴</span>把视觉参考转成可执行版式原则，而不是直接套模板。</p>
+        <div class="drepo-foot"><span>见仓库</span><a href="https://github.com/gztchan/awesome-design" target="_blank" rel="noopener">GitHub <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article><article class="drepo" data-dcat="hig" data-search="dickwu/apple-design-skill 基于 apple hig 的跨平台 ui/ux 审查规则。 先问「信息层级是否一眼清楚」，再问「好不好看」。 mit 苹果设计与人机界面">
+        <div class="drepo-top"><span class="drepo-rank">#40</span><span class="drepo-stars">8.7k ★</span></div>
+        <h3>dickwu/apple-design-skill</h3>
+        <p class="drepo-desc">基于 Apple HIG 的跨平台 UI/UX 审查规则。</p>
+        <p class="drepo-borrow"><span>本站借鉴</span>先问「信息层级是否一眼清楚」，再问「好不好看」。</p>
+        <div class="drepo-foot"><span>MIT</span><a href="https://github.com/dickwu/apple-design-skill" target="_blank" rel="noopener">GitHub <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article><article class="drepo" data-dcat="hig" data-search="raintree-technology/hig-doctor 面向代理的 apple hig 参考与跨框架审查工具。 用清单检查触控区域、对比度、语义标签与减少动效。 mit 苹果设计与人机界面">
+        <div class="drepo-top"><span class="drepo-rank">#49</span><span class="drepo-stars">184 ★</span></div>
+        <h3>raintree-technology/hig-doctor</h3>
+        <p class="drepo-desc">面向代理的 Apple HIG 参考与跨框架审查工具。</p>
+        <p class="drepo-borrow"><span>本站借鉴</span>用清单检查触控区域、对比度、语义标签与减少动效。</p>
+        <div class="drepo-foot"><span>MIT</span><a href="https://github.com/raintree-technology/hig-doctor" target="_blank" rel="noopener">GitHub <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article><article class="drepo" data-dcat="hig" data-search="carolhsiaoo/awesome-liquid-glass apple liquid glass 设计资源合集。 只把半透明材质用在导航与浮层，正文保持稳定底色。 cc0-1.0 苹果设计与人机界面">
+        <div class="drepo-top"><span class="drepo-rank">#50</span><span class="drepo-stars">74 ★</span></div>
+        <h3>carolhsiaoo/awesome-liquid-glass</h3>
+        <p class="drepo-desc">Apple Liquid Glass 设计资源合集。</p>
+        <p class="drepo-borrow"><span>本站借鉴</span>只把半透明材质用在导航与浮层，正文保持稳定底色。</p>
+        <div class="drepo-foot"><span>CC0-1.0</span><a href="https://github.com/carolhsiaoo/awesome-liquid-glass" target="_blank" rel="noopener">GitHub <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article></div>
+    </section><section class="dgroup" data-dgroup="motion" id="cat-motion">
+      <header class="dgroup-head reveal">
+        <div><p class="eyebrow eyebrow-dark">Motion &amp; interaction</p><h2>动效与交互 <span>11</span></h2></div>
+        <p>只做解释状态、承接操作、建立空间关系的动效。</p>
+      </header>
+      <div class="design-grid"><article class="drepo" data-dcat="motion" data-search="juliangarnier/anime 轻量 javascript 动画引擎。 单条路径描边和位移用原生 svg/css 即可，不引入额外负担。 mit 动效与交互">
+        <div class="drepo-top"><span class="drepo-rank">#08</span><span class="drepo-stars">76.0k ★</span></div>
+        <h3>juliangarnier/anime</h3>
+        <p class="drepo-desc">轻量 JavaScript 动画引擎。</p>
+        <p class="drepo-borrow"><span>本站借鉴</span>单条路径描边和位移用原生 SVG/CSS 即可，不引入额外负担。</p>
+        <div class="drepo-foot"><span>MIT</span><a href="https://github.com/juliangarnier/anime" target="_blank" rel="noopener">GitHub <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article><article class="drepo" data-dcat="motion" data-search="davidhdev/react-bits 动画与交互组件合集。 只取「演示状态变化」的交互，不取抢内容的炫技效果。 见仓库 动效与交互">
+        <div class="drepo-top"><span class="drepo-rank">#11</span><span class="drepo-stars">54.4k ★</span></div>
+        <h3>DavidHDev/react-bits</h3>
+        <p class="drepo-desc">动画与交互组件合集。</p>
+        <p class="drepo-borrow"><span>本站借鉴</span>只取「演示状态变化」的交互，不取抢内容的炫技效果。</p>
+        <div class="drepo-foot"><span>见仓库</span><a href="https://github.com/DavidHDev/react-bits" target="_blank" rel="noopener">GitHub <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article><article class="drepo" data-dcat="motion" data-search="motiondivision/motion 现代 web 动效库。 弹簧与缓动的层级：小元素短、页面转场克制、尊重 reduced-motion。 mit 动效与交互">
+        <div class="drepo-top"><span class="drepo-rank">#15</span><span class="drepo-stars">36.8k ★</span></div>
+        <h3>motiondivision/motion</h3>
+        <p class="drepo-desc">现代 Web 动效库。</p>
+        <p class="drepo-borrow"><span>本站借鉴</span>弹簧与缓动的层级：小元素短、页面转场克制、尊重 reduced-motion。</p>
+        <div class="drepo-foot"><span>MIT</span><a href="https://github.com/motiondivision/motion" target="_blank" rel="noopener">GitHub <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article><article class="drepo" data-dcat="motion" data-search="floating-ui/floating-ui 浮层定位工具。 提示与弹层不遮挡内容，滚动和缩放时保持锚定。 mit 动效与交互">
+        <div class="drepo-top"><span class="drepo-rank">#16</span><span class="drepo-stars">33.0k ★</span></div>
+        <h3>floating-ui/floating-ui</h3>
+        <p class="drepo-desc">浮层定位工具。</p>
+        <p class="drepo-borrow"><span>本站借鉴</span>提示与弹层不遮挡内容，滚动和缩放时保持锚定。</p>
+        <div class="drepo-foot"><span>MIT</span><a href="https://github.com/floating-ui/floating-ui" target="_blank" rel="noopener">GitHub <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article><article class="drepo" data-dcat="motion" data-search="greensock/gsap 高性能 javascript 动画平台。 时间线思维：流程演示按步骤编排，可暂停、可重播。 见仓库 动效与交互">
+        <div class="drepo-top"><span class="drepo-rank">#17</span><span class="drepo-stars">32.4k ★</span></div>
+        <h3>greensock/GSAP</h3>
+        <p class="drepo-desc">高性能 JavaScript 动画平台。</p>
+        <p class="drepo-borrow"><span>本站借鉴</span>时间线思维：流程演示按步骤编排，可暂停、可重播。</p>
+        <div class="drepo-foot"><span>见仓库</span><a href="https://github.com/greensock/GSAP" target="_blank" rel="noopener">GitHub <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article><article class="drepo" data-dcat="motion" data-search="pmndrs/react-spring 基于物理的 react 动效库。 状态切换用连续过渡，避免突兀闪烁。 mit 动效与交互">
+        <div class="drepo-top"><span class="drepo-rank">#20</span><span class="drepo-stars">29.4k ★</span></div>
+        <h3>pmndrs/react-spring</h3>
+        <p class="drepo-desc">基于物理的 React 动效库。</p>
+        <p class="drepo-borrow"><span>本站借鉴</span>状态切换用连续过渡，避免突兀闪烁。</p>
+        <div class="drepo-foot"><span>MIT</span><a href="https://github.com/pmndrs/react-spring" target="_blank" rel="noopener">GitHub <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article><article class="drepo" data-dcat="motion" data-search="magicuidesign/magicui 面向设计工程师的动效组件库。 微交互服务信息：悬停、聚焦、复制成功都有明确反馈。 mit 动效与交互">
+        <div class="drepo-top"><span class="drepo-rank">#25</span><span class="drepo-stars">24.3k ★</span></div>
+        <h3>magicuidesign/magicui</h3>
+        <p class="drepo-desc">面向设计工程师的动效组件库。</p>
+        <p class="drepo-borrow"><span>本站借鉴</span>微交互服务信息：悬停、聚焦、复制成功都有明确反馈。</p>
+        <div class="drepo-foot"><span>MIT</span><a href="https://github.com/magicuidesign/magicui" target="_blank" rel="noopener">GitHub <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article><article class="drepo" data-dcat="motion" data-search="emilkowalski/sonner 克制好用的 toast 组件。 复制、下载、错误提示都用短句和单一动作反馈。 mit 动效与交互">
+        <div class="drepo-top"><span class="drepo-rank">#33</span><span class="drepo-stars">13.5k ★</span></div>
+        <h3>emilkowalski/sonner</h3>
+        <p class="drepo-desc">克制好用的 Toast 组件。</p>
+        <p class="drepo-borrow"><span>本站借鉴</span>复制、下载、错误提示都用短句和单一动作反馈。</p>
+        <div class="drepo-foot"><span>MIT</span><a href="https://github.com/emilkowalski/sonner" target="_blank" rel="noopener">GitHub <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article><article class="drepo" data-dcat="motion" data-search="downshift-js/downshift 符合 wai-aria 的自动完成与下拉原语。 搜索与筛选支持键盘上下选择、esc 清空与读屏播报。 mit 动效与交互">
+        <div class="drepo-top"><span class="drepo-rank">#35</span><span class="drepo-stars">12.3k ★</span></div>
+        <h3>downshift-js/downshift</h3>
+        <p class="drepo-desc">符合 WAI-ARIA 的自动完成与下拉原语。</p>
+        <p class="drepo-borrow"><span>本站借鉴</span>搜索与筛选支持键盘上下选择、Esc 清空与读屏播报。</p>
+        <div class="drepo-foot"><span>MIT</span><a href="https://github.com/downshift-js/downshift" target="_blank" rel="noopener">GitHub <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article><article class="drepo" data-dcat="motion" data-search="emilkowalski/vaul 移动端抽屉组件。 弹层先考虑关闭与返回路径，支持 esc 与焦点限制。 mit 动效与交互">
+        <div class="drepo-top"><span class="drepo-rank">#39</span><span class="drepo-stars">8.9k ★</span></div>
+        <h3>emilkowalski/vaul</h3>
+        <p class="drepo-desc">移动端抽屉组件。</p>
+        <p class="drepo-borrow"><span>本站借鉴</span>弹层先考虑关闭与返回路径，支持 Esc 与焦点限制。</p>
+        <div class="drepo-foot"><span>MIT</span><a href="https://github.com/emilkowalski/vaul" target="_blank" rel="noopener">GitHub <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article><article class="drepo" data-dcat="motion" data-search="imskyleen/animate-ui 基于 motion 的动画组件发行版。 tabs 指示器与面板切换保持同一空间关系。 见仓库 动效与交互">
+        <div class="drepo-top"><span class="drepo-rank">#45</span><span class="drepo-stars">5.4k ★</span></div>
+        <h3>imskyleen/animate-ui</h3>
+        <p class="drepo-desc">基于 Motion 的动画组件发行版。</p>
+        <p class="drepo-borrow"><span>本站借鉴</span>Tabs 指示器与面板切换保持同一空间关系。</p>
+        <div class="drepo-foot"><span>见仓库</span><a href="https://github.com/imskyleen/animate-ui" target="_blank" rel="noopener">GitHub <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article></div>
+    </section><section class="dgroup" data-dgroup="visual" id="cat-visual">
+      <header class="dgroup-head reveal">
+        <div><p class="eyebrow eyebrow-dark">Data, icons &amp; canvas</p><h2>数据可视化与图形 <span>11</span></h2></div>
+        <p>让结构、排名、流程和证据一眼可读。</p>
+      </header>
+      <div class="design-grid"><article class="drepo" data-dcat="visual" data-search="excalidraw/excalidraw 手绘风虚拟白板。 流程草图先用方框和箭头把关系讲清楚，再精修视觉。 mit 数据可视化与图形">
+        <div class="drepo-top"><span class="drepo-rank">#02</span><span class="drepo-stars">137.6k ★</span></div>
+        <h3>excalidraw/excalidraw</h3>
+        <p class="drepo-desc">手绘风虚拟白板。</p>
+        <p class="drepo-borrow"><span>本站借鉴</span>流程草图先用方框和箭头把关系讲清楚，再精修视觉。</p>
+        <div class="drepo-foot"><span>MIT</span><a href="https://github.com/excalidraw/excalidraw" target="_blank" rel="noopener">GitHub <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article><article class="drepo" data-dcat="visual" data-search="d3/d3 数据驱动文档与可视化基础库。 排名、占比与条形编码按真实数值映射，不凭感觉画长度。 isc 数据可视化与图形">
+        <div class="drepo-top"><span class="drepo-rank">#05</span><span class="drepo-stars">114.1k ★</span></div>
+        <h3>d3/d3</h3>
+        <p class="drepo-desc">数据驱动文档与可视化基础库。</p>
+        <p class="drepo-borrow"><span>本站借鉴</span>排名、占比与条形编码按真实数值映射，不凭感觉画长度。</p>
+        <div class="drepo-foot"><span>ISC</span><a href="https://github.com/d3/d3" target="_blank" rel="noopener">GitHub <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article><article class="drepo" data-dcat="visual" data-search="chartjs/chart.js 简单灵活的 html5 图表库。 少量高对比色比彩虹色板更容易扫读。 mit 数据可视化与图形">
+        <div class="drepo-top"><span class="drepo-rank">#09</span><span class="drepo-stars">67.9k ★</span></div>
+        <h3>chartjs/Chart.js</h3>
+        <p class="drepo-desc">简单灵活的 HTML5 图表库。</p>
+        <p class="drepo-borrow"><span>本站借鉴</span>少量高对比色比彩虹色板更容易扫读。</p>
+        <div class="drepo-foot"><span>MIT</span><a href="https://github.com/chartjs/Chart.js" target="_blank" rel="noopener">GitHub <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article><article class="drepo" data-dcat="visual" data-search="penpot/penpot 开源产品设计平台。 先在设计稿里跑通栅格与断点，再落到 css。 mpl-2.0 数据可视化与图形">
+        <div class="drepo-top"><span class="drepo-rank">#10</span><span class="drepo-stars">63.6k ★</span></div>
+        <h3>penpot/penpot</h3>
+        <p class="drepo-desc">开源产品设计平台。</p>
+        <p class="drepo-borrow"><span>本站借鉴</span>先在设计稿里跑通栅格与断点，再落到 CSS。</p>
+        <div class="drepo-foot"><span>MPL-2.0</span><a href="https://github.com/penpot/penpot" target="_blank" rel="noopener">GitHub <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article><article class="drepo" data-dcat="visual" data-search="recharts/recharts 基于 d3 的 react 图表库。 指标卡与微型图配合，先给结论再给细节。 mit 数据可视化与图形">
+        <div class="drepo-top"><span class="drepo-rank">#21</span><span class="drepo-stars">27.9k ★</span></div>
+        <h3>recharts/recharts</h3>
+        <p class="drepo-desc">基于 D3 的 React 图表库。</p>
+        <p class="drepo-borrow"><span>本站借鉴</span>指标卡与微型图配合，先给结论再给细节。</p>
+        <div class="drepo-foot"><span>MIT</span><a href="https://github.com/recharts/recharts" target="_blank" rel="noopener">GitHub <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article><article class="drepo" data-dcat="visual" data-search="lucide-icons/lucide 一致、克制的开源 svg 图标集。 统一 1.5–1.75px 描边与圆角端点，图标只做辅助不抢字。 见仓库 数据可视化与图形">
+        <div class="drepo-top"><span class="drepo-rank">#23</span><span class="drepo-stars">26.6k ★</span></div>
+        <h3>lucide-icons/lucide</h3>
+        <p class="drepo-desc">一致、克制的开源 SVG 图标集。</p>
+        <p class="drepo-borrow"><span>本站借鉴</span>统一 1.5–1.75px 描边与圆角端点，图标只做辅助不抢字。</p>
+        <div class="drepo-foot"><span>见仓库</span><a href="https://github.com/lucide-icons/lucide" target="_blank" rel="noopener">GitHub <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article><article class="drepo" data-dcat="visual" data-search="simple-icons/simple-icons 品牌 svg 图标集合。 品牌图标只作识别，不改变官方字形与比例。 cc0-1.0 数据可视化与图形">
+        <div class="drepo-top"><span class="drepo-rank">#24</span><span class="drepo-stars">26.4k ★</span></div>
+        <h3>simple-icons/simple-icons</h3>
+        <p class="drepo-desc">品牌 SVG 图标集合。</p>
+        <p class="drepo-borrow"><span>本站借鉴</span>品牌图标只作识别，不改变官方字形与比例。</p>
+        <div class="drepo-foot"><span>CC0-1.0</span><a href="https://github.com/simple-icons/simple-icons" target="_blank" rel="noopener">GitHub <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article><article class="drepo" data-dcat="visual" data-search="tabler/tabler-icons 7000+ 免费 mit svg 图标。 流程节点图标采用同一几何风格，避免混搭表情符号。 mit 数据可视化与图形">
+        <div class="drepo-top"><span class="drepo-rank">#26</span><span class="drepo-stars">23.1k ★</span></div>
+        <h3>tabler/tabler-icons</h3>
+        <p class="drepo-desc">7000+ 免费 MIT SVG 图标。</p>
+        <p class="drepo-borrow"><span>本站借鉴</span>流程节点图标采用同一几何风格，避免混搭表情符号。</p>
+        <div class="drepo-foot"><span>MIT</span><a href="https://github.com/tabler/tabler-icons" target="_blank" rel="noopener">GitHub <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article><article class="drepo" data-dcat="visual" data-search="airbnb/visx 低层 react 可视化组件。 数据标记与文字分层，视觉元素不能遮挡关键数值。 mit 数据可视化与图形">
+        <div class="drepo-top"><span class="drepo-rank">#27</span><span class="drepo-stars">21.1k ★</span></div>
+        <h3>airbnb/visx</h3>
+        <p class="drepo-desc">低层 React 可视化组件。</p>
+        <p class="drepo-borrow"><span>本站借鉴</span>数据标记与文字分层，视觉元素不能遮挡关键数值。</p>
+        <div class="drepo-foot"><span>MIT</span><a href="https://github.com/airbnb/visx" target="_blank" rel="noopener">GitHub <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article><article class="drepo" data-dcat="visual" data-search="remix-design/remixicon 中性风格开源图标系统。 轮廓与填充成对使用，命中状态和静态状态区分明确。 见仓库 数据可视化与图形">
+        <div class="drepo-top"><span class="drepo-rank">#41</span><span class="drepo-stars">8.5k ★</span></div>
+        <h3>Remix-Design/RemixIcon</h3>
+        <p class="drepo-desc">中性风格开源图标系统。</p>
+        <p class="drepo-borrow"><span>本站借鉴</span>轮廓与填充成对使用，命中状态和静态状态区分明确。</p>
+        <div class="drepo-foot"><span>见仓库</span><a href="https://github.com/Remix-Design/RemixIcon" target="_blank" rel="noopener">GitHub <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article><article class="drepo" data-dcat="visual" data-search="observablehq/plot 简洁的探索式可视化语法。 图表先回答一个问题，再决定是否保留图例和坐标轴。 isc 数据可视化与图形">
+        <div class="drepo-top"><span class="drepo-rank">#44</span><span class="drepo-stars">5.5k ★</span></div>
+        <h3>observablehq/plot</h3>
+        <p class="drepo-desc">简洁的探索式可视化语法。</p>
+        <p class="drepo-borrow"><span>本站借鉴</span>图表先回答一个问题，再决定是否保留图例和坐标轴。</p>
+        <div class="drepo-foot"><span>ISC</span><a href="https://github.com/observablehq/plot" target="_blank" rel="noopener">GitHub <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article></div>
+    </section><section class="dgroup" data-dgroup="a11y" id="cat-a11y">
+      <header class="dgroup-head reveal">
+        <div><p class="eyebrow eyebrow-dark">Accessibility &amp; type</p><h2>可访问性与字体 <span>5</span></h2></div>
+        <p>键盘可用、对比度达标、读屏友好、系统中文字体优先。</p>
+      </header>
+      <div class="design-grid"><article class="drepo" data-dcat="a11y" data-search="rsms/inter 为屏幕设计的开源字体。 数字使用等宽数字（tabular-nums），指标与表格对齐不跳动。 ofl-1.1 可访问性与字体">
+        <div class="drepo-top"><span class="drepo-rank">#29</span><span class="drepo-stars">20.2k ★</span></div>
+        <h3>rsms/inter</h3>
+        <p class="drepo-desc">为屏幕设计的开源字体。</p>
+        <p class="drepo-borrow"><span>本站借鉴</span>数字使用等宽数字（tabular-nums），指标与表格对齐不跳动。</p>
+        <div class="drepo-foot"><span>OFL-1.1</span><a href="https://github.com/rsms/inter" target="_blank" rel="noopener">GitHub <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article><article class="drepo" data-dcat="a11y" data-search="dequelabs/axe-core 自动化 web 可访问性测试引擎。 上线前检查对比度、标签关联、按钮名称与地标。 mpl-2.0 可访问性与字体">
+        <div class="drepo-top"><span class="drepo-rank">#42</span><span class="drepo-stars">8.0k ★</span></div>
+        <h3>dequelabs/axe-core</h3>
+        <p class="drepo-desc">自动化 Web 可访问性测试引擎。</p>
+        <p class="drepo-borrow"><span>本站借鉴</span>上线前检查对比度、标签关联、按钮名称与地标。</p>
+        <div class="drepo-foot"><span>MPL-2.0</span><a href="https://github.com/dequelabs/axe-core" target="_blank" rel="noopener">GitHub <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article><article class="drepo" data-dcat="a11y" data-search="a11yproject/a11yproject.com 社区驱动的数字无障碍指南。 焦点可见、跳转主内容、减少动效、触控尺寸至少 44px。 apache-2.0 可访问性与字体">
+        <div class="drepo-top"><span class="drepo-rank">#46</span><span class="drepo-stars">3.9k ★</span></div>
+        <h3>a11yproject/a11yproject.com</h3>
+        <p class="drepo-desc">社区驱动的数字无障碍指南。</p>
+        <p class="drepo-borrow"><span>本站借鉴</span>焦点可见、跳转主内容、减少动效、触控尺寸至少 44px。</p>
+        <div class="drepo-foot"><span>Apache-2.0</span><a href="https://github.com/a11yproject/a11yproject.com" target="_blank" rel="noopener">GitHub <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article><article class="drepo" data-dcat="a11y" data-search="vercel/geist-font geist 字体家族。 标题紧字距、正文松行高；中文回退到 pingfang sc。 ofl-1.1 可访问性与字体">
+        <div class="drepo-top"><span class="drepo-rank">#47</span><span class="drepo-stars">3.8k ★</span></div>
+        <h3>vercel/geist-font</h3>
+        <p class="drepo-desc">Geist 字体家族。</p>
+        <p class="drepo-borrow"><span>本站借鉴</span>标题紧字距、正文松行高；中文回退到 PingFang SC。</p>
+        <div class="drepo-foot"><span>OFL-1.1</span><a href="https://github.com/vercel/geist-font" target="_blank" rel="noopener">GitHub <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article><article class="drepo" data-dcat="a11y" data-search="w3c/aria-practices wai-aria 作者实践指南。 tabs、dialog、accordion 的语义角色与键盘约定逐项对齐。 见仓库 可访问性与字体">
+        <div class="drepo-top"><span class="drepo-rank">#48</span><span class="drepo-stars">1.4k ★</span></div>
+        <h3>w3c/aria-practices</h3>
+        <p class="drepo-desc">WAI-ARIA 作者实践指南。</p>
+        <p class="drepo-borrow"><span>本站借鉴</span>Tabs、Dialog、Accordion 的语义角色与键盘约定逐项对齐。</p>
+        <div class="drepo-foot"><span>见仓库</span><a href="https://github.com/w3c/aria-practices" target="_blank" rel="noopener">GitHub <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+      </article></div>
+    </section></div>
+    <p class="repo-empty" id="designEmpty" hidden>没有匹配的项目，换个关键词试试。</p>
+    <div class="design-note reveal">
+      <h3>参考的是原则，不是皮肤。</h3>
+      <p>本站没有加载任何 UI 框架或字体 CDN：使用系统字体、原生 HTML/CSS 与少量 JavaScript，动效全部可由 <code>prefers-reduced-motion</code> 关闭。Apple HIG 官方指南见 <a href="https://developer.apple.com/design/human-interface-guidelines/" target="_blank" rel="noopener">developer.apple.com/design <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>；其他自动化项目核验见 <a href="index.html#repos">首页 GitHub 区</a>。</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand brand-footer" href="index.html#top" aria-label="兜底 09 首页">
+          <span class="brand-mark" aria-hidden="true">9</span>
+          <span class="brand-word">兜底<span class="brand-en">FALLBACK 09</span></span>
+        </a>
+        <p>让 AI 自动化不只好用，<br>坏了也有人兜底。</p>
+      </div>
+      <div class="footer-col">
+        <h4>产品</h4>
+        <a href="index.html#plans">三款套餐</a>
+        <a href="index.html#configurator">套餐配置器</a>
+        <a href="index.html#why">三条故障路线</a>
+        <a href="index.html#validate">7 天验证</a>
+      </div>
+      <div class="footer-col">
+        <h4>研究</h4>
+        <a href="index.html#repos">20 个 GitHub 项目</a>
+        <a href="index.html#global">全球自动化赛道</a>
+        <a href="index.html#proof">本机实测数据</a>
+        <a href="report.md">完整报告</a>
+      </div>
+      <div class="footer-col">
+        <h4>更多</h4>
+        <a href="index.html#evidence">证据与边界</a>
+        <a href="design-references.html">50 个设计基准</a>
+        <a href="https://github.com/wulinjun007/sidebiz-09-ai-automation-packages" target="_blank" rel="noopener">GitHub 仓库 <svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 SIDEBIZ 09 · 兜底 FALLBACK</span>
+      <span>定价、工时与单价均为建议值或示例值 · 本机实测口径见证据区</span>
+    </div>
+  </div>
+</footer>
+<script src="app.js" defer></script>
+</body>
+</html>
